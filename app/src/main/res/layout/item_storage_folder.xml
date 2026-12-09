@@ -9,7 +9,8 @@
     <com.google.android.material.imageview.ShapeableImageView
         android:id="@+id/iv_folder_icon"
         style="@style/ImageStyle.ItemImage"
-        android:background="?attr/colorAccent"
+        android:background="?attr/chipBackground"
+        app:tint="?attr/disabledColor"
         android:layout_marginStart="@dimen/content_horizontal_margin"
         android:contentDescription="@string/folder"
         android:scaleType="centerInside"
