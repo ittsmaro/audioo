@@ -54,7 +54,7 @@ fun PreviewAppTheme(
     ),
     content: @Composable () -> Unit
 ) {
-    val mockTheme = if (isDark) AppTheme.getSystemDarkTheme() else AppTheme.getSystemWhiteTheme()
+    val mockTheme = if (isDark) AppTheme.DARK else AppTheme.LIGHT
 
     BaseAppTheme(
         theme = mockTheme,

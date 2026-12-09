@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.ui.common.compose.Dimens
+import com.github.anrimian.musicplayer.ui.common.compose.caption
 import com.github.anrimian.musicplayer.ui.common.compose.settingsItemTitle
 import com.github.anrimian.musicplayer.ui.common.theme.ThemeMode
 import com.github.anrimian.musicplayer.ui.settings.common.SettingsDivider
