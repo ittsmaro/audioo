@@ -1,6 +1,9 @@
 package com.github.anrimian.musicplayer.ui.player_screen.view.views
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.util.AttributeSet
 import android.view.LayoutInflater
 import android.view.View
@@ -29,6 +32,7 @@ import com.github.anrimian.musicplayer.ui.utils.getString
 import com.github.anrimian.musicplayer.ui.utils.isLandscape
 import com.github.anrimian.musicplayer.ui.utils.isScreenLarge
 import com.github.anrimian.musicplayer.ui.utils.onLongClick
+import com.github.anrimian.musicplayer.ui.utils.attrColor
 import com.github.anrimian.musicplayer.ui.utils.onPageScrolled
 import com.github.anrimian.musicplayer.ui.utils.views.delegate.BoundValuesDelegate
 import com.github.anrimian.musicplayer.ui.utils.views.delegate.DelegateManager
@@ -237,6 +241,7 @@ class ControlPanelView @JvmOverloads constructor(
         if (item == null) {
             previousCoverComposition = null
             binding.ivCover.setImageResource(R.drawable.ic_music_placeholder)
+            applyArtworkGradient(null)
             return
         }
         Components.getAppComponent()
@@ -248,6 +253,71 @@ class ControlPanelView @JvmOverloads constructor(
                 R.drawable.ic_music_placeholder
             )
         previousCoverComposition = item
+
+        Components.getAppComponent()
+            .imageLoader()
+            .loadImage(item) { bitmap -> applyArtworkGradient(bitmap) }
+    }
+
+    /**
+     * Tints the panel from the artwork, the way the now-playing screen is drawn:
+     * the dominant cover colour at the top, fading into the panel colour at the bottom.
+     */
+    private fun applyArtworkGradient(bitmap: Bitmap?) {
+        val panelColor = context.attrColor(R.attr.playerPanelBackground)
+        if (bitmap == null) {
+            binding.root.background = context.getDrawable(R.drawable.bg_player_panel)
+            return
+        }
+        val accent = averageColor(bitmap)
+        if (accent == Color.TRANSPARENT) {
+            binding.root.background = context.getDrawable(R.drawable.bg_player_panel)
+            return
+        }
+        val topColor = blend(accent, panelColor, 0.55f)
+        val gradient = GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(topColor, panelColor)
+        )
+        val corner = resources.getDimension(R.dimen.bottom_sheet_corner_size)
+        gradient.cornerRadii = floatArrayOf(corner, corner, corner, corner, 0f, 0f, 0f, 0f)
+        binding.root.background = gradient
+    }
+
+    private fun averageColor(bitmap: Bitmap): Int {
+        val size = 8
+        val small = Bitmap.createScaledBitmap(bitmap, size, size, true)
+        var red = 0
+        var green = 0
+        var blue = 0
+        var count = 0
+        for (x in 0 until size) {
+            for (y in 0 until size) {
+                val pixel = small.getPixel(x, y)
+                if (Color.alpha(pixel) < 32) {
+                    continue
+                }
+                red += Color.red(pixel)
+                green += Color.green(pixel)
+                blue += Color.blue(pixel)
+                count++
+            }
+        }
+        if (small != bitmap) {
+            small.recycle()
+        }
+        if (count == 0) {
+            return Color.TRANSPARENT
+        }
+        return Color.rgb(red / count, green / count, blue / count)
+    }
+
+    private fun blend(color: Int, into: Int, amount: Float): Int {
+        return Color.rgb(
+            (Color.red(color) * amount + Color.red(into) * (1 - amount)).toInt(),
+            (Color.green(color) * amount + Color.green(into) * (1 - amount)).toInt(),
+            (Color.blue(color) * amount + Color.blue(into) * (1 - amount)).toInt()
+        )
     }
 
     fun showRepeatMode(mode: Int, onRepeatModeClick: OnClickListener) {
