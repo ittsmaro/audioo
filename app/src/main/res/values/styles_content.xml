@@ -161,11 +161,14 @@
     </style>
 
     <style name="TextStyleSpeedButton" parent="TextStyle">
-        <item name="android:textSize">10sp</item>
+        <item name="android:textSize">11sp</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:background">@drawable/bg_outline_text_button</item>
-        <item name="android:textColor">@color/color_text_secondary</item>
-        <item name="android:padding">4dp</item>
+        <item name="android:background">@drawable/bg_pill_badge</item>
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
     </style>
 
     <style name="TextStyleVolumeButton" parent="TextStyleSpeedButton">

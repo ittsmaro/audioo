@@ -6,6 +6,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.ItemTouchHelper
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.anrimian.musicplayer.AppConstants
 import com.github.anrimian.musicplayer.AppConstants.Tags
@@ -89,7 +90,7 @@ class AlbumsListFragment : BaseLibraryFragment(), AlbumsListView, FragmentNaviga
             this::onAlbumMenuClicked
         )
         binding.rvAlbums.adapter = adapter
-        layoutManager = LinearLayoutManager(context)
+        layoutManager = GridLayoutManager(context, ALBUM_GRID_COLUMNS)
         binding.rvAlbums.layoutManager = layoutManager
         RecyclerViewUtils.attachFastScroller(binding.rvAlbums)
         val callback = ShortSwipeCallback(
@@ -240,5 +241,9 @@ class AlbumsListFragment : BaseLibraryFragment(), AlbumsListView, FragmentNaviga
             R.id.menu_add_to_playlist -> presenter.onAddSelectedAlbumsToPlayListClicked()
             R.id.menu_share -> presenter.onShareSelectedAlbumsClicked()
         }
+    }
+
+    private companion object {
+        const val ALBUM_GRID_COLUMNS = 2
     }
 }
