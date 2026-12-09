@@ -2,7 +2,7 @@
 <resources>
 
     <style name="ControlPanelViewStyle">
-        <item name="android:background">?attr/playerPanelBackground</item>
+        <item name="android:background">@drawable/bg_player_panel</item>
         <item name="layoutDescription">@xml/scene_detailed_music</item>
     </style>
 
