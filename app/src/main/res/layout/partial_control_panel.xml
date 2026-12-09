@@ -47,8 +47,8 @@
         <com.google.android.material.imageview.ShapeableImageView
             style="@style/ControlPanelCoverStyle"
             android:id="@+id/ivCover"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
             android:contentDescription="@string/cover"
             tools:srcCompat="@drawable/ic_music_placeholder" />
 

@@ -71,8 +71,9 @@ class ControlPanelView @JvmOverloads constructor(
 
         val coverTransitionDelegateManager = DelegateManager()
         coverTransitionDelegateManager.addDelegate(motionLayoutDelegate)
-        // the cover now takes its size from its wrapper, which the motion scene
-        // animates between the mini player size and the expanded now-playing size
+        coverTransitionDelegateManager.addDelegate(
+            ReverseDelegate(ExpandViewDelegate(R.dimen.panel_cover_size, binding.ivCover))
+        )
 
         coverTransitionDelegate = BoundValuesDelegate(
             ML_BOUND_START,
@@ -95,6 +96,7 @@ class ControlPanelView @JvmOverloads constructor(
             addDelegate(BoundValuesDelegate(0.97f, 1.0f, VisibilityDelegate(binding.tvVolume)))
             addDelegate(BoundValuesDelegate(0.97f, 1.0f, VisibilityDelegate(binding.tvSleepTime)))
             addDelegate(ReverseDelegate(BoundValuesDelegate(0.8f, 1f, VisibilityDelegate(binding.ivBottomPanelIndicator))));
+            addDelegate(BoundValuesDelegate(0.3f, 1.0f, ExpandViewDelegate(R.dimen.panel_cover_size, binding.ivCover)))
         }
     }
 
