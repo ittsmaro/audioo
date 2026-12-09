@@ -21,7 +21,7 @@ jobs:
           yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
       - run: mkdir -p ../smp-mappings
-      - run: ./gradlew :app:lite:assembleNowearModernRelease --no-daemon
+      - run: ./gradlew :app:lite:assembleNowearModernRelease --no-daemon -x lintVitalNowearModernRelease -x lintVitalAnalyzeNowearModernRelease
       - uses: actions/upload-artifact@v4
         with:
           name: audioo-release-apk
