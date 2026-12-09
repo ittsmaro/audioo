@@ -1,0 +1,10 @@
+Audioo: read Ogg/Opus cover art from the Vorbis comment, rename to Audioo / maro.player
+
+- jaudiotagger cannot open Opus (CannotReadException on the OpusHead identification
+  header), so the offline build fell back to the placeholder icon. The new
+  VorbisCommentArtworkReader parses the Ogg pages, decodes METADATA_BLOCK_PICTURE
+  (front cover first, then any picture, then legacy COVERART) and returns the image.
+- CompositionSourceEditor.getCompositionArtworkBinaryData falls back to it, leaving
+  every other format on its existing path.
+- Launcher name Audioo, applicationId maro.player, release build signed with the
+  repository test key so the APK installs.

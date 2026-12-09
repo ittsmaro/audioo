@@ -1,0 +1,2 @@
+0000000000000000000000000000000000000000 20811003e88b25e6ad6dafd65f9ee721a1fe5072 Instinct Agent <agent@instinct.com> 1796846362 +0200	clone: from https://github.com/Anrimian/music-player
+20811003e88b25e6ad6dafd65f9ee721a1fe5072 c675a02ca18a81942e1225ee7b1a1ab804261f54 Audioo build <dev@local> 1796850667 +0200	commit: Audioo: read Ogg/Opus cover art from the Vorbis comment, rename to Audioo / maro.player
