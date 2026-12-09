@@ -4,56 +4,57 @@
     </style>
 
     <style name="PrimaryDarkTheme" parent="AppTheme.VersionSpecific">
-        <!--primary colors-->
-        <item name="colorPrimary">@color/darkColorPrimary</item>
-        <item name="colorPrimaryDark">@color/darkColorPrimaryDark</item>
-        <item name="colorAccent">@color/colorAccentDark</item>
-        <item name="colorPrimaryDarkSecondary">@color/darkColorPrimaryDarkSecondary</item>
-        <item name="actionModeTextColor">@color/primary_button_color_dark</item>
-        <item name="colorPrimaryVariant">@color/darkColorPrimaryVariant</item>
+        <!--apple dark palette-->
+        <item name="colorPrimary">@color/apple_dark_bg</item>
+        <item name="colorPrimaryDark">@color/apple_dark_bg</item>
+        <item name="colorAccent">@color/apple_dark_text</item>
+        <item name="colorPrimaryDarkSecondary">@color/apple_dark_surface</item>
+        <item name="colorPrimaryVariant">@color/apple_dark_bg</item>
+        <item name="colorAccentContrast">@color/apple_dark_text_secondary</item>
 
-        <!--background-->
-        <!--<item name="android:windowBackground">@color/dark_background_level_1</item>-->
-        <item name="android:colorBackground">@color/dark_background_level_1</item>
-        <item name="listBackground">@color/dark_background_level_0</item>
-        <item name="listItemBottomBackground">@color/popup_menu_background_color_dark</item>
-        <item name="listItemBackground">@color/dark_background_level_1</item>
-        <item name="popupMenuBackgroundColor">@color/popup_menu_background_color_dark</item>
-        <item name="dialogBackground">@color/dialog_background_color_dark</item>
-        <item name="playerPanelBackground">?attr/colorPrimary</item>
-        <item name="subToolbarBackground">@color/dark_background_level_2</item>
-        <item name="snackbarBackground">@color/snackbar_color_dark</item>
-        <item name="popupPageForegroundShadowColor">@color/popup_page_foreground_shadow_color_dark</item>
-        <item name="chipBackground">@color/chip_background_dark</item>
-        <item name="horizontalNavBarBackground">@color/nav_bar_horizontal_background_dark</item>
+        <item name="disabledColor">@color/apple_dark_text_secondary</item>
+        <item name="buttonColor">@color/apple_dark_control</item>
+        <item name="secondaryButtonColor">@color/apple_dark_text_secondary</item>
+        <item name="brightButtonColor">@color/apple_dark_text</item>
+        <item name="buttonColorInverse">@color/apple_dark_text</item>
+        <item name="colorControlHighlight">@color/apple_dark_ripple</item>
+        <item name="dialogColorControlHighlight">@color/apple_dark_ripple</item>
+        <item name="colorControlHighlightInverse">@color/apple_light_ripple</item>
+        <item name="colorControlThird">@color/apple_dark_surface_alt</item>
+        <item name="colorAccentDark">@color/apple_dark_text</item>
+        <item name="colorAttention">@color/apple_orange</item>
 
-        <!--text-->
-        <item name="android:textColorPrimary">@color/text_color_primary_dark</item>
-        <item name="android:textColorSecondary">@color/text_color_secondary_dark</item>
-        <item name="android:textColorPrimaryInverse">@color/text_color_primary</item>
-        <item name="android:textColorSecondaryInverse">@color/text_color_secondary_dark</item>
-        <item name="dialogTitleColor">@color/text_color_primary_dark</item>
-        <item name="textColorDisabled">@color/text_color_disabled_dark</item>
-        <item name="brightButtonColor">@color/colorAccentDark</item>
-        <item name="colorError">@color/color_error_dark</item>
-        <item name="dialogButtonColor">@color/colorAccentDark</item>
+        <item name="android:textColorPrimary">@color/apple_dark_text</item>
+        <item name="android:textColorSecondary">@color/apple_dark_text_secondary</item>
+        <item name="android:textColorPrimaryInverse">@color/apple_light_text</item>
+        <item name="android:textColorSecondaryInverse">@color/apple_light_text_secondary</item>
+        <item name="toolbarTextColorPrimary">@color/apple_dark_text</item>
+        <item name="toolbarTextColorSecondary">@color/apple_dark_text_secondary</item>
+        <item name="dialogTitleColor">@color/apple_dark_text</item>
+        <item name="textColorDisabled">@color/apple_dark_text_disabled</item>
+        <item name="colorError">@color/apple_red</item>
+        <item name="dialogButtonColor">@color/apple_dark_text</item>
 
-        <!--controls-->
-        <item name="disabledColor">@color/disabled_color_dark</item>
-        <item name="buttonColor">@color/primary_button_color_dark</item>
-        <item name="secondaryButtonColor">@color/secondary_button_color_dark</item>
-        <item name="colorControlHighlight">@color/color_control_highlight_dark</item>
-        <item name="dialogColorControlHighlight">@color/color_control_highlight_dark</item>
-        <item name="buttonColorInverse">@color/primary_button_color_dark</item>
-        <item name="colorControlHighlightInverse">@color/color_control_highlight_light</item>
-        <item name="colorControlThird">@color/dialog_background_color_dark</item>
+        <item name="toolbarColor">@color/apple_dark_bg</item>
+        <item name="actionModeTextColor">@color/apple_dark_text</item>
+        <item name="actionModeStatusBarColor">@color/apple_dark_bg</item>
+        <item name="actionModeBackgroundColor">@color/apple_dark_bg</item>
 
-        <!--toolbar-->
-        <item name="actionModeStatusBarColor">@color/actionModeStatusBarColorDark</item>
-        <item name="actionModeBackgroundColor">@color/actionModeBackgroundColorDark</item>
+        <item name="android:colorBackground">@color/apple_dark_bg</item>
+        <item name="android:windowBackground">@color/apple_dark_bg</item>
+        <item name="listBackground">@color/apple_dark_bg</item>
+        <item name="listItemBottomBackground">@color/apple_dark_bg</item>
+        <item name="listItemBackground">@color/apple_dark_bg</item>
+        <item name="playerPanelBackground">@color/apple_dark_surface</item>
+        <item name="popupMenuBackgroundColor">@color/apple_dark_surface</item>
+        <item name="dialogBackground">@color/apple_dark_surface</item>
+        <item name="subToolbarBackground">@color/apple_dark_bg</item>
+        <item name="snackbarBackground">@color/apple_dark_surface_alt</item>
+        <item name="popupPageForegroundShadowColor">@color/apple_dark_shadow</item>
+        <item name="chipBackground">@color/apple_dark_surface</item>
+        <item name="horizontalNavBarBackground">@color/apple_dark_bg</item>
 
-        <!--other-->
-
+        <item name="android:dividerHorizontal">@color/apple_dark_separator</item>
     </style>
 
     <style name="PrimaryPurpleTheme" parent="PrimaryLightTheme">

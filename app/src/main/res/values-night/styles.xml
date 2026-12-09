@@ -1,8 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="AppTheme.NightModeSpecific" parent="AppTheme">
-        <item name="android:windowBackground">@color/dark_background_level_0</item>
-    </style>
-
+    <!-- Theme is chosen explicitly in the app (auto/light/dark); the system night
+         qualifier must not override an explicitly selected light theme. -->
+    <style name="AppTheme.NightModeSpecific" parent="AppTheme" />
 </resources>

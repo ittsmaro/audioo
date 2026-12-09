@@ -395,4 +395,10 @@
         <item quantity="other">Delete %1$d songs from your library? %2$s</item>
     </plurals>
 
+    <string name="appearance">Appearance</string>
+    <string name="theme_auto">Automatic (system)</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="shape_circle">Circle</string>
+    <string name="shape_rounded_rectangle">Rounded square</string>
 </resources>

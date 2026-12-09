@@ -1,10 +1,12 @@
 package com.github.anrimian.musicplayer.ui.common.compose
 
 import androidx.compose.material3.MaterialTheme
+import com.github.anrimian.musicplayer.R
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.TextUnit
@@ -49,6 +51,13 @@ import androidx.compose.ui.unit.sp
  * =================================================================
  */
 
+val plexFamily = FontFamily(
+    Font(R.font.plex_regular, FontWeight.Normal),
+    Font(R.font.plex_medium, FontWeight.Medium),
+    Font(R.font.plex_semibold, FontWeight.SemiBold),
+    Font(R.font.plex_bold, FontWeight.Bold)
+)
+
 private val defaultTypography = Typography()
 
 val xmlCompatStyle = PlatformTextStyle(
@@ -56,37 +65,37 @@ val xmlCompatStyle = PlatformTextStyle(
 )
 val OldSchoolTypography = Typography(
     bodyLarge = defaultTypography.bodyLarge.copy(
-        fontFamily = FontFamily.Default,
+        fontFamily = plexFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle
     ),
     bodyMedium = defaultTypography.bodyMedium.copy(
-        fontFamily = FontFamily.Default,
+        fontFamily = plexFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle
     ),
     bodySmall = defaultTypography.bodySmall.copy(
-        fontFamily = FontFamily.Default,
+        fontFamily = plexFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle
     ),
     titleMedium = defaultTypography.titleMedium.copy(
-        fontFamily = FontFamily.Default,
+        fontFamily = plexFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle
     ),
     labelLarge = defaultTypography.labelLarge.copy(
-        fontFamily = FontFamily.Default,
+        fontFamily = plexFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle
     ),
     labelSmall = defaultTypography.labelSmall.copy(
-        fontFamily = FontFamily.Default,
+        fontFamily = plexFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle

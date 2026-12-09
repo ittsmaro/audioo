@@ -36,18 +36,17 @@ class ThemeController(private val context: Context) {
         activity.theme.applyStyle(R.style.SlidrActivityTheme, true)
     }
 
-    fun setTheme(activity: Activity, appTheme: AppTheme) {
-        val currentTheme = getCurrentTheme()
-        if (appTheme == currentTheme) {
+    fun getThemeMode(): ThemeMode {
+        val ordinal = preferences.getInt(THEME_MODE, ThemeMode.AUTO.ordinal)
+        return ThemeMode.values().getOrElse(ordinal) { ThemeMode.AUTO }
+    }
+
+    fun setThemeMode(activity: Activity, mode: ThemeMode) {
+        if (mode == getThemeMode()) {
             return
         }
-        if (currentTheme.isDark) {
-            setLatestDarkTheme(currentTheme)
-        }
-        preferences.putInt(THEME_ID, appTheme.id)
-        if (applyThemeRules(appTheme) != applyThemeRules(currentTheme)) {
-            processThemeChange(activity, appTheme)
-        }
+        preferences.putInt(THEME_MODE, mode.ordinal)
+        processThemeChange(activity, getCurrentUsedTheme())
     }
 
     fun setCircleShapeEnabled(activity: Activity, enabled: Boolean) {
@@ -61,7 +60,7 @@ class ThemeController(private val context: Context) {
 
     fun isCircleShapeEnabled() = preferences.getBoolean(CIRCLE_SHAPE, false)
 
-    fun getCurrentTheme() = AppTheme.getTheme(preferences.getInt(THEME_ID, AppTheme.WHITE_PURPLE_TEAL.id))
+    fun getCurrentTheme(): AppTheme = getCurrentUsedTheme()
 
     fun getPrimaryThemeColor() = ContextCompat.getColor(context, getCurrentUsedTheme().backgroundColorId)
 
@@ -69,36 +68,7 @@ class ThemeController(private val context: Context) {
 
     fun getRoundCoversObservable(): Observable<Boolean> = RxUtils.withDefaultValue(roundCoversSubject) { isCircleShapeEnabled() }
 
-    fun setAutoDarkModeEnabled(activity: Activity, enabled: Boolean) {
-        val currentTheme = getCurrentUsedTheme()
-        preferences.putBoolean(AUTO_DARK_THEME, enabled)
-        if (currentTheme != getCurrentUsedTheme()) {
-            processThemeChange(activity, getCurrentTheme())
-        }
-    }
-
-    fun isAutoDarkThemeEnabled() = preferences.getBoolean(AUTO_DARK_THEME, true)
-
-    fun setFollowSystemThemeEnabled(activity: Activity, enabled: Boolean) {
-        val currentTheme = getCurrentUsedTheme()
-        preferences.putBoolean(FOLLOW_SYSTEM_THEME, enabled)
-        if (currentTheme != getCurrentUsedTheme()) {
-            processThemeChange(activity, getCurrentTheme())
-        }
-    }
-
-    fun isFollowSystemThemeEnabled() = preferences.getBoolean(
-        FOLLOW_SYSTEM_THEME,
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    )
-
     private fun currentShapeStyle() = if (isCircleShapeEnabled()) R.style.RoundedCorners else R.style.RoundedRectangleCorners
-
-    private fun getLatestDarkTheme() = AppTheme.getTheme(preferences.getInt(LATEST_DARK_THEME_ID, AppTheme.MATTE_DARK_BLUE.id))
-
-    private fun setLatestDarkTheme(appTheme: AppTheme) {
-        preferences.putInt(LATEST_DARK_THEME_ID, appTheme.id)
-    }
 
     private fun processThemeChange(activity: Activity, appTheme: AppTheme) {
         activity.theme.applyStyle(appTheme.themeResId, true)
@@ -107,25 +77,10 @@ class ThemeController(private val context: Context) {
         themeSubject.onNext(appTheme)
     }
 
-    private fun getCurrentUsedTheme(): AppTheme {
-        val theme = AppTheme.getTheme(preferences.getInt(THEME_ID, AppTheme.WHITE_PURPLE_TEAL.id))
-        return applyThemeRules(theme)
-    }
-
-    private fun applyThemeRules(theme: AppTheme): AppTheme {
-        var themeResult = theme
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && isFollowSystemThemeEnabled()) {
-            return if (isAutoDarkThemeEnabled() && isSystemNightModeEnabled()) {
-                AppTheme.getSystemDarkTheme()
-            } else AppTheme.getSystemWhiteTheme()
-        }
-        if (isAutoDarkThemeEnabled()
-            && !themeResult.isDark
-            && isSystemNightModeEnabled()
-        ) {
-            themeResult = getLatestDarkTheme()
-        }
-        return themeResult
+    private fun getCurrentUsedTheme(): AppTheme = when (getThemeMode()) {
+        ThemeMode.LIGHT -> AppTheme.LIGHT
+        ThemeMode.DARK -> AppTheme.DARK
+        ThemeMode.AUTO -> if (isSystemNightModeEnabled()) AppTheme.DARK else AppTheme.LIGHT
     }
 
     private fun isSystemNightModeEnabled(): Boolean {
@@ -144,10 +99,7 @@ class ThemeController(private val context: Context) {
 
     private companion object {
         const val PREFERENCES_NAME = "theme_preferences"
-        const val THEME_ID = "theme_id"
-        const val LATEST_DARK_THEME_ID = "latest_dark_theme_id"
-        const val AUTO_DARK_THEME = "auto_dark_theme"
-        const val FOLLOW_SYSTEM_THEME = "follow_system_theme"
+        const val THEME_MODE = "theme_mode"
         const val CIRCLE_SHAPE = "circle_shape"
     }
 }
