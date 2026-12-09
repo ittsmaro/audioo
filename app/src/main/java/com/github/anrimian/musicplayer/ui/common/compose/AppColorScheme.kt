@@ -60,6 +60,9 @@ private fun createDarkColorScheme(ctx: Context) = darkColorScheme(
     // Used for TextField borders (OutlinedTextField) and Switch borders (unchecked).
     outline = Color(ctx.attrColor(R.attr.colorControlThird)),
 
+    // Fill for search fields and other quiet containers
+    surfaceVariant = Color(ctx.attrColor(R.attr.colorControlThird)),
+
     // Used for decorative dividers (Divider/HorizontalDivider) and disabled borders.
     outlineVariant = Color(ctx.attrColor(android.R.attr.dividerHorizontal)),
 
@@ -101,6 +104,9 @@ private fun createLightColorScheme(ctx: Context) = lightColorScheme(
 
     // [Borders & Dividers]
     outline = Color(ctx.attrColor(R.attr.colorControlThird)),
+
+    // Fill for search fields and other quiet containers
+    surfaceVariant = Color(ctx.attrColor(R.attr.colorControlThird)),
     outlineVariant = Color(ctx.attrColor(android.R.attr.dividerHorizontal)),
 
     // [Error States]

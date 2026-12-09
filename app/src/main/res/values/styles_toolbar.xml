@@ -44,6 +44,8 @@
     </style>
 
     <style name="ToolbarTitleStyle" parent="@style/TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textColor">?attr/toolbarTextColorPrimary</item>
         <item name="android:singleLine">true</item>
         <item name="android:ellipsize">end</item>
@@ -59,6 +61,7 @@
     </style>
 
     <style name="ToolbarSubtitleStyle" parent="@style/TextAppearance.Widget.AppCompat.Toolbar.Subtitle">
+        <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/color_text_secondary_inverse</item>
         <item name="android:singleLine">true</item>
         <item name="android:ellipsize">end</item>

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,10 +17,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.unit.dp
+import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.ui.common.compose.Dimens
 import com.github.anrimian.musicplayer.ui.common.compose.components.AppHorizontalDivider
 import com.github.anrimian.musicplayer.ui.common.compose.medium
@@ -110,23 +115,36 @@ fun SettingsTextItem(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
+    Row(
         modifier = modifier
-            .fillMaxSize()
+            .fillMaxWidth()
             .clickable(onClick = onClick)
             .padding(
-                horizontal = Dimens.contentHorizontalMargin,
-                vertical = Dimens.contentVerticalMargin
-            )
+                start = Dimens.contentHorizontalMargin,
+                end = Dimens.contentVerticalMargin,
+                top = Dimens.contentVerticalMargin,
+                bottom = Dimens.contentVerticalMargin
+            ),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.medium
-        )
-        Spacer(Modifier.height(Dimens.contentSpacingVerticalMargin))
-        Text(
-            text = description,
-            style = MaterialTheme.typography.subtitle
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.medium
+            )
+            Spacer(Modifier.height(Dimens.contentSpacingVerticalMargin))
+            Text(
+                text = description,
+                style = MaterialTheme.typography.subtitle
+            )
+        }
+        Icon(
+            modifier = Modifier
+                .size(20.dp)
+                .padding(start = Dimens.contentSpacingHorizontalMargin),
+            painter = painterResource(R.drawable.ic_chevron_right),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            contentDescription = null
         )
     }
 }

@@ -109,6 +109,7 @@
 
     <style name="TextStyleItemPrimary" parent="TextStyle">
         <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
     </style>
 
     <style name="TextStyle.Chip">
@@ -151,7 +152,7 @@
     </style>
 
     <style name="TextStyleContentSubtitle" parent="Content.SecondaryText">
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">13sp</item>
         <item name="android:lineSpacingExtra">2dp</item>
     </style>
 
@@ -241,8 +242,8 @@
     </style>
 
     <style name="ImageStyle.ItemImage">
-        <item name="android:layout_width">40dp</item>
-        <item name="android:layout_height">40dp</item>
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">56dp</item>
         <item name="shapeAppearance">@style/ShapeAppearance.CoverImageView</item>
     </style>
 

@@ -260,7 +260,7 @@
     </style>
 
     <style name="RoundedRectangleCorners">
-        <item name="coverImageCornerSize">35%</item>
+        <item name="coverImageCornerSize">8dp</item>
     </style>
 
 </resources>

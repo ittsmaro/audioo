@@ -401,4 +401,10 @@
     <string name="theme_dark">Dark</string>
     <string name="shape_circle">Circle</string>
     <string name="shape_rounded_rectangle">Rounded square</string>
+    <string name="settings_search_hint">Search settings</string>
+    <string name="display_summary">Covers, language, notifications</string>
+    <string name="library_summary">Excluded folders, formats, file duration</string>
+    <string name="playing_summary">Equalizer, playback speed, sound balance</string>
+    <string name="headset_summary">Autoplay with bluetooth</string>
+    <string name="theme_summary">Light, dark, or system</string>
 </resources>
