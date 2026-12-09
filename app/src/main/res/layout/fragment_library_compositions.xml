@@ -12,9 +12,42 @@
         android:importantForAccessibility="no"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:paddingTop="56dp"
         android:paddingBottom="@dimen/list_bottom_padding_with_fab"
         android:clipToPadding="false"
         tools:listitem="@layout/item_storage_music" />
+
+    <FrameLayout
+        android:id="@+id/flSearchContainer"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="top"
+        android:background="?attr/listBackground">
+
+        <EditText
+            android:id="@+id/etLibrarySearch"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="@dimen/content_horizontal_margin"
+            android:layout_marginEnd="@dimen/content_horizontal_margin"
+            android:background="@drawable/bg_search_field"
+            android:drawableStart="@drawable/ic_search"
+            android:drawablePadding="8dp"
+            android:drawableTint="?attr/disabledColor"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:hint="@string/search"
+            android:imeOptions="actionSearch|flagNoExtractUi"
+            android:inputType="text"
+            android:maxLines="1"
+            android:singleLine="true"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textColorHint="?attr/disabledColor"
+            android:textSize="15sp"
+            android:importantForAutofill="no" />
+
+    </FrameLayout>
 
     <com.github.anrimian.musicplayer.ui.common.fab.AppFloatingActionButton
         android:id="@+id/fab"

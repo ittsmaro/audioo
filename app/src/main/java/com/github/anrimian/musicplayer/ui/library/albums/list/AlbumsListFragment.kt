@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.GridLayoutManager
+import com.github.anrimian.musicplayer.ui.utils.views.text_view.SimpleTextWatcher
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.github.anrimian.musicplayer.AppConstants
 import com.github.anrimian.musicplayer.AppConstants.Tags
@@ -90,6 +91,8 @@ class AlbumsListFragment : BaseLibraryFragment(), AlbumsListView, FragmentNaviga
             this::onAlbumMenuClicked
         )
         binding.rvAlbums.adapter = adapter
+        binding.etLibrarySearch.setText(presenter.getSearchText() ?: "")
+        SimpleTextWatcher.onTextChanged(binding.etLibrarySearch) { text -> presenter.onSearchTextChanged(text) }
         layoutManager = GridLayoutManager(context, ALBUM_GRID_COLUMNS)
         binding.rvAlbums.layoutManager = layoutManager
         RecyclerViewUtils.attachFastScroller(binding.rvAlbums)
@@ -123,6 +126,9 @@ class AlbumsListFragment : BaseLibraryFragment(), AlbumsListView, FragmentNaviga
             setupLibraryTitle(this@AlbumsListFragment)
             setSubtitle(R.string.albums)
             setupSearch(presenter::onSearchTextChanged, text = presenter.getSearchText())
+            if (binding.etLibrarySearch.text.toString() != (presenter.getSearchText() ?: "")) {
+                binding.etLibrarySearch.setText(presenter.getSearchText() ?: "")
+            }
             setupSelectionModeMenu(
                 R.menu.library_albums_selection_menu,
                 ::onActionModeItemClicked,

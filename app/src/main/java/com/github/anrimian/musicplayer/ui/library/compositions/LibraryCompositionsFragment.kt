@@ -44,6 +44,7 @@ import com.github.anrimian.musicplayer.ui.utils.fragments.navigation.FragmentNav
 import com.github.anrimian.musicplayer.ui.utils.fragments.safeShow
 import com.github.anrimian.musicplayer.ui.utils.isTabletLand
 import com.github.anrimian.musicplayer.ui.utils.views.recycler_view.RecyclerViewUtils
+import com.github.anrimian.musicplayer.ui.utils.views.text_view.SimpleTextWatcher
 import com.github.anrimian.musicplayer.ui.utils.views.recycler_view.touch_helper.short_swipe.ShortSwipeCallback
 import com.google.android.material.snackbar.Snackbar
 import moxy.ktx.moxyPresenter
@@ -109,6 +110,9 @@ class LibraryCompositionsFragment : BaseLibraryCompositionsFragment(), LibraryCo
         val itemTouchHelper = ItemTouchHelper(callback)
         itemTouchHelper.attachToRecyclerView(binding.rvCompositions)
 
+        binding.etLibrarySearch.setText(presenter.getSearchText() ?: "")
+        SimpleTextWatcher.onTextChanged(binding.etLibrarySearch) { text -> presenter.onSearchTextChanged(text) }
+
         binding.fab.setOnClickListener { presenter.onPlayAllButtonClicked() }
         onLongVibrationClick(binding.fab, presenter::onChangeRandomModePressed)
 
@@ -132,6 +136,9 @@ class LibraryCompositionsFragment : BaseLibraryCompositionsFragment(), LibraryCo
             setupLibraryTitle(this@LibraryCompositionsFragment)
             setSubtitle(R.string.compositions)
             setupSearch(presenter::onSearchTextChanged, text = presenter.getSearchText())
+            if (binding.etLibrarySearch.text.toString() != (presenter.getSearchText() ?: "")) {
+                binding.etLibrarySearch.setText(presenter.getSearchText() ?: "")
+            }
             setupSelectionModeMenu(
                 R.menu.library_compositions_selection_menu,
                 ::onActionModeItemClicked,
