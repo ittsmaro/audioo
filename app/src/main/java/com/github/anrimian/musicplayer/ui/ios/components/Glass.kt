@@ -26,6 +26,7 @@ fun rememberGlassState(): HazeState = rememberHazeState()
 fun rememberGlassStyle(): HazeStyle = remember {
     HazeStyle(
         backgroundColor = Color.Transparent,
+        tints = emptyList(),
         blurRadius = 28.dp,
         noiseFactor = 0f
     )
