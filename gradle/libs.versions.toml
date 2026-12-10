@@ -1,6 +1,6 @@
 [versions]
 agpVersion = "9.0.1"
-kotlinVersion = "2.4.21"
+kotlinVersion = "2.3.10"
 kspVersion = "2.3.3"
 androidJunit5Version = "2.0.1"
 roboelectricJunit5Version = "0.9.0"
