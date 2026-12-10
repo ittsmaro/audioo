@@ -103,6 +103,8 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
 
     companion object {
         private const val NO_ITEM = -1
+        private const val NOW_PLAYING_LYRICS_PAGE = 100L
+        private const val NOW_PLAYING_QUEUE_PAGE = 101L
         private const val SELECTED_DRAWER_ITEM = "selected_drawer_item"
 
         fun newInstance(
@@ -246,6 +248,16 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
                 override fun onCloseClicked() = nowPlayingController.close()
             }
         )
+
+        binding.nowPlaying.vpNowPages.adapter = FragmentPagerAdapter(
+            this,
+            listOf(
+                FragmentBuilder(NOW_PLAYING_LYRICS_PAGE, ::LyricsFragment),
+                FragmentBuilder(NOW_PLAYING_QUEUE_PAGE, ::PlayQueueFragment)
+            )
+        )
+        binding.nowPlaying.vpNowPages.offscreenPageLimit = 1
+        binding.nowPlaying.vpNowPages.reduceDragSensitivityBy(4)
 
         binding.navigationView.setNavigationItemSelectedListener(this::onNavigationItemSelected)
         val headerView = binding.navigationView.inflateHeaderView(R.layout.partial_drawer_header)
