@@ -125,6 +125,7 @@ composeAnimation = { module = "androidx.compose.animation:animation-graphics" }
 activityCompose = { module = "androidx.activity:activity-compose", version.ref = "activityComposeVersion" }
 kotlinxImmutableCollections = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "kotlinxImmutableCollectionsVersion" }
 #in recent version added +200kb, candidate for optimization
+androidxPalette = { module = "androidx.palette:palette-ktx", version = "1.0.0" }
 material = { module = "com.google.android.material:material", version.ref = "googleMaterialVersion" }
 constraintLayout = { module = "androidx.constraintlayout:constraintlayout", version.ref = "constraintLayoutVersion" }
 recyclerView = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerViewVersion" }

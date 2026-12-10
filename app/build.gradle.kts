@@ -120,6 +120,7 @@ dependencies {
     implementation(libs.appCompat)
     implementation(libs.appCompatResources)
     implementation(libs.material)
+    implementation(libs.androidxPalette)
     implementation(libs.recyclerView)
     implementation(libs.constraintLayout)
     implementation(libs.supportMedia)
