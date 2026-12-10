@@ -397,7 +397,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
 
     override fun setButtonPanelState(expanded: Boolean) {
         if (expanded) {
-            nowPlayingController.open()
+            nowPlayingController.open(binding.controlPanelView)
         } else {
             nowPlayingController.close()
         }

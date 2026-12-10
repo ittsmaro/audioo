@@ -82,20 +82,57 @@ class NowPlayingScreenController(
         }
     }
 
-    fun open() {
+    /**
+     * Grows the screen out of the mini player: it starts at the mini player rectangle
+     * and expands to the full screen, the way the iPhone transition does.
+     */
+    fun open(from: View? = null) {
         if (isOpened) return
         isOpened = true
         root.visibility = View.VISIBLE
-        root.alpha = 0f
-        root.translationY = root.resources.displayMetrics.density * 28f
-        root.scaleY = 0.96f
+        root.animate().cancel()
+
+        val startRect = from?.let { miniPlayerRect(it) }
+        if (startRect != null && root.width > 0 && root.height > 0) {
+            val scaleX = startRect.width().toFloat() / root.width
+            val scaleY = startRect.height().toFloat() / root.height
+            val centerX = root.width / 2f
+            val centerY = root.height / 2f
+            root.pivotX = centerX
+            root.pivotY = centerY
+            root.scaleX = scaleX
+            root.scaleY = scaleY
+            root.translationX = startRect.centerX() - centerX
+            root.translationY = startRect.centerY() - centerY
+            root.alpha = 0.4f
+        } else {
+            root.pivotX = root.width / 2f
+            root.pivotY = root.height / 2f
+            root.scaleY = 0.96f
+            root.translationY = root.resources.displayMetrics.density * 28f
+            root.alpha = 0f
+        }
+
         root.animate()
             .alpha(1f)
+            .translationX(0f)
             .translationY(0f)
+            .scaleX(1f)
             .scaleY(1f)
             .setDuration(OPEN_DURATION)
-            .setInterpolator(DecelerateInterpolator(1.6f))
+            .setInterpolator(DecelerateInterpolator(1.4f))
             .start()
+    }
+
+    private fun miniPlayerRect(source: View): android.graphics.RectF? {
+        if (source.width == 0 || source.height == 0) return null
+        val sourceLocation = IntArray(2)
+        source.getLocationOnScreen(sourceLocation)
+        val rootLocation = IntArray(2)
+        root.getLocationOnScreen(rootLocation)
+        val left = (sourceLocation[0] - rootLocation[0]).toFloat()
+        val top = (sourceLocation[1] - rootLocation[1]).toFloat()
+        return android.graphics.RectF(left, top, left + source.width, top + source.height)
     }
 
     fun close() {
@@ -104,6 +141,7 @@ class NowPlayingScreenController(
         root.animate()
             .alpha(0f)
             .translationY(root.resources.displayMetrics.density * 28f)
+            .scaleX(1f)
             .scaleY(0.96f)
             .setDuration(CLOSE_DURATION)
             .setInterpolator(DecelerateInterpolator(1.6f))
