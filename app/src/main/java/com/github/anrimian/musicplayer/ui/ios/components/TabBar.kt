@@ -38,6 +38,7 @@ fun TabBar(
     selected: AudiooTab,
     onSelect: (AudiooTab) -> Unit,
     modifier: Modifier = Modifier,
+    glass: Boolean = false,
 ) {
     val colors = LocalAudiooColors.current
     val glassFill = if (colors.isDark) Color(0x661C1C1E) else Color(0x66FFFFFF)
@@ -47,8 +48,12 @@ fun TabBar(
         modifier = modifier
             .fillMaxWidth()
             .height(58.dp)
-            .background(glassFill, CapsuleShape)
-            .border(0.7.dp, hairline, CapsuleShape)
+            .then(
+                if (glass) Modifier
+                else Modifier
+                    .background(glassFill, CapsuleShape)
+                    .border(0.7.dp, hairline, CapsuleShape)
+            )
             .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceEvenly

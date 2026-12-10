@@ -44,6 +44,7 @@ fun MiniPlayer(
     onNext: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
+    glass: Boolean = false,
 ) {
     val colors = LocalAudiooColors.current
     val fill = if (colors.isDark) Color(0x991C1C1E) else Color(0x99FFFFFF)
@@ -53,8 +54,12 @@ fun MiniPlayer(
         modifier = modifier
             .fillMaxWidth()
             .height(62.dp)
-            .background(fill, continuousShape(AudiooRadius.miniPlayer))
-            .border(0.7.dp, hairline, continuousShape(AudiooRadius.miniPlayer))
+            .then(
+                if (glass) Modifier
+                else Modifier
+                    .background(fill, continuousShape(AudiooRadius.miniPlayer))
+                    .border(0.7.dp, hairline, continuousShape(AudiooRadius.miniPlayer))
+            )
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
