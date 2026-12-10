@@ -71,6 +71,9 @@
                 android:id="@+id/controlPanelView"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/bottom_sheet_expand_height"
+                android:layout_marginStart="12dp"
+                android:layout_marginEnd="12dp"
+                android:layout_marginBottom="6dp"
                 app:behavior_hideable="false"
                 app:behavior_peekHeight="@dimen/bottom_sheet_height"
                 app:layout_behavior="@string/bottom_sheet_behavior"/>

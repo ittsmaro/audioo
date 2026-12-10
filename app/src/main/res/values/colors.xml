@@ -182,4 +182,6 @@
 
     <color name="apple_red">#FF3B30</color>
     <color name="apple_orange">#FF9500</color>
+    <color name="mini_player_card">#E61C1C1E</color>
+    <color name="glass_tint">#B3121212</color>
 </resources>
