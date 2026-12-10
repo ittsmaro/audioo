@@ -223,8 +223,9 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
             )
         }
 
+        val nowPlayingBinding = binding.nowPlaying ?: return
         nowPlayingController = NowPlayingScreenController(
-            binding.nowPlaying,
+            nowPlayingBinding,
             object : NowPlayingScreenController.Callbacks {
                 override fun onPlayPauseClicked() {
                     if (isPlaying) presenter.onStopButtonClicked() else presenter.onPlayButtonClicked()
@@ -249,15 +250,15 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
             }
         )
 
-        binding.nowPlaying.vpNowPages.adapter = FragmentPagerAdapter(
+        nowPlayingBinding.vpNowPages.adapter = FragmentPagerAdapter(
             this,
             listOf(
                 FragmentBuilder(NOW_PLAYING_LYRICS_PAGE, ::LyricsFragment),
                 FragmentBuilder(NOW_PLAYING_QUEUE_PAGE, ::PlayQueueFragment)
             )
         )
-        binding.nowPlaying.vpNowPages.offscreenPageLimit = 1
-        binding.nowPlaying.vpNowPages.reduceDragSensitivityBy(4)
+        nowPlayingBinding.vpNowPages.offscreenPageLimit = 1
+        nowPlayingBinding.vpNowPages.reduceDragSensitivityBy(4)
 
         binding.navigationView.setNavigationItemSelectedListener(this::onNavigationItemSelected)
         val headerView = binding.navigationView.inflateHeaderView(R.layout.partial_drawer_header)
@@ -467,7 +468,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     }
 
     override fun showCurrentQueueItem(item: PlayQueueItem?) {
-        nowPlayingController.setCompositionInfo(item?.composition?.title, item?.composition?.artist)
+        nowPlayingController.setCompositionInfo(item?.title, item?.artist)
         binding.controlPanelView.showCurrentQueueItem(item, this::onCompositionMenuClicked)
     }
 
