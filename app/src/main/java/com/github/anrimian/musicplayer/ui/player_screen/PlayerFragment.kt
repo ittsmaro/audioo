@@ -105,6 +105,10 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         private const val NO_ITEM = -1
         private const val NOW_PLAYING_LYRICS_PAGE = 100L
         private const val NOW_PLAYING_QUEUE_PAGE = 101L
+        private const val GLASS_REFRESH_INTERVAL = 600L
+        private const val NOW_PLAYING_ARTWORK_PAGE_INDEX = 0
+        private const val NOW_PLAYING_LYRICS_PAGE_INDEX = 1
+        private const val NOW_PLAYING_QUEUE_PAGE_INDEX = 2
         private const val SELECTED_DRAWER_ITEM = "selected_drawer_item"
 
         fun newInstance(
@@ -181,6 +185,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
 
         navigationDrawerWrapper = NavigationDrawerWrapper(binding.drawer)
         navigationDrawerWrapper.setupWithNavigation(navigation)
+        binding.drawer.setDrawerLockMode(DrawerLayout.LOCK_MODE_LOCKED_CLOSED)
         viewDisposable.add(
             binding.toolbar.getSearchModeObservable()
                 .subscribe(navigationDrawerWrapper::onSearchModeChanged)
@@ -259,6 +264,13 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         )
         nowPlayingBinding.vpNowPages.offscreenPageLimit = 1
         nowPlayingBinding.vpNowPages.reduceDragSensitivityBy(4)
+
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            onNavigationItemSelected(item)
+            true
+        }
+        binding.vBottomGlass.setSource(binding.drawerFragmentContainer)
+        startGlassRefresh()
 
         binding.navigationView.setNavigationItemSelectedListener(this::onNavigationItemSelected)
         val headerView = binding.navigationView.inflateHeaderView(R.layout.partial_drawer_header)
@@ -370,6 +382,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
 
     override fun onDestroyView() {
         super.onDestroyView()
+        stopGlassRefresh()
         toolbarNavigationWrapper.release()
         navigationDrawerWrapper.release()
         viewDisposable.clear()
@@ -388,11 +401,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         } else {
             nowPlayingController.close()
         }
-        if (expanded) {
-            playerPanelWrapper.expandBottomPanel(true)
-        } else {
-            playerPanelWrapper.collapseBottomPanel()
-        }
+        playerPanelWrapper.collapseBottomPanel()
     }
 
     override fun showPlayerContentPage(position: Int) {
@@ -403,6 +412,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         val itemId = ScreensMap.getMenuId(selectedDrawerScreenId)
         selectedDrawerItemId = itemId
         binding.navigationView.setCheckedItem(itemId)
+        binding.bottomNavigation.menu.findItem(itemId)?.isChecked = true
         when (selectedDrawerScreenId) {
             Screens.LIBRARY -> presenter.onLibraryScreenSelected()
             Screens.PLAY_LISTS -> {
@@ -697,11 +707,12 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         val menu = AndroidUtils.createMenu(requireContext(), R.menu.player_pager_menu)
 
         PopupMenuWindow.showPopup(view, menu, Gravity.BOTTOM) { item ->
-            val position = when (item.itemId) {
-                R.id.menu_lyrics -> 0
-                else -> 1
+            val page = when (item.itemId) {
+                R.id.menu_lyrics -> NOW_PLAYING_LYRICS_PAGE_INDEX
+                else -> NOW_PLAYING_QUEUE_PAGE_INDEX
             }
-            binding.vpPlayContent.currentItem = position
+            nowPlayingController.open()
+            nowPlayingController.showPage(page)
         }
     }
 
@@ -741,5 +752,19 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         val max = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
         val value = max * percent.coerceIn(0, 100) / 100
         audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, value, 0)
+    }
+    private val glassRefreshRunnable = object : Runnable {
+        override fun run() {
+            binding.vBottomGlass.refresh()
+            view?.postDelayed(this, GLASS_REFRESH_INTERVAL)
+        }
+    }
+
+    private fun startGlassRefresh() {
+        view?.postDelayed(glassRefreshRunnable, GLASS_REFRESH_INTERVAL)
+    }
+
+    private fun stopGlassRefresh() {
+        view?.removeCallbacks(glassRefreshRunnable)
     }
 }

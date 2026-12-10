@@ -84,6 +84,32 @@
             app:layout_constraintStart_toStartOf="@id/toolbar"
             app:layout_constraintEnd_toEndOf="@id/toolbar"/>
 
+        <FrameLayout
+            android:id="@+id/flBottomBar"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <com.github.anrimian.musicplayer.ui.player_screen.nowplaying.GlassSurfaceView
+                android:id="@+id/vBottomGlass"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottomNavigation"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_gravity="bottom"
+                android:background="@android:color/transparent"
+                app:itemIconTint="#FFFFFFFF"
+                app:itemTextColor="#FFFFFFFF"
+                app:labelVisibilityMode="labeled"
+                app:menu="@menu/bottom_navigation" />
+
+        </FrameLayout>
+
         <include
             android:id="@+id/nowPlaying"
             layout="@layout/partial_now_playing"
