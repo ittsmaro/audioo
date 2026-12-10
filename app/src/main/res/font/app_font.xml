@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Single switch point for the app typeface.
+  To change the app font, replace the four ttf files in this folder
+  (app_regular / app_medium / app_semibold / app_bold) with the same names.
+  Nothing else in the app references a font resource by name.
+  Compose uses the same four files through AppTypography.plexFamily.
+-->
+<font-family xmlns:app="http://schemas.android.com/apk/res-auto">
+    <font app:font="@font/app_regular" app:fontStyle="normal" app:fontWeight="400" />
+    <font app:font="@font/app_medium" app:fontStyle="normal" app:fontWeight="500" />
+    <font app:font="@font/app_semibold" app:fontStyle="normal" app:fontWeight="600" />
+    <font app:font="@font/app_bold" app:fontStyle="normal" app:fontWeight="700" />
+</font-family>

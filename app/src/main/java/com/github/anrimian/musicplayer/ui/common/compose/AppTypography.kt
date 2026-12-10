@@ -51,11 +51,11 @@ import androidx.compose.ui.unit.sp
  * =================================================================
  */
 
-val plexFamily = FontFamily(
-    Font(R.font.plex_regular, FontWeight.Normal),
-    Font(R.font.plex_medium, FontWeight.Medium),
-    Font(R.font.plex_semibold, FontWeight.SemiBold),
-    Font(R.font.plex_bold, FontWeight.Bold)
+val appFontFamily = FontFamily(
+    Font(R.font.app_regular, FontWeight.Normal),
+    Font(R.font.app_medium, FontWeight.Medium),
+    Font(R.font.app_semibold, FontWeight.SemiBold),
+    Font(R.font.app_bold, FontWeight.Bold)
 )
 
 private val defaultTypography = Typography()
@@ -65,37 +65,37 @@ val xmlCompatStyle = PlatformTextStyle(
 )
 val OldSchoolTypography = Typography(
     bodyLarge = defaultTypography.bodyLarge.copy(
-        fontFamily = plexFamily,
+        fontFamily = appFontFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle
     ),
     bodyMedium = defaultTypography.bodyMedium.copy(
-        fontFamily = plexFamily,
+        fontFamily = appFontFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle
     ),
     bodySmall = defaultTypography.bodySmall.copy(
-        fontFamily = plexFamily,
+        fontFamily = appFontFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle
     ),
     titleMedium = defaultTypography.titleMedium.copy(
-        fontFamily = plexFamily,
+        fontFamily = appFontFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle
     ),
     labelLarge = defaultTypography.labelLarge.copy(
-        fontFamily = plexFamily,
+        fontFamily = appFontFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle
     ),
     labelSmall = defaultTypography.labelSmall.copy(
-        fontFamily = plexFamily,
+        fontFamily = appFontFamily,
         letterSpacing = 0.sp,
         lineHeight = TextUnit.Unspecified,
         platformStyle = xmlCompatStyle
