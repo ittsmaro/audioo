@@ -3,17 +3,8 @@ package com.github.anrimian.musicplayer.ui.ios
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.graphics.drawscope.drawLayer
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.runtime.mutableFloatStateOf
-import com.github.anrimian.musicplayer.ui.ios.components.GlassSurface
-import com.github.anrimian.musicplayer.ui.ios.theme.AudiooRadius
-import com.github.anrimian.musicplayer.ui.ios.theme.CapsuleShape
-import com.github.anrimian.musicplayer.ui.ios.theme.continuousShape
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -92,15 +83,10 @@ fun AudiooRoot() {
             .fillMaxSize()
             .background(colors.background)
     ) {
-        val contentLayer = androidx.compose.ui.graphics.rememberGraphicsLayer()
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
-                .drawWithContent {
-                    contentLayer.record { this@drawWithContent.drawContent() }
-                    drawLayer(contentLayer)
-                }
         ) {
             Box(modifier = Modifier.weight(1f)) {
                 when (tab) {
@@ -135,56 +121,20 @@ fun AudiooRoot() {
         ) {
             val composition = current
             if (composition != null) {
-                var miniPlayerTop by remember { mutableFloatStateOf(0f) }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(62.dp)
-                        .onGloballyPositioned { coordinates ->
-                            miniPlayerTop = coordinates.positionInRoot().y
-                        }
-                ) {
-                    GlassSurface(
-                        source = contentLayer,
-                        offsetY = { miniPlayerTop },
-                        shape = continuousShape(AudiooRadius.miniPlayer),
-                        tint = if (colors.isDark) Color(0x991C1C1E) else Color(0x99FFFFFF),
-                        modifier = Modifier.fillMaxSize()
-                    )
-                    MiniPlayer(
-                        composition = composition,
-                        isPlaying = isPlaying,
-                        position = position,
-                        onPlayPause = { player.playOrPause() },
-                        onNext = { service.skipToNext() },
-                        onOpen = { playerOpened = true },
-                        glass = true
-                    )
-                }
+                MiniPlayer(
+                    composition = composition,
+                    isPlaying = isPlaying,
+                    position = position,
+                    onPlayPause = { player.playOrPause() },
+                    onNext = { service.skipToNext() },
+                    onOpen = { playerOpened = true }
+                )
                 Spacer(Modifier.height(AudiooSpacing.xs))
             }
-            var tabBarTop by remember { mutableFloatStateOf(0f) }
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(58.dp)
-                    .onGloballyPositioned { coordinates ->
-                        tabBarTop = coordinates.positionInRoot().y
-                    }
-            ) {
-                GlassSurface(
-                    source = contentLayer,
-                    offsetY = { tabBarTop },
-                    shape = CapsuleShape,
-                    tint = if (colors.isDark) Color(0x661C1C1E) else Color(0x66FFFFFF),
-                    modifier = Modifier.fillMaxSize()
-                )
-                TabBar(
-                    selected = tab,
-                    onSelect = { tab = it },
-                    glass = true
-                )
-            }
+            TabBar(
+                selected = tab,
+                onSelect = { tab = it }
+            )
         }
 
         val openComposition = current
