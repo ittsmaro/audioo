@@ -10,7 +10,7 @@ import io.reactivex.rxjava3.disposables.Disposable
 
 /** Collects a stream into Compose state for as long as the composable is alive. */
 @Composable
-fun <T> Observable<T>.collectAsState(initial: T): State<T> {
+fun <T : Any> Observable<T>.collectAsState(initial: T): State<T> {
     val state = remember(this) { mutableStateOf(initial) }
     DisposableEffect(this) {
         val disposable: Disposable = subscribe { state.value = it }

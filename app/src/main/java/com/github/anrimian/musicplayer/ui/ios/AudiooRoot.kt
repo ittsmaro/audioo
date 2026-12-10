@@ -35,6 +35,8 @@ import java.util.concurrent.TimeUnit
 
 enum class AudiooTab { Library, Search, Playlists, Settings }
 
+data class NowPlaying(val composition: Composition?)
+
 /**
  * The whole interface: a tab of content, a floating glass tab bar over it,
  * and the mini player riding above the bar.
@@ -53,10 +55,11 @@ fun AudiooRoot() {
         service.getCompositionsObservable(null)
     }.collectAsState(emptyList<Composition>())
 
-    val current by remember {
+    val nowPlaying by remember {
         player.getCurrentSourceObservable()
-            .map { source -> (source.value as? LibraryCompositionSource)?.composition }
-    }.collectAsState(null as Composition?)
+            .map { source -> NowPlaying((source.value as? LibraryCompositionSource)?.composition) }
+    }.collectAsState(NowPlaying(null))
+    val current = nowPlaying.composition
 
     val isPlaying by remember {
         player.getIsPlayingStateObservable()

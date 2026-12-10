@@ -10,7 +10,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.github.anrimian.musicplayer.R
@@ -28,11 +28,6 @@ object AudiooType {
         Font(R.font.app_bold, FontWeight.Bold)
     )
 
-    private val trim = LineHeightStyle(
-        alignment = LineHeightStyle.Alignment.Center,
-        trim = LineHeightStyle.Trim.Both
-    )
-
     private fun style(
         size: Int,
         lineHeight: Int,
@@ -44,8 +39,7 @@ object AudiooType {
         lineHeight = lineHeight.sp,
         fontWeight = weight,
         letterSpacing = tracking.sp,
-        lineHeightStyle = trim,
-        includeFontPadding = false
+        platformStyle = PlatformTextStyle(includeFontPadding = false)
     )
 
     val largeTitle = style(34, 41, FontWeight.Bold, -0.4f)
