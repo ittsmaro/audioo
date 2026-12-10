@@ -1,5 +1,7 @@
 package com.github.anrimian.musicplayer.ui.player_screen
 
+import android.content.Context
+import android.media.AudioManager
 import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -59,6 +61,8 @@ import com.github.anrimian.musicplayer.ui.library.genres.items.GenreItemsFragmen
 import com.github.anrimian.musicplayer.ui.library.genres.list.GenresListFragment
 import com.github.anrimian.musicplayer.ui.main.setup.SetupFragment
 import com.github.anrimian.musicplayer.ui.player_screen.lyrics.LyricsFragment
+import com.github.anrimian.musicplayer.ui.player_screen.nowplaying.ArtworkColors
+import com.github.anrimian.musicplayer.ui.player_screen.nowplaying.NowPlayingScreenController
 import com.github.anrimian.musicplayer.ui.player_screen.queue.PlayQueueFragment
 import com.github.anrimian.musicplayer.ui.player_screen.view.PlayerScreenBinder
 import com.github.anrimian.musicplayer.ui.player_screen.view.wrappers.NavigationDrawerWrapper
@@ -130,6 +134,8 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     private lateinit var navigationDrawerWrapper: NavigationDrawerWrapper
     private lateinit var toolbarNavigationWrapper: ToolbarNavigationWrapper
     private lateinit var playerPanelWrapper: PlayerPanelWrapper
+    private lateinit var nowPlayingController: NowPlayingScreenController
+    private var isPlaying = false
 
     private val pagerFragments = ArrayList<FragmentBuilder>()
     private lateinit var playerPagerAdapter: FragmentPagerAdapter
@@ -214,6 +220,32 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
                 navigationDrawerWrapper::onBottomSheetOpened
             )
         }
+
+        nowPlayingController = NowPlayingScreenController(
+            binding.nowPlaying,
+            object : NowPlayingScreenController.Callbacks {
+                override fun onPlayPauseClicked() {
+                    if (isPlaying) presenter.onStopButtonClicked() else presenter.onPlayButtonClicked()
+                }
+
+                override fun onNextClicked() = presenter.onSkipToNextButtonClicked()
+
+                override fun onPreviousClicked() = presenter.onSkipToPreviousButtonClicked()
+
+                override fun onSeekTo(percent: Int) {
+                    presenter.onSeekStart()
+                    presenter.onSeekStop(percent)
+                }
+
+                override fun onVolumeChanged(percent: Int) = setStreamVolume(percent)
+
+                override fun onLyricsClicked() = nowPlayingController.showPage(1)
+
+                override fun onQueueClicked() = nowPlayingController.showPage(2)
+
+                override fun onCloseClicked() = nowPlayingController.close()
+            }
+        )
 
         binding.navigationView.setNavigationItemSelectedListener(this::onNavigationItemSelected)
         val headerView = binding.navigationView.inflateHeaderView(R.layout.partial_drawer_header)
@@ -339,6 +371,11 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
 
     override fun setButtonPanelState(expanded: Boolean) {
         if (expanded) {
+            nowPlayingController.open()
+        } else {
+            nowPlayingController.close()
+        }
+        if (expanded) {
             playerPanelWrapper.expandBottomPanel(true)
         } else {
             playerPanelWrapper.collapseBottomPanel()
@@ -404,6 +441,8 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     }
 
     override fun showPlayingState(isPlaying: Boolean) {
+        this.isPlaying = isPlaying
+        nowPlayingController.setPlayState(isPlaying)
         binding.controlPanelView.showPlayingState(
             isPlaying,
             { presenter.onStopButtonClicked() },
@@ -416,11 +455,13 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     }
 
     override fun showCurrentQueueItem(item: PlayQueueItem?) {
+        nowPlayingController.setCompositionInfo(item?.composition?.title, item?.composition?.artist)
         binding.controlPanelView.showCurrentQueueItem(item, this::onCompositionMenuClicked)
     }
 
     override fun showCurrentItemCover(item: PlayQueueItem?) {
         binding.controlPanelView.showCurrentItemCover(item)
+        loadNowPlayingCover(item)
     }
 
     override fun showRepeatMode(mode: Int) {
@@ -434,6 +475,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     }
 
     override fun showTrackState(currentPosition: Long, duration: Long) {
+        nowPlayingController.setPlaybackPosition(currentPosition, duration)
         binding.controlPanelView.showTrackState(currentPosition, duration)
     }
 
@@ -520,6 +562,9 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     }
 
     override fun onVolumeChanged(volume: Long) {
+        val audioManager = context?.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+        val maxVolume = audioManager?.getStreamMaxVolume(AudioManager.STREAM_MUSIC) ?: 15
+        nowPlayingController.setVolume((volume * 100 / maxVolume).toInt())
         binding.controlPanelView.showVolume(VolumeState.from(volume))
     }
 
@@ -662,4 +707,26 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         }
     }
 
+    private fun loadNowPlayingCover(item: PlayQueueItem?) {
+        if (item == null) {
+            nowPlayingController.setArtwork(null, 0, 0)
+            return
+        }
+        Components.getAppComponent()
+            .imageLoader()
+            .loadImage(item) { bitmap ->
+                val colors = ArtworkColors.of(bitmap)
+                view?.post {
+                    if (isAdded) nowPlayingController.setArtwork(bitmap, colors[0], colors[1])
+                }
+            }
+    }
+
+    private fun setStreamVolume(percent: Int) {
+        val audioManager = requireContext().getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+            ?: return
+        val max = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC)
+        val value = max * percent.coerceIn(0, 100) / 100
+        audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, value, 0)
+    }
 }

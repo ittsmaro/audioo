@@ -21,7 +21,7 @@ class NowPlayingScreenController(
         fun onPlayPauseClicked()
         fun onNextClicked()
         fun onPreviousClicked()
-        fun onSeekTo(position: Long)
+        fun onSeekTo(percent: Int)
         fun onVolumeChanged(percent: Int)
         fun onLyricsClicked()
         fun onQueueClicked()
@@ -53,9 +53,7 @@ class NowPlayingScreenController(
 
             override fun onStopTrackingTouch(seekBar: SeekBar) {
                 isUserSeeking = false
-                if (duration > 0) {
-                    callbacks.onSeekTo(duration * seekBar.progress / seekBar.max)
-                }
+                callbacks.onSeekTo(seekBar.progress)
             }
         })
 
@@ -71,6 +69,12 @@ class NowPlayingScreenController(
     }
 
     fun isOpened(): Boolean = isOpened
+
+    fun showPage(index: Int) {
+        if (binding.vpNowPages.adapter != null) {
+            binding.vpNowPages.setCurrentItem(index, true)
+        }
+    }
 
     fun open() {
         if (isOpened) return
