@@ -40,6 +40,7 @@ class NowPlayingScreenController(
         main.btnNowNext.setOnClickListener { callbacks.onNextClicked() }
         main.btnNowPrevious.setOnClickListener { callbacks.onPreviousClicked() }
         binding.btnNowLyrics.setOnClickListener { callbacks.onLyricsClicked() }
+        binding.vNowGrip.setOnClickListener { callbacks.onCloseClicked() }
         binding.btnNowQueue.setOnClickListener { callbacks.onQueueClicked() }
 
         main.sbNowProgress.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {

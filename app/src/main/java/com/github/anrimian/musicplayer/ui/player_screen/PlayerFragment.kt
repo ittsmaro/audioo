@@ -1,6 +1,7 @@
 package com.github.anrimian.musicplayer.ui.player_screen
 
 import android.content.Context
+import androidx.activity.OnBackPressedCallback
 import android.media.AudioManager
 import android.os.Bundle
 import android.view.Gravity
@@ -142,6 +143,12 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     private lateinit var playerPanelWrapper: PlayerPanelWrapper
     private lateinit var nowPlayingController: NowPlayingScreenController
     private var isPlaying = false
+    private val nowPlayingBackCallback = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            nowPlayingController.close()
+            presenter.onBottomPanelCollapsed()
+        }
+    }
 
     private val pagerFragments = ArrayList<FragmentBuilder>()
     private lateinit var playerPagerAdapter: FragmentPagerAdapter
@@ -251,7 +258,11 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
 
                 override fun onQueueClicked() = nowPlayingController.showPage(2)
 
-                override fun onCloseClicked() = nowPlayingController.close()
+                override fun onCloseClicked() {
+                    nowPlayingController.close()
+                    nowPlayingBackCallback.isEnabled = false
+                    presenter.onBottomPanelCollapsed()
+                }
             }
         )
 
@@ -265,6 +276,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         nowPlayingBinding.vpNowPages.offscreenPageLimit = 1
         nowPlayingBinding.vpNowPages.reduceDragSensitivityBy(4)
 
+        requireActivity().onBackPressedDispatcher.addCallback(viewLifecycleOwner, nowPlayingBackCallback)
         binding.bottomNavigation?.setOnItemSelectedListener { item ->
             onNavigationItemSelected(item)
             true
@@ -396,6 +408,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     override fun getCoordinatorLayout() = binding.clPlayerPagerContainer
 
     override fun setButtonPanelState(expanded: Boolean) {
+        nowPlayingBackCallback.isEnabled = expanded
         if (expanded) {
             nowPlayingController.open(binding.controlPanelView)
         } else {
