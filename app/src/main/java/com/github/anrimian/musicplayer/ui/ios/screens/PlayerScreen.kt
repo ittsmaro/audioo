@@ -62,6 +62,9 @@ fun PlayerScreen(
     onLyrics: () -> Unit,
     onQueue: () -> Unit,
     modifier: Modifier = Modifier,
+    queueItems: List<com.github.anrimian.musicplayer.domain.models.play_queue.PlayQueueItem> = emptyList(),
+    currentItemId: Long? = null,
+    onQueueItemClick: (Int) -> Unit = {},
 ) {
     Box(modifier = modifier.fillMaxSize().background(Color.Black)) {
 
@@ -85,6 +88,13 @@ fun PlayerScreen(
                 )
         )
 
+        val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { 2 })
+
+        androidx.compose.foundation.pager.HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.fillMaxSize()
+        ) { page ->
+            if (page == 0) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -177,6 +187,21 @@ fun PlayerScreen(
             }
 
             Spacer(Modifier.height(AudiooSpacing.l))
+        }
+            } else {
+                androidx.compose.foundation.layout.Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .statusBarsPadding()
+                        .navigationBarsPadding()
+                ) {
+                    com.github.anrimian.musicplayer.ui.ios.screens.QueuePage(
+                        items = queueItems,
+                        currentItemId = currentItemId,
+                        onSelect = onQueueItemClick
+                    )
+                }
+            }
         }
     }
 }

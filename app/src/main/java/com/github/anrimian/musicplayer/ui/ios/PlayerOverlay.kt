@@ -39,6 +39,9 @@ fun PlayerOverlay(
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
     onPrevious: () -> Unit,
+    queueItems: List<com.github.anrimian.musicplayer.domain.models.play_queue.PlayQueueItem> = emptyList(),
+    currentItemId: Long? = null,
+    onQueueItemClick: (Int) -> Unit = {},
 ) {
     val density = LocalDensity.current
     val screenHeightPx = with(density) { LocalConfiguration.current.screenHeightDp.dp.toPx() }
@@ -104,7 +107,10 @@ fun PlayerOverlay(
             onNext = onNext,
             onPrevious = onPrevious,
             onLyrics = { },
-            onQueue = { }
+            onQueue = { },
+            queueItems = queueItems,
+            currentItemId = currentItemId,
+            onQueueItemClick = onQueueItemClick
         )
     }
 }

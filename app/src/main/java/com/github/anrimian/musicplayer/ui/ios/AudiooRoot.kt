@@ -64,6 +64,10 @@ fun AudiooRoot() {
     }.collectAsState(NowPlaying(null))
     val current = nowPlaying.composition
 
+    val queue by remember {
+        app.libraryPlayerInteractor().getPlayQueueObservable().toObservable()
+    }.collectAsState(emptyList<com.github.anrimian.musicplayer.domain.models.play_queue.PlayQueueItem>())
+
     val isPlaying by remember {
         player.getIsPlayingStateObservable()
     }.collectAsState(false)
@@ -150,7 +154,12 @@ fun AudiooRoot() {
                 },
                 onPlayPause = { player.playOrPause() },
                 onNext = { service.skipToNext() },
-                onPrevious = { service.skipToPrevious() }
+                onPrevious = { service.skipToPrevious() },
+                queueItems = queue,
+                currentItemId = queue.firstOrNull { it.id == openComposition.id }?.itemId,
+                onQueueItemClick = { index ->
+                    queue.getOrNull(index)?.let { app.libraryPlayerInteractor().skipToItem(it.itemId) }
+                }
             )
         }
     }
