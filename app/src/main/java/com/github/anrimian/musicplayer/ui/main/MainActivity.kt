@@ -18,6 +18,7 @@ import com.github.anrimian.musicplayer.databinding.DialogErrorReportBinding
 import com.github.anrimian.musicplayer.di.Components
 import com.github.anrimian.musicplayer.ui.common.activity.BaseAppCompatActivity
 import com.github.anrimian.musicplayer.ui.main.setup.SetupFragment
+import com.github.anrimian.musicplayer.ui.ios.AudiooFragment
 import com.github.anrimian.musicplayer.ui.player_screen.PlayerFragment
 import com.github.anrimian.musicplayer.ui.utils.AndroidUtils
 import com.github.anrimian.musicplayer.ui.utils.ViewUtils
@@ -110,7 +111,7 @@ class MainActivity : BaseAppCompatActivity() {
         if (!AndroidUtils.isLaunchedFromHistory(this)) {
             playlistUri = getPlaylistArg(intent)
         }
-        startFragment(PlayerFragment.newInstance(openPlayQueue, playlistUri))
+        startFragment(AudiooFragment())
     }
 
     private fun startFragment(fragment: Fragment) {
