@@ -1,21 +1,21 @@
 package com.github.anrimian.musicplayer.ui.ios
 
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.VectorConverter
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.animation.core.animate
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
@@ -23,7 +23,6 @@ import com.github.anrimian.musicplayer.domain.models.composition.Composition
 import com.github.anrimian.musicplayer.ui.ios.screens.PlayerScreen
 import com.github.anrimian.musicplayer.ui.ios.theme.AudiooMotion
 import kotlinx.coroutines.launch
-import kotlin.math.abs
 
 /**
  * The full screen player as a sheet over the app: it grows out of the mini player,
@@ -56,7 +55,7 @@ fun PlayerOverlay(
         }
     }
 
-    if (progress.value <= 0.001f && !opened) {
+    if (!opened && progress.value <= 0.001f) {
         return
     }
 
@@ -66,44 +65,35 @@ fun PlayerOverlay(
             .graphicsLayer {
                 val p = progress.value
                 val startScale = 0.92f
-                scaleX = startScale + (1f - startScale) * p
-                scaleY = startScale + (1f - startScale) * p
+                val dragFraction = (dragOffset / screenHeightPx).coerceIn(0f, 1f)
+                scaleX = (startScale + (1f - startScale) * p) * (1f - dragFraction * 0.06f)
+                scaleY = (startScale + (1f - startScale) * p) * (1f - dragFraction * 0.03f)
                 translationY = (1f - p) * with(density) { 28.dp.toPx() } + dragOffset
                 alpha = p.coerceIn(0f, 1f)
-                val dragFraction = (dragOffset / screenHeightPx).coerceIn(0f, 1f)
-                // the sheet shrinks a little as it is pulled down, the way a card does
-                scaleX *= (1f - dragFraction * 0.08f)
-                scaleY *= (1f - dragFraction * 0.04f)
             }
-            .pointerInput(Unit) {
-                detectVerticalDragGestures(
-                    onDragEnd = {
-                        val distance = dragOffset
-                        val fraction = distance / screenHeightPx
-                        val shouldClose = fraction > 0.28f || (distance > 0 && velocityY() > 2200f)
-                        if (shouldClose) {
-                            dragOffset = 0f
-                            onClose()
-                        } else {
-                            scope.launch {
-                                val current = dragOffset
-                                animate(
-                                    initialValue = current,
-                                    targetValue = 0f,
-                                    animationSpec = AudiooMotion.snappy()
-                                ) { value, _ ->
-                                    dragOffset = value
-                                }
-                            }
-                        }
-                    },
-                    onVerticalDrag = { _, delta ->
-                        if (delta > 0f || dragOffset > 0f) {
-                            dragOffset = (dragOffset + delta).coerceAtLeast(0f)
+            .draggable(
+                orientation = Orientation.Vertical,
+                state = rememberDraggableState { delta ->
+                    dragOffset = (dragOffset + delta).coerceAtLeast(0f)
+                },
+                onDragStopped = { velocity ->
+                    val fraction = dragOffset / screenHeightPx
+                    val fastEnough = velocity > 1800f
+                    if (fraction > 0.28f || fastEnough) {
+                        dragOffset = 0f
+                        onClose()
+                    } else {
+                        val from = dragOffset
+                        scope.launch {
+                            animate(
+                                initialValue = from,
+                                targetValue = 0f,
+                                animationSpec = AudiooMotion.snappy()
+                            ) { value, _ -> dragOffset = value }
                         }
                     }
-                )
-            }
+                }
+            )
     ) {
         PlayerScreen(
             composition = composition,
@@ -116,22 +106,5 @@ fun PlayerOverlay(
             onLyrics = { },
             onQueue = { }
         )
-    }
-}
-
-private fun androidx.compose.ui.input.pointer.PointerInputScope.velocityY(): Float = 0f
-
-private suspend fun animate(
-    initialValue: Float,
-    targetValue: Float,
-    animationSpec: androidx.compose.animation.core.AnimationSpec<Float>,
-    block: (Float, Float) -> Unit,
-) {
-    androidx.compose.animation.core.animate(
-        initialValue = initialValue,
-        targetValue = targetValue,
-        animationSpec = animationSpec
-    ) { value, velocity ->
-        block(value, velocity)
     }
 }
