@@ -39,6 +39,7 @@ fun PlayerOverlay(
     onPlayPause: () -> Unit,
     onNext: () -> Unit,
     onPrevious: () -> Unit,
+    lyrics: String? = null,
     queueItems: List<com.github.anrimian.musicplayer.domain.models.play_queue.PlayQueueItem> = emptyList(),
     currentItemId: Long? = null,
     onQueueItemClick: (Int) -> Unit = {},
@@ -108,6 +109,7 @@ fun PlayerOverlay(
             onPrevious = onPrevious,
             onLyrics = { },
             onQueue = { },
+            lyrics = lyrics,
             queueItems = queueItems,
             currentItemId = currentItemId,
             onQueueItemClick = onQueueItemClick

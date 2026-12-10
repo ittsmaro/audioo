@@ -9,7 +9,7 @@ object Constants {
 
     const val LITE_VERSION_NAME = SYNC_VERSION_NAME
     /**Even numbers only, increase only by 2*/
-    const val LITE_VERSION_CODE = 8
+    const val LITE_VERSION_CODE = 9
     const val LITE_VERSION_CODE_LEGACY = LITE_VERSION_CODE - 1
 
     const val SYNC_PACKAGE_NAME = "com.github.anrimian.musicplayer"

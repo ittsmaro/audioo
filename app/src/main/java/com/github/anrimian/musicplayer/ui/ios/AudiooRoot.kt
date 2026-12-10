@@ -31,6 +31,8 @@ import com.github.anrimian.musicplayer.ui.ios.components.MiniPlayer
 import com.github.anrimian.musicplayer.ui.ios.components.TabBar
 import com.github.anrimian.musicplayer.ui.ios.screens.LibraryScreen
 import com.github.anrimian.musicplayer.ui.ios.screens.SettingsScreen
+import dev.chrisbanes.haze.hazeSource
+import dev.chrisbanes.haze.rememberHazeState
 import com.github.anrimian.musicplayer.ui.ios.theme.AudiooSpacing
 import com.github.anrimian.musicplayer.ui.ios.theme.LocalAudiooColors
 import io.reactivex.rxjava3.core.Observable
@@ -51,6 +53,8 @@ fun AudiooRoot() {
     val player = remember { app.playerInteractor() }
     val service = remember { app.musicServiceInteractor() }
 
+    val hazeState = rememberHazeState()
+
     var tab by remember { mutableStateOf(AudiooTab.Library) }
     var playerOpened by remember { mutableStateOf(false) }
 
@@ -67,6 +71,18 @@ fun AudiooRoot() {
     val queue by remember {
         app.libraryPlayerInteractor().getPlayQueueObservable().toObservable()
     }.collectAsState(emptyList<com.github.anrimian.musicplayer.domain.models.play_queue.PlayQueueItem>())
+
+    val lyrics by remember(current?.id) {
+        val id = current?.id
+        if (id == null) {
+            Observable.just("")
+        } else {
+            app.libraryRepository()
+                .getFullCompositionObservable(id)
+                .map { full -> full.lyrics.orEmpty() }
+                .onErrorReturnItem("")
+        }
+    }.collectAsState("")
 
     val isPlaying by remember {
         player.getIsPlayingStateObservable()
@@ -92,7 +108,11 @@ fun AudiooRoot() {
                 .fillMaxSize()
                 .statusBarsPadding()
         ) {
-            Box(modifier = Modifier.weight(1f)) {
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .hazeSource(hazeState)
+            ) {
                 when (tab) {
                     AudiooTab.Library -> LibraryScreen(
                         compositions = compositions,
@@ -131,13 +151,15 @@ fun AudiooRoot() {
                     position = position,
                     onPlayPause = { player.playOrPause() },
                     onNext = { service.skipToNext() },
-                    onOpen = { playerOpened = true }
+                    onOpen = { playerOpened = true },
+                    hazeState = hazeState
                 )
                 Spacer(Modifier.height(AudiooSpacing.xs))
             }
             TabBar(
                 selected = tab,
-                onSelect = { tab = it }
+                onSelect = { tab = it },
+                hazeState = hazeState
             )
         }
 
@@ -155,6 +177,7 @@ fun AudiooRoot() {
                 onPlayPause = { player.playOrPause() },
                 onNext = { service.skipToNext() },
                 onPrevious = { service.skipToPrevious() },
+                lyrics = lyrics,
                 queueItems = queue,
                 currentItemId = queue.firstOrNull { it.id == openComposition.id }?.itemId,
                 onQueueItemClick = { index ->

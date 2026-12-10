@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -44,9 +45,10 @@ fun MiniPlayer(
     onNext: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
-    glass: Boolean = false,
+    hazeState: dev.chrisbanes.haze.HazeState? = null,
 ) {
     val colors = LocalAudiooColors.current
+    val glassStyle = rememberGlassBlurStyle()
     val fill = if (colors.isDark) Color(0x991C1C1E) else Color(0x99FFFFFF)
     val hairline = if (colors.isDark) Color(0x26FFFFFF) else Color(0x12000000)
 
@@ -54,12 +56,10 @@ fun MiniPlayer(
         modifier = modifier
             .fillMaxWidth()
             .height(62.dp)
-            .then(
-                if (glass) Modifier
-                else Modifier
-                    .background(fill, continuousShape(AudiooRadius.miniPlayer))
-                    .border(0.7.dp, hairline, continuousShape(AudiooRadius.miniPlayer))
-            )
+            .clip(continuousShape(AudiooRadius.miniPlayer))
+            .glassBlur(hazeState, glassStyle)
+            .background(fill, continuousShape(AudiooRadius.miniPlayer))
+            .border(0.7.dp, hairline, continuousShape(AudiooRadius.miniPlayer))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,

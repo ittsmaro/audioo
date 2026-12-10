@@ -1,6 +1,6 @@
 [versions]
 agpVersion = "9.0.1"
-kotlinVersion = "2.3.10"
+kotlinVersion = "2.4.21"
 kspVersion = "2.3.3"
 androidJunit5Version = "2.0.1"
 roboelectricJunit5Version = "0.9.0"
@@ -28,6 +28,7 @@ glideVersion = "5.0.5"
 glideComposeVersion = "1.0.0-beta08"
 workManagerVersion = "2.11.2"
 gmsWearableVersion = "19.0.0"
+hazeVersion = "2.2.0"
 
 #ui
 composeBom = "2026.03.01"
@@ -58,6 +59,9 @@ dexmakerMockitoInlineVersion = "2.28.6"
 androidXTestVersion = "1.7.0"
 roboelectricVersion = "4.16.1"
 androidXTestWorkVersion = "2.11.2"
+
+haze = { module = "dev.chrisbanes.haze:haze", version.ref = "hazeVersion" }
+hazeBlur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "hazeVersion" }
 
 #dev tools
 javaxAnnotationVersion = "3.0.2"

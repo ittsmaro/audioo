@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -38,9 +39,10 @@ fun TabBar(
     selected: AudiooTab,
     onSelect: (AudiooTab) -> Unit,
     modifier: Modifier = Modifier,
-    glass: Boolean = false,
+    hazeState: dev.chrisbanes.haze.HazeState? = null,
 ) {
     val colors = LocalAudiooColors.current
+    val glassStyle = rememberGlassBlurStyle()
     val glassFill = if (colors.isDark) Color(0x661C1C1E) else Color(0x66FFFFFF)
     val hairline = if (colors.isDark) Color(0x33FFFFFF) else Color(0x14000000)
 
@@ -48,12 +50,10 @@ fun TabBar(
         modifier = modifier
             .fillMaxWidth()
             .height(58.dp)
-            .then(
-                if (glass) Modifier
-                else Modifier
-                    .background(glassFill, CapsuleShape)
-                    .border(0.7.dp, hairline, CapsuleShape)
-            )
+            .clip(CapsuleShape)
+            .glassBlur(hazeState, glassStyle)
+            .background(glassFill, CapsuleShape)
+            .border(0.7.dp, hairline, CapsuleShape)
             .padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceEvenly

@@ -38,6 +38,7 @@ import com.github.anrimian.musicplayer.domain.interactors.settings.LibrarySettin
 import com.github.anrimian.musicplayer.domain.interactors.storage.StorageScannerInteractor
 import com.github.anrimian.musicplayer.domain.models.common.DeviceCapabilities
 import com.github.anrimian.musicplayer.domain.models.sync.FileKey
+import com.github.anrimian.musicplayer.domain.repositories.LibraryRepository
 import com.github.anrimian.musicplayer.domain.repositories.LoggerRepository
 import com.github.anrimian.musicplayer.domain.repositories.SettingsRepository
 import com.github.anrimian.musicplayer.domain.repositories.StorageSourceRepository
@@ -104,6 +105,7 @@ interface AppComponent {
     fun orderComponent(orderModule: OrderModule): OrderComponent
 
     fun libraryPlayerInteractor(): LibraryPlayerInteractor
+    fun libraryRepository(): LibraryRepository
     fun displaySettingsInteractor(): DisplaySettingsInteractor
     fun playerInteractor(): PlayerInteractor
     fun musicServiceInteractor(): MusicServiceInteractor
