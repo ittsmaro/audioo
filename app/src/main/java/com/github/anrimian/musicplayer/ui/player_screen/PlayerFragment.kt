@@ -265,11 +265,11 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         nowPlayingBinding.vpNowPages.offscreenPageLimit = 1
         nowPlayingBinding.vpNowPages.reduceDragSensitivityBy(4)
 
-        binding.bottomNavigation.setOnItemSelectedListener { item ->
+        binding.bottomNavigation?.setOnItemSelectedListener { item ->
             onNavigationItemSelected(item)
             true
         }
-        binding.vBottomGlass.setSource(binding.drawerFragmentContainer)
+        binding.vBottomGlass?.setSource(binding.drawerFragmentContainer)
         startGlassRefresh()
 
         binding.navigationView.setNavigationItemSelectedListener(this::onNavigationItemSelected)
@@ -412,7 +412,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         val itemId = ScreensMap.getMenuId(selectedDrawerScreenId)
         selectedDrawerItemId = itemId
         binding.navigationView.setCheckedItem(itemId)
-        binding.bottomNavigation.menu.findItem(itemId)?.isChecked = true
+        binding.bottomNavigation?.menu?.findItem(itemId)?.isChecked = true
         when (selectedDrawerScreenId) {
             Screens.LIBRARY -> presenter.onLibraryScreenSelected()
             Screens.PLAY_LISTS -> {
@@ -755,7 +755,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     }
     private val glassRefreshRunnable = object : Runnable {
         override fun run() {
-            binding.vBottomGlass.refresh()
+            binding.vBottomGlass?.refresh()
             view?.postDelayed(this, GLASS_REFRESH_INTERVAL)
         }
     }
