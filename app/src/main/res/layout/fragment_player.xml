@@ -84,6 +84,16 @@
             app:layout_constraintStart_toStartOf="@id/toolbar"
             app:layout_constraintEnd_toEndOf="@id/toolbar"/>
 
+        <include
+            android:id="@+id/nowPlaying"
+            layout="@layout/partial_now_playing"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <com.google.android.material.navigation.NavigationView
