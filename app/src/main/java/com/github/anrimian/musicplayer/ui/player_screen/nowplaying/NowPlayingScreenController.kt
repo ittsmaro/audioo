@@ -29,22 +29,23 @@ class NowPlayingScreenController(
     }
 
     private val root: View = binding.root
+    private val main = binding.nowPlayingMain
 
     private var isOpened = false
     private var isUserSeeking = false
     private var duration: Long = 0
 
     init {
-        binding.btnNowPlayPause.setOnClickListener { callbacks.onPlayPauseClicked() }
-        binding.btnNowNext.setOnClickListener { callbacks.onNextClicked() }
-        binding.btnNowPrevious.setOnClickListener { callbacks.onPreviousClicked() }
+        main.btnNowPlayPause.setOnClickListener { callbacks.onPlayPauseClicked() }
+        main.btnNowNext.setOnClickListener { callbacks.onNextClicked() }
+        main.btnNowPrevious.setOnClickListener { callbacks.onPreviousClicked() }
         binding.btnNowLyrics.setOnClickListener { callbacks.onLyricsClicked() }
         binding.btnNowQueue.setOnClickListener { callbacks.onQueueClicked() }
 
-        binding.sbNowProgress.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+        main.sbNowProgress.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
                 if (!fromUser || duration <= 0) return
-                binding.tvNowElapsed.text = formatTime(duration * progress / seekBar.max)
+                main.tvNowElapsed.text = formatTime(duration * progress / seekBar.max)
             }
 
             override fun onStartTrackingTouch(seekBar: SeekBar) {
@@ -57,7 +58,7 @@ class NowPlayingScreenController(
             }
         })
 
-        binding.sbNowVolume.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+        main.sbNowVolume.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar, progress: Int, fromUser: Boolean) {
                 if (fromUser) callbacks.onVolumeChanged(progress)
             }
@@ -70,9 +71,14 @@ class NowPlayingScreenController(
 
     fun isOpened(): Boolean = isOpened
 
+    /** Switches between the artwork page and the lyrics or queue pages. */
     fun showPage(index: Int) {
-        if (binding.vpNowPages.adapter != null) {
-            binding.vpNowPages.setCurrentItem(index, true)
+        if (binding.vpNowPages.adapter == null) return
+        val showPages = index > 0
+        binding.vpNowPages.visibility = if (showPages) View.VISIBLE else View.GONE
+        binding.nowPlayingMain.root.visibility = if (showPages) View.GONE else View.VISIBLE
+        if (showPages) {
+            binding.vpNowPages.setCurrentItem(index - 1, true)
         }
     }
 
@@ -108,17 +114,17 @@ class NowPlayingScreenController(
     }
 
     fun setArtwork(bitmap: Bitmap?, topColor: Int, bottomColor: Int) {
-        binding.ivNowCover.setImageBitmap(bitmap)
+        main.ivNowCover.setImageBitmap(bitmap)
         binding.vNowBackdrop.setArtwork(bitmap, topColor, bottomColor)
     }
 
     fun setCompositionInfo(title: CharSequence?, artist: CharSequence?) {
-        binding.tvNowTitle.text = title
-        binding.tvNowArtist.text = artist
+        main.tvNowTitle.text = title
+        main.tvNowArtist.text = artist
     }
 
     fun setPlayState(isPlaying: Boolean) {
-        binding.btnNowPlayPause.setImageResource(
+        main.btnNowPlayPause.setImageResource(
             if (isPlaying) R.drawable.ic_now_pause else R.drawable.ic_now_play
         )
     }
@@ -127,20 +133,20 @@ class NowPlayingScreenController(
         duration = compositionDuration
         if (isUserSeeking) return
         if (compositionDuration <= 0) {
-            binding.sbNowProgress.progress = 0
-            binding.tvNowElapsed.text = formatTime(0)
-            binding.tvNowDuration.text = formatTime(0)
+            main.sbNowProgress.progress = 0
+            main.tvNowElapsed.text = formatTime(0)
+            main.tvNowDuration.text = formatTime(0)
             return
         }
         val percent = (position * PERCENT / compositionDuration).toInt().coerceIn(0, PERCENT)
-        binding.sbNowProgress.progress = percent
-        binding.tvNowElapsed.text = formatTime(position)
-        binding.tvNowDuration.text = formatTime(compositionDuration)
+        main.sbNowProgress.progress = percent
+        main.tvNowElapsed.text = formatTime(position)
+        main.tvNowDuration.text = formatTime(compositionDuration)
     }
 
     fun setVolume(percent: Int) {
-        if (!binding.sbNowVolume.isPressed) {
-            binding.sbNowVolume.progress = percent.coerceIn(0, PERCENT)
+        if (!main.sbNowVolume.isPressed) {
+            main.sbNowVolume.progress = percent.coerceIn(0, PERCENT)
         }
     }
 

@@ -28,12 +28,25 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <include
+        android:id="@+id/nowPlayingMain"
+        layout="@layout/partial_now_playing_main"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintTop_toBottomOf="@id/vNowGrip"
+        app:layout_constraintBottom_toTopOf="@id/llNowTabs"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/vpNowPages"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginTop="24dp"
         android:layout_marginBottom="12dp"
+        android:visibility="gone"
         app:layout_constraintTop_toBottomOf="@id/vNowGrip"
         app:layout_constraintBottom_toTopOf="@id/llNowTabs"
         app:layout_constraintStart_toStartOf="parent"
