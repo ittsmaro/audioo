@@ -24,6 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,6 +40,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.launch
 import com.github.anrimian.musicplayer.domain.models.composition.Composition
 import com.github.anrimian.musicplayer.ui.ios.CoverImage
 import com.github.anrimian.musicplayer.ui.ios.theme.AudiooRadius
@@ -88,7 +90,8 @@ fun PlayerScreen(
                 )
         )
 
-        val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { 2 })
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        val pagerState = androidx.compose.foundation.pager.rememberPagerState(pageCount = { 3 })
 
         androidx.compose.foundation.pager.HorizontalPager(
             state = pagerState,
@@ -182,8 +185,14 @@ fun PlayerScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
-                BottomButton(icon = BottomIcon.Lyrics, onClick = onLyrics)
-                BottomButton(icon = BottomIcon.Queue, onClick = onQueue)
+                BottomButton(
+                    icon = BottomIcon.Lyrics,
+                    onClick = { scope.launch { pagerState.animateScrollToPage(2) } }
+                )
+                BottomButton(
+                    icon = BottomIcon.Queue,
+                    onClick = { scope.launch { pagerState.animateScrollToPage(1) } }
+                )
             }
 
             Spacer(Modifier.height(AudiooSpacing.l))
@@ -195,11 +204,15 @@ fun PlayerScreen(
                         .statusBarsPadding()
                         .navigationBarsPadding()
                 ) {
-                    com.github.anrimian.musicplayer.ui.ios.screens.QueuePage(
-                        items = queueItems,
-                        currentItemId = currentItemId,
-                        onSelect = onQueueItemClick
-                    )
+                    if (page == 1) {
+                        QueuePage(
+                            items = queueItems,
+                            currentItemId = currentItemId,
+                            onSelect = onQueueItemClick
+                        )
+                    } else {
+                        LyricsPage(lyrics = composition.lyrics)
+                    }
                 }
             }
         }
