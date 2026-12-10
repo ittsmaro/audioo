@@ -116,7 +116,8 @@ fun AudiooRoot() {
                 .padding(horizontal = AudiooSpacing.s)
                 .padding(bottom = AudiooSpacing.xs)
         ) {
-            if (current != null) {
+            val composition = current
+            if (composition != null) {
                 MiniPlayer(
                     composition = current,
                     isPlaying = isPlaying,
@@ -130,6 +131,23 @@ fun AudiooRoot() {
             TabBar(
                 selected = tab,
                 onSelect = { tab = it }
+            )
+        }
+
+        val openComposition = current
+        if (openComposition != null) {
+            PlayerOverlay(
+                opened = playerOpened,
+                composition = openComposition,
+                isPlaying = isPlaying,
+                position = position,
+                onClose = { playerOpened = false },
+                onSeek = { fraction ->
+                    player.onSeekFinished((openComposition.duration * fraction).toLong())
+                },
+                onPlayPause = { player.playOrPause() },
+                onNext = { service.skipToNext() },
+                onPrevious = { service.skipToPrevious() }
             )
         }
     }
