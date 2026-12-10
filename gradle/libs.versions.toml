@@ -60,15 +60,14 @@ androidXTestVersion = "1.7.0"
 roboelectricVersion = "4.16.1"
 androidXTestWorkVersion = "2.11.2"
 
-haze = { module = "dev.chrisbanes.haze:haze", version.ref = "hazeVersion" }
-hazeBlur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "hazeVersion" }
-
 #dev tools
 javaxAnnotationVersion = "3.0.2"
 
 [libraries]
 #sdk
 kotlinStdLib = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk8", version.ref = "kotlinVersion" }
+haze = { module = "dev.chrisbanes.haze:haze", version.ref = "hazeVersion" }
+hazeBlur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "hazeVersion" }
 
 #support libs
 appCompat = { module = "androidx.appcompat:appcompat", version.ref = "androidXVersion" }
