@@ -28,7 +28,7 @@ glideVersion = "5.0.5"
 glideComposeVersion = "1.0.0-beta08"
 workManagerVersion = "2.11.2"
 gmsWearableVersion = "19.0.0"
-hazeVersion = "2.2.0"
+hazeVersion = "1.6.10"
 
 #ui
 composeBom = "2026.03.01"
@@ -67,7 +67,6 @@ javaxAnnotationVersion = "3.0.2"
 #sdk
 kotlinStdLib = { module = "org.jetbrains.kotlin:kotlin-stdlib-jdk8", version.ref = "kotlinVersion" }
 haze = { module = "dev.chrisbanes.haze:haze", version.ref = "hazeVersion" }
-hazeBlur = { module = "dev.chrisbanes.haze:haze-blur", version.ref = "hazeVersion" }
 
 #support libs
 appCompat = { module = "androidx.appcompat:appcompat", version.ref = "androidXVersion" }

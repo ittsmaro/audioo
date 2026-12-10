@@ -131,7 +131,6 @@ dependencies {
     legacyImplementation(platform(libsLegacy.composeBomLegacy))
     implementation(libs.bundles.compose)
     implementation(libs.haze)
-    implementation(libs.hazeBlur)
     modernImplementation(libs.activityCompose)
     legacyImplementation(libsLegacy.activityComposeLegacy)
     modernImplementation(libs.viewModelCompose)

@@ -32,7 +32,7 @@ import com.github.anrimian.musicplayer.ui.ios.components.TabBar
 import com.github.anrimian.musicplayer.ui.ios.screens.LibraryScreen
 import com.github.anrimian.musicplayer.ui.ios.screens.SettingsScreen
 import dev.chrisbanes.haze.hazeSource
-import dev.chrisbanes.haze.rememberHazeState
+import com.github.anrimian.musicplayer.ui.ios.components.rememberGlassState
 import com.github.anrimian.musicplayer.ui.ios.theme.AudiooSpacing
 import com.github.anrimian.musicplayer.ui.ios.theme.LocalAudiooColors
 import io.reactivex.rxjava3.core.Observable
@@ -53,7 +53,7 @@ fun AudiooRoot() {
     val player = remember { app.playerInteractor() }
     val service = remember { app.musicServiceInteractor() }
 
-    val hazeState = rememberHazeState()
+    val hazeState = rememberGlassState()
 
     var tab by remember { mutableStateOf(AudiooTab.Library) }
     var playerOpened by remember { mutableStateOf(false) }

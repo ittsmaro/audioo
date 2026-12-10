@@ -42,7 +42,7 @@ fun TabBar(
     hazeState: dev.chrisbanes.haze.HazeState? = null,
 ) {
     val colors = LocalAudiooColors.current
-    val glassStyle = rememberGlassBlurStyle()
+    val glassStyle = rememberGlassStyle()
     val glassFill = if (colors.isDark) Color(0x661C1C1E) else Color(0x66FFFFFF)
     val hairline = if (colors.isDark) Color(0x33FFFFFF) else Color(0x14000000)
 

@@ -48,7 +48,7 @@ fun MiniPlayer(
     hazeState: dev.chrisbanes.haze.HazeState? = null,
 ) {
     val colors = LocalAudiooColors.current
-    val glassStyle = rememberGlassBlurStyle()
+    val glassStyle = rememberGlassStyle()
     val fill = if (colors.isDark) Color(0x991C1C1E) else Color(0x99FFFFFF)
     val hairline = if (colors.isDark) Color(0x26FFFFFF) else Color(0x12000000)
 
