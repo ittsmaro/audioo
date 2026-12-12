@@ -1,12 +1,6 @@
 name: screenshots
 
-on:
-  workflow_dispatch:
-    inputs:
-      ref:
-        description: 'Branch or commit to build and test'
-        type: string
-        default: 'amends-1.0.3'
+on: workflow_dispatch
 
 permissions:
   contents: read
@@ -17,8 +11,6 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
 
       - uses: actions/setup-java@v4
         with:
@@ -87,15 +79,7 @@ jobs:
             -metadata genre="Jazz" \
             -metadata:s:v title="Album cover" -metadata:s:v comment="Cover (front)" \
             "/tmp/music/track6.mp3"
-          python3 - <<'PY'
-          from mutagen.id3 import ID3, USLT
-          p = "/tmp/music/track6.mp3"
-          t = ID3(p)
-          t.delall("USLT")
-          t.add(USLT(encoding=3, lang="eng", desc="", text="First line of the lyrics\nSecond line of the lyrics\nThird line of the lyrics"))
-          t.save(p)
-          print("lyrics tag written:", ID3(p).getall("USLT"))
-          PY
+          python3 scripts/add_lyrics_tag.py /tmp/music/track6.mp3
           ls -la /tmp/music
 
       - name: Run the emulator and capture every screen
