@@ -3,7 +3,6 @@ package com.github.anrimian.musicplayer.ui.common.theme
 import android.app.Activity
 import android.content.Context
 import android.content.res.Configuration
-import android.os.Build
 import androidx.core.content.ContextCompat
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.data.utils.preferences.SharedPreferencesHelper
@@ -21,6 +20,10 @@ class ThemeController(private val context: Context) {
         context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
     )
 
+    init {
+        migrateLegacyTheme()
+    }
+
     fun applyCurrentTheme(activity: Activity) {
         val appTheme = getCurrentUsedTheme()
         if (appTheme != themeSubject.value) {
@@ -36,18 +39,32 @@ class ThemeController(private val context: Context) {
         activity.theme.applyStyle(R.style.SlidrActivityTheme, true)
     }
 
-    fun setTheme(activity: Activity, appTheme: AppTheme) {
-        val currentTheme = getCurrentTheme()
-        if (appTheme == currentTheme) {
-            return
+    fun getThemeMode(): ThemeMode = when (preferences.getString(THEME_MODE, MODE_SYSTEM)) {
+        MODE_LIGHT -> ThemeMode.LIGHT
+        MODE_DARK -> ThemeMode.DARK
+        else -> ThemeMode.SYSTEM
+    }
+
+    fun setThemeMode(activity: Activity, mode: ThemeMode) {
+        val currentTheme = getCurrentUsedTheme()
+        preferences.putString(THEME_MODE, mode.name.lowercase())
+        val newTheme = getCurrentUsedTheme()
+        if (newTheme != currentTheme) {
+            processThemeChange(activity, newTheme)
         }
-        if (currentTheme.isDark) {
-            setLatestDarkTheme(currentTheme)
+    }
+
+    fun isFollowSystemEnabled(): Boolean = getThemeMode() == ThemeMode.SYSTEM
+
+    fun setFollowSystemEnabled(activity: Activity, enabled: Boolean) {
+        val mode = if (enabled) {
+            ThemeMode.SYSTEM
+        } else if (isSystemNightModeEnabled()) {
+            ThemeMode.DARK
+        } else {
+            ThemeMode.LIGHT
         }
-        preferences.putInt(THEME_ID, appTheme.id)
-        if (applyThemeRules(appTheme) != applyThemeRules(currentTheme)) {
-            processThemeChange(activity, appTheme)
-        }
+        setThemeMode(activity, mode)
     }
 
     fun setCircleShapeEnabled(activity: Activity, enabled: Boolean) {
@@ -61,71 +78,26 @@ class ThemeController(private val context: Context) {
 
     fun isCircleShapeEnabled() = preferences.getBoolean(CIRCLE_SHAPE, false)
 
-    fun getCurrentTheme() = AppTheme.getTheme(preferences.getInt(THEME_ID, AppTheme.WHITE_PURPLE_TEAL.id))
+    fun getCurrentTheme() = getCurrentUsedTheme()
 
-    fun getPrimaryThemeColor() = ContextCompat.getColor(context, getCurrentUsedTheme().backgroundColorId)
+    fun getPrimaryThemeColor() = ContextCompat.getColor(context, R.color.accent_blue)
 
     fun getAppThemeObservable(): Observable<AppTheme> = RxUtils.withDefaultValue(themeSubject) { getCurrentUsedTheme() }
 
     fun getRoundCoversObservable(): Observable<Boolean> = RxUtils.withDefaultValue(roundCoversSubject) { isCircleShapeEnabled() }
 
-    fun setAutoDarkModeEnabled(activity: Activity, enabled: Boolean) {
-        val currentTheme = getCurrentUsedTheme()
-        preferences.putBoolean(AUTO_DARK_THEME, enabled)
-        if (currentTheme != getCurrentUsedTheme()) {
-            processThemeChange(activity, getCurrentTheme())
-        }
-    }
-
-    fun isAutoDarkThemeEnabled() = preferences.getBoolean(AUTO_DARK_THEME, true)
-
-    fun setFollowSystemThemeEnabled(activity: Activity, enabled: Boolean) {
-        val currentTheme = getCurrentUsedTheme()
-        preferences.putBoolean(FOLLOW_SYSTEM_THEME, enabled)
-        if (currentTheme != getCurrentUsedTheme()) {
-            processThemeChange(activity, getCurrentTheme())
-        }
-    }
-
-    fun isFollowSystemThemeEnabled() = preferences.getBoolean(
-        FOLLOW_SYSTEM_THEME,
-        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    )
-
     private fun currentShapeStyle() = if (isCircleShapeEnabled()) R.style.RoundedCorners else R.style.RoundedRectangleCorners
-
-    private fun getLatestDarkTheme() = AppTheme.getTheme(preferences.getInt(LATEST_DARK_THEME_ID, AppTheme.MATTE_DARK_BLUE.id))
-
-    private fun setLatestDarkTheme(appTheme: AppTheme) {
-        preferences.putInt(LATEST_DARK_THEME_ID, appTheme.id)
-    }
 
     private fun processThemeChange(activity: Activity, appTheme: AppTheme) {
         activity.theme.applyStyle(appTheme.themeResId, true)
+        activity.theme.applyStyle(currentShapeStyle(), true)
         updateTaskManager(activity)
         activity.recreate()
         themeSubject.onNext(appTheme)
     }
 
     private fun getCurrentUsedTheme(): AppTheme {
-        val theme = AppTheme.getTheme(preferences.getInt(THEME_ID, AppTheme.WHITE_PURPLE_TEAL.id))
-        return applyThemeRules(theme)
-    }
-
-    private fun applyThemeRules(theme: AppTheme): AppTheme {
-        var themeResult = theme
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && isFollowSystemThemeEnabled()) {
-            return if (isAutoDarkThemeEnabled() && isSystemNightModeEnabled()) {
-                AppTheme.getSystemDarkTheme()
-            } else AppTheme.getSystemWhiteTheme()
-        }
-        if (isAutoDarkThemeEnabled()
-            && !themeResult.isDark
-            && isSystemNightModeEnabled()
-        ) {
-            themeResult = getLatestDarkTheme()
-        }
-        return themeResult
+        return AppTheme.resolve(getThemeMode(), isSystemNightModeEnabled())
     }
 
     private fun isSystemNightModeEnabled(): Boolean {
@@ -142,12 +114,34 @@ class ThemeController(private val context: Context) {
         )
     }
 
+    /**
+     * The old build stored one of eighteen theme ids (0..17). Any of them becomes a mode, so an
+     * existing install keeps a sensible look instead of crashing on an id that no longer exists.
+     */
+    private fun migrateLegacyTheme() {
+        if (preferences.getString(THEME_MODE, null) != null) {
+            return
+        }
+        val legacyId = preferences.getInt(LEGACY_THEME_ID, NO_LEGACY_THEME)
+        val mode = when {
+            legacyId == NO_LEGACY_THEME -> MODE_SYSTEM
+            legacyId in LEGACY_DARK_THEME_IDS -> MODE_DARK
+            else -> MODE_LIGHT
+        }
+        preferences.putString(THEME_MODE, mode)
+    }
+
     private companion object {
         const val PREFERENCES_NAME = "theme_preferences"
-        const val THEME_ID = "theme_id"
-        const val LATEST_DARK_THEME_ID = "latest_dark_theme_id"
-        const val AUTO_DARK_THEME = "auto_dark_theme"
-        const val FOLLOW_SYSTEM_THEME = "follow_system_theme"
+        const val THEME_MODE = "theme_mode"
+        const val LEGACY_THEME_ID = "theme_id"
+        const val NO_LEGACY_THEME = Int.MIN_VALUE
         const val CIRCLE_SHAPE = "circle_shape"
+
+        const val MODE_LIGHT = "light"
+        const val MODE_DARK = "dark"
+        const val MODE_SYSTEM = "system"
+
+        val LEGACY_DARK_THEME_IDS = setOf(1, 4, 5, 7, 12, 13, 14, 15, 17)
     }
 }

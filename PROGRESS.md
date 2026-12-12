@@ -67,3 +67,23 @@ untouched.
   reports Actions operational and Actions is enabled on the repo, so this is account-level runner
   provisioning/quota, not the workflow files. The last successful build (commit 44d0c2d) produced
   the deliverable APK: 5,159,339 bytes, signed with the 1.0.3 certificate, arm ABIs only.
+
+## themes-drawer (new branch from 4c640fb)
+
+### Stage 1 - eighteen themes out, two modes in
+
+- `AppTheme` is now the resolved theme only: `themeResId` plus `isDark`, with `LIGHT`, `DARK` and
+  `resolve(mode, systemNightMode)`. The eighteen theme constants, `appThemes()` and `getTheme(id)`
+  are gone.
+- `values/themes.xml` keeps `AudiooLight` and `AudiooDark` (the same colour attributes the old themes
+  used), plus `WidgetTheme` and the two cover-shape styles. `values-v31/themes.xml` keeps the widget
+  theme only; the two dynamic-colour themes are gone.
+- `ThemeController` stores a mode (`light`/`dark`/`system`) instead of a theme id and migrates the
+  old `theme_id` (0..17) into a mode, so an existing install never sees an id that no longer exists.
+- Deleted `ThemesAdapter`, `ThemesViewHolder`, `item_theme.xml` and `fragment_settings_themes.xml`.
+
+### Stage 2 - the theme screen
+
+- `ThemeScreen.kt` (Compose, inside the existing `ThemeSettingsFragment` host): a Light/Dark
+  segmented control, a Follow system switch with its description, and the cover shape choice
+  (round/rounded) that used to live in the same screen.
