@@ -15,6 +15,7 @@ import io.reactivex.rxjava3.subjects.BehaviorSubject
 class ThemeController(private val context: Context) {
 
     private val themeSubject = BehaviorSubject.create<AppTheme>()
+    private val accentSubject = BehaviorSubject.create<AccentState>()
     private val roundCoversSubject = BehaviorSubject.create<Boolean>()
     private val preferences = SharedPreferencesHelper(
         context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE)
@@ -82,6 +83,62 @@ class ThemeController(private val context: Context) {
 
     fun getPrimaryThemeColor() = ContextCompat.getColor(context, R.color.accent_blue)
 
+    //region accent colour
+
+    fun getAccentColor(): Int = preferences.getInt(ACCENT_COLOR, DEFAULT_ACCENT_COLOR)
+
+    fun setAccentColor(activity: Activity, color: Int) {
+        if (color == getAccentColor()) {
+            return
+        }
+        preferences.putInt(ACCENT_COLOR, color)
+        accentSubject.onNext(getAccentState())
+        applyWindowColors(activity)
+        activity.recreate()
+    }
+
+    fun isAccentEnabled(surface: AccentSurface): Boolean {
+        return preferences.getBoolean(accentKey(surface), surface.isEnabledByDefault)
+    }
+
+    fun setAccentEnabled(activity: Activity, surface: AccentSurface, enabled: Boolean) {
+        if (enabled == isAccentEnabled(surface)) {
+            return
+        }
+        preferences.putBoolean(accentKey(surface), enabled)
+        accentSubject.onNext(getAccentState())
+        applyWindowColors(activity)
+        activity.recreate()
+    }
+
+    fun getAccentState(): AccentState {
+        return AccentState(
+            color = getAccentColor(),
+            surfaces = AccentSurface.values().associateWith { isAccentEnabled(it) }
+        )
+    }
+
+    fun getAccentStateObservable(): Observable<AccentState> {
+        return RxUtils.withDefaultValue(accentSubject) { getAccentState() }
+    }
+
+    /**
+     * The status and navigation bars are plain window colours, so they follow the accent directly.
+     */
+    fun applyWindowColors(activity: Activity) {
+        val accent = getAccentColor()
+        if (isAccentEnabled(AccentSurface.STATUS_BAR)) {
+            activity.window.statusBarColor = accent
+        }
+        if (isAccentEnabled(AccentSurface.NAVIGATION_BAR)) {
+            activity.window.navigationBarColor = accent
+        }
+    }
+
+    private fun accentKey(surface: AccentSurface) = "accent_${surface.name.lowercase()}"
+
+    //endregion
+
     fun getAppThemeObservable(): Observable<AppTheme> = RxUtils.withDefaultValue(themeSubject) { getCurrentUsedTheme() }
 
     fun getRoundCoversObservable(): Observable<Boolean> = RxUtils.withDefaultValue(roundCoversSubject) { isCircleShapeEnabled() }
@@ -137,6 +194,8 @@ class ThemeController(private val context: Context) {
         const val LEGACY_THEME_ID = "theme_id"
         const val NO_LEGACY_THEME = Int.MIN_VALUE
         const val CIRCLE_SHAPE = "circle_shape"
+        const val ACCENT_COLOR = "accent_color"
+        const val DEFAULT_ACCENT_COLOR = 0xFF03A9F5.toInt()
 
         const val MODE_LIGHT = "light"
         const val MODE_DARK = "dark"
