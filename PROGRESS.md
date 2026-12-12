@@ -174,3 +174,16 @@ The dark depth steps and the accent style overlay were taken back out of the bra
 instruction that nothing new gets executed until the user says so. What this build carries is only:
 tint removed, mode-coloured toolbar and status bar, player controls on their own colours, the theme
 screen's own surface, and no brand purple or brand blue left in the toolbar or the play button.
+
+## Stage 1 of the accent work
+
+- The six surface switches and their persistence are gone; the theme screen keeps the accent
+  picker only.
+- `AccentMap` is the single owner of the accent: a theme overlay for the four presets (so every
+  view that reads `?attr/colorAccent` follows it, exactly the set the old theme colour drove) and a
+  post-inflation pass over XML views for the parts drawn in code, wired once from
+  `BaseAppCompatActivity` for every fragment view.
+- `DesignTokens` + `design_tokens.xml`: spacing, radii, type sizes and the default accent read by
+  both Compose and XML.
+- Seek bar takes the accent in both players; transport glyphs keep their own colour; shuffle and
+  repeat keep the accent as their selected state, as upstream did.

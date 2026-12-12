@@ -42,6 +42,9 @@ object AccentMap {
         else -> null
     }
 
+    /** The accent to draw with, for the few views that are built in code. */
+    fun accentColor(): Int = Components.getAppComponent().themeController().getAccentColor()
+
     /** Applies the overlay for the current accent, before the activity inflates anything. */
     fun applyThemeOverlay(activity: Activity) {
         val accent = Components.getAppComponent().themeController().getAccentColor()
@@ -50,8 +53,7 @@ object AccentMap {
 
     /** Applies the code-drawn part of the accent to a tree that just inflated. */
     fun applyToViewTree(root: View) {
-        val accent = Components.getAppComponent().themeController().getAccentColor()
-        applyToViewTree(root, accent)
+        applyToViewTree(root, accentColor())
     }
 
     fun applyToViewTree(root: View, @ColorInt accent: Int) {
