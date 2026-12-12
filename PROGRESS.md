@@ -87,3 +87,16 @@ untouched.
 - `ThemeScreen.kt` (Compose, inside the existing `ThemeSettingsFragment` host): a Light/Dark
   segmented control, a Follow system switch with its description, and the cover shape choice
   (round/rounded) that used to live in the same screen.
+
+### Stage 3 - the drawer is gone
+
+- `fragment_player.xml` is a plain ConstraintLayout again; the `DrawerLayout`, the `NavigationView`
+  and the drawer header are removed, together with `drawer_menu.xml`, `partial_drawer_header.xml`,
+  `NavigationDrawerWrapper` and `ScreensMap`.
+- The toolbar's menu button opens `NavigationMenuPopup`: Library / Playlists / Settings / About,
+  icons and labels, the current screen tinted with the accent, sized like the overflow menu.
+- `NavigationMenuAvailability` keeps the old drawer gating: the menu only opens at the root screen,
+  outside search, outside selection mode and with the player panel collapsed.
+- The drawer header used to show the current song and the file-scanning status. That state now lives
+  in `PlayerHeaderState` in one place, so it can be rendered wherever it lands next; nothing draws it
+  yet.

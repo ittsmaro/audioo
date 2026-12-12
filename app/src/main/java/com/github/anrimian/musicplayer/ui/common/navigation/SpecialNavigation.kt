@@ -4,6 +4,5 @@ import androidx.fragment.app.Fragment
 
 interface SpecialNavigation {
 
-    fun getDrawerHeaderFragment(): Fragment?
 
 }

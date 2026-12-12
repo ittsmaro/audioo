@@ -1,12 +1,13 @@
 package com.github.anrimian.musicplayer.ui.player_screen.view.wrappers
 
-import androidx.drawerlayout.widget.DrawerLayout
-import androidx.drawerlayout.widget.DrawerLayout.LOCK_MODE_LOCKED_CLOSED
-import androidx.drawerlayout.widget.DrawerLayout.LOCK_MODE_UNLOCKED
 import com.github.anrimian.musicplayer.ui.utils.fragments.navigation.FragmentNavigation
 import com.github.anrimian.musicplayer.ui.utils.fragments.navigation.FragmentStackListener
 
-class NavigationDrawerWrapper(private val drawer: DrawerLayout) {
+/**
+ * The navigation drawer used to be locked in search, selection and expanded-player states. The menu
+ * button replaces it, so the same states now decide whether the menu may open.
+ */
+class NavigationMenuAvailability {
 
     private var openedBottomSheet = false
     private var inRoot = true
@@ -27,33 +28,23 @@ class NavigationDrawerWrapper(private val drawer: DrawerLayout) {
         navigation.removeStackChangeListener(stackChangeListener)
     }
 
+    fun isMenuAvailable(): Boolean {
+        return !openedBottomSheet && inRoot && !isInSearchMode && !isInSelectionMode
+    }
+
     fun onSearchModeChanged(isInSearchMode: Boolean) {
         this.isInSearchMode = isInSearchMode
-        updateDrawerLockState()
     }
 
     fun onBottomSheetOpened(openedBottomSheet: Boolean) {
         this.openedBottomSheet = openedBottomSheet
-        updateDrawerLockState()
     }
 
     fun onSelectionModeChanged(isInSelection: Boolean) {
         this.isInSelectionMode = isInSelection
-        updateDrawerLockState()
-    }
-
-    private fun setOnRootNavigationState(inRoot: Boolean) {
-        this.inRoot = inRoot
-        updateDrawerLockState()
     }
 
     private fun onFragmentStackChanged(stackSize: Int) {
-        setOnRootNavigationState(stackSize <= 1)
+        inRoot = stackSize <= 1
     }
-
-    private fun updateDrawerLockState() {
-        val lock = openedBottomSheet || !inRoot || isInSearchMode || isInSelectionMode
-        drawer.setDrawerLockMode(if (lock) LOCK_MODE_LOCKED_CLOSED else LOCK_MODE_UNLOCKED)
-    }
-
 }

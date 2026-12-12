@@ -7,7 +7,6 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.GravityCompat
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import com.github.anrimian.fsync.models.state.file.FileSyncState
 import com.github.anrimian.musicplayer.AppConstants
@@ -41,7 +40,6 @@ import com.github.anrimian.musicplayer.ui.common.format.showSnackbar
 import com.github.anrimian.musicplayer.ui.common.menu.PopupMenuWindow
 import com.github.anrimian.musicplayer.ui.common.menu.composition.showCompositionPopupMenu
 import com.github.anrimian.musicplayer.ui.common.menu.showVolumePopup
-import com.github.anrimian.musicplayer.ui.common.navigation.ScreensMap
 import com.github.anrimian.musicplayer.ui.common.toolbar.ToolbarBackgroundDrawable
 import com.github.anrimian.musicplayer.ui.common.view.attachSystemBarsColor
 import com.github.anrimian.musicplayer.ui.editor.common.DeleteErrorHandler
@@ -60,8 +58,10 @@ import com.github.anrimian.musicplayer.ui.library.genres.list.GenresListFragment
 import com.github.anrimian.musicplayer.ui.main.setup.SetupFragment
 import com.github.anrimian.musicplayer.ui.player_screen.lyrics.LyricsFragment
 import com.github.anrimian.musicplayer.ui.player_screen.queue.PlayQueueFragment
+import com.github.anrimian.musicplayer.ui.common.menu.NavigationMenuPopup
+import com.github.anrimian.musicplayer.ui.player_screen.view.PlayerHeaderState
 import com.github.anrimian.musicplayer.ui.player_screen.view.PlayerScreenBinder
-import com.github.anrimian.musicplayer.ui.player_screen.view.wrappers.NavigationDrawerWrapper
+import com.github.anrimian.musicplayer.ui.player_screen.view.wrappers.NavigationMenuAvailability
 import com.github.anrimian.musicplayer.ui.player_screen.view.wrappers.PlayerPanelWrapper
 import com.github.anrimian.musicplayer.ui.player_screen.view.wrappers.PlayerPanelWrapperImpl
 import com.github.anrimian.musicplayer.ui.player_screen.view.wrappers.TabletPlayerPanelWrapper
@@ -99,7 +99,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
 
     companion object {
         private const val NO_ITEM = -1
-        private const val SELECTED_DRAWER_ITEM = "selected_drawer_item"
+        private const val SELECTED_SCREEN = "selected_screen"
 
         fun newInstance(
             openPlayQueue: Boolean = false,
@@ -115,10 +115,9 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     private val presenter by moxyPresenter { Components.getLibraryComponent().playerPresenter() }
 
     private lateinit var binding: FragmentPlayerBinding
-    private lateinit var drawerHeaderBinding: PartialDrawerHeaderBinding
+    private val playerHeaderState = PlayerHeaderState()
 
-    private var selectedDrawerItemId = NO_ITEM
-    private var itemIdToStart = NO_ITEM
+    private var selectedScreenId = NO_ITEM
 
 
     private val viewDisposable = CompositeDisposable()
@@ -127,7 +126,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
 
     private lateinit var navigation: FragmentNavigation
 
-    private lateinit var navigationDrawerWrapper: NavigationDrawerWrapper
+    private lateinit var navigationMenuAvailability: NavigationMenuAvailability
     private lateinit var toolbarNavigationWrapper: ToolbarNavigationWrapper
     private lateinit var playerPanelWrapper: PlayerPanelWrapper
 
@@ -154,7 +153,6 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         super.onViewCreated(view, savedInstanceState)
 
         playerScreenBinder = Components.getAppComponent().playerScreenBinder()
-        playerScreenBinder.setupMenu(binding.navigationView)
 
         binding.toolbar.applyTopInsets()
         binding.toolbarPlayQueue.applyTopInsets()
@@ -171,15 +169,15 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         navigation.setEnterAnimation(R.anim.anim_slide_in_right)
         navigation.setRootExitAnimation(R.anim.anim_alpha_disappear)
 
-        navigationDrawerWrapper = NavigationDrawerWrapper(binding.drawer)
-        navigationDrawerWrapper.setupWithNavigation(navigation)
+        navigationMenuAvailability = NavigationMenuAvailability()
+        navigationMenuAvailability.setupWithNavigation(navigation)
         viewDisposable.add(
             binding.toolbar.getSearchModeObservable()
-                .subscribe(navigationDrawerWrapper::onSearchModeChanged)
+                .subscribe(navigationMenuAvailability::onSearchModeChanged)
         )
         viewDisposable.add(
             binding.toolbar.getSelectionModeObservable()
-                .subscribe(navigationDrawerWrapper::onSelectionModeChanged)
+                .subscribe(navigationMenuAvailability::onSelectionModeChanged)
         )
         binding.toolbar.attachBackPressedCallback(requireActivity())
 
@@ -201,7 +199,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
             TabletPlayerPanelWrapper(
                 binding.controlPanelView,
                 toolbarNavigationWrapper,
-                navigationDrawerWrapper::onBottomSheetOpened
+                navigationMenuAvailability::onBottomSheetOpened
             )
         } else {
             PlayerPanelWrapperImpl(
@@ -211,20 +209,9 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
                 savedInstanceState,
                 presenter::onBottomPanelCollapsed,
                 presenter::onBottomPanelExpanded,
-                navigationDrawerWrapper::onBottomSheetOpened
+                navigationMenuAvailability::onBottomSheetOpened
             )
         }
-
-        binding.navigationView.setNavigationItemSelectedListener(this::onNavigationItemSelected)
-        val headerView = binding.navigationView.inflateHeaderView(R.layout.partial_drawer_header)
-        headerView.background = ToolbarBackgroundDrawable(
-            attrColor(R.attr.colorPrimary),
-            attrColor(android.R.attr.statusBarColor)
-        )
-        headerView.applyDrawerHeaderInsets()
-        drawerHeaderBinding = PartialDrawerHeaderBinding.bind(headerView)
-        binding.drawer.attachBackPressedCallback(requireActivity())
-        binding.drawer.addDrawerStateListener(onDrawerClosed = { onDrawerClosed() })
 
         binding.controlPanelView.onSkipToPreviousClick { presenter.onSkipToPreviousButtonClicked() }
         binding.controlPanelView.onSkipToPreviousHold(presenter::onFastSeekBackwardCalled)
@@ -286,47 +273,24 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
                 presenter.onSetupScreenStateRequested()
             } else {
                 requireArguments().remove(AppConstants.Arguments.PLAYLIST_IMPORT_ARG)
-                selectedDrawerItemId = R.id.menu_play_lists
-                binding.navigationView.setCheckedItem(R.id.menu_play_lists)
+                selectedScreenId = Screens.PLAY_LISTS
                 startFragment(PlaylistsFragment.newInstance(playlistImportUri))
             }
         } else {
-            selectedDrawerItemId = savedInstanceState.getInt(SELECTED_DRAWER_ITEM, NO_ITEM)
-        }
-    }
-
-    @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
-    override fun onActivityCreated(savedInstanceState: Bundle?) {
-        super.onActivityCreated(savedInstanceState)
-
-        //drawer header is RecyclerView item, unable to add fragment in a normal way.
-        //so we add header fragment into stable container view and then move it into header
-        val headerContainer = binding.flDrawerHeaderStableContainer
-        if (savedInstanceState == null) {
-            val headerFragment = Components.getAppComponent().specificNavigation().getDrawerHeaderFragment()
-            if (headerFragment != null) {
-                childFragmentManager.beginTransaction()
-                    .add(headerContainer.id, headerFragment)
-                    .runOnCommit {
-                        headerContainer.moveToParent(drawerHeaderBinding.flDrawerHeaderContainer)
-                    }
-                    .commitAllowingStateLoss()
-            }
-        } else {
-            headerContainer.moveToParent(drawerHeaderBinding.flDrawerHeaderContainer)
+            selectedScreenId = savedInstanceState.getInt(SELECTED_SCREEN, NO_ITEM)
         }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         navigation.onSaveInstanceState(outState)
-        outState.putInt(SELECTED_DRAWER_ITEM, selectedDrawerItemId)
+        outState.putInt(SELECTED_SCREEN, selectedScreenId)
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         toolbarNavigationWrapper.release()
-        navigationDrawerWrapper.release()
+        navigationMenuAvailability.release()
         viewDisposable.clear()
     }
 
@@ -350,9 +314,7 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     }
 
     override fun showDrawerScreen(selectedDrawerScreenId: Int, selectedPlayListScreenId: Long) {
-        val itemId = ScreensMap.getMenuId(selectedDrawerScreenId)
-        selectedDrawerItemId = itemId
-        binding.navigationView.setCheckedItem(itemId)
+        selectedScreenId = selectedDrawerScreenId
         when (selectedDrawerScreenId) {
             Screens.LIBRARY -> presenter.onLibraryScreenSelected()
             Screens.PLAY_LISTS -> {
@@ -490,25 +452,15 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
 
     override fun showCurrentActions(action: CurrentAction) {
         if (action == NoAction) {
-            drawerHeaderBinding.tvFileScannerState.visibility = View.INVISIBLE
-            drawerHeaderBinding.tvFileScannerState.setOnClickListener(null)
+            playerHeaderState.setScannerState(null, false)
             return
         }
-        drawerHeaderBinding.tvFileScannerState.visibility = View.VISIBLE
         val text = when(action) {
-            is ScannerRunning -> {
-                drawerHeaderBinding.tvFileScannerState.setOnClickListener(null)
-                getString(R.string.file_scanner_state, action.composition.fileName)
-            }
-            is MissingCompositions -> {
-                drawerHeaderBinding.tvFileScannerState.setOnClickListener {
-                    MissingFilesDialogFragment().safeShow(this)
-                }
-                getMissingFilesMessage(requireContext(), action.count)
-            }
+            is ScannerRunning -> getString(R.string.file_scanner_state, action.composition.fileName)
+            is MissingCompositions -> getMissingFilesMessage(requireContext(), action.count)
             else -> ""
         }
-        drawerHeaderBinding.tvFileScannerState.text = text
+        playerHeaderState.setScannerState(text, action is MissingCompositions)
     }
 
     override fun showCurrentCompositionSyncState(syncState: FileSyncState?, item: PlayQueueItem?) {
@@ -539,9 +491,8 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
             if (currentFragment is PlaylistsFragment) {
                 currentFragment.importPlaylist(uriStr)
             } else {
-                if (selectedDrawerItemId != R.id.menu_play_lists) {
-                    selectedDrawerItemId = R.id.menu_play_lists
-                    binding.navigationView.setCheckedItem(R.id.menu_play_lists)
+                if (selectedScreenId != Screens.PLAY_LISTS) {
+                    selectedScreenId = Screens.PLAY_LISTS
                     presenter.onDrawerScreenSelected(Screens.PLAY_LISTS)
                 }
                 navigation.newRootFragment(PlaylistsFragment.newInstance(uriStr), 0, 0)
@@ -555,9 +506,8 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
             if (currentFragment is LibraryFoldersRootFragment) {
                 currentFragment.revealComposition(compositionId)
             } else {
-                if (selectedDrawerItemId != R.id.menu_library) {
-                    selectedDrawerItemId = R.id.menu_library
-                    binding.navigationView.setCheckedItem(R.id.menu_library)
+                if (selectedScreenId != Screens.LIBRARY) {
+                    selectedScreenId = Screens.LIBRARY
                 }
                 presenter.onLibraryScreenSelected(Screens.LIBRARY_FOLDERS)
                 startFragment(LibraryFoldersRootFragment.newInstance(compositionId))
@@ -585,33 +535,30 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         }
     }
 
-    private fun onNavigationItemSelected(item: MenuItem): Boolean {
-        if (playerScreenBinder.onNavigationItemSelected(item, binding.navigationView)) {
-            binding.drawer.closeDrawer(GravityCompat.START)
-            return false
+    private fun openNavigationMenu() {
+        if (!navigationMenuAvailability.isMenuAvailable()) {
+            return
         }
-        val itemId = item.itemId
-        var selected = false
-        when {
-            itemId == R.id.menu_settings -> navigation.addNewFragment(SettingsFragment())
-            itemId == R.id.menu_about -> navigation.addNewFragment(AboutAppFragment())
-            itemId != selectedDrawerItemId -> {
-                selectedDrawerItemId = itemId
-                itemIdToStart = itemId
-                clearFragment()
-                selected = true
-            }
+        NavigationMenuPopup.show(
+            anchorView = binding.toolbar.findViewById(R.id.ivNavigation),
+            selectedScreenId = selectedScreenId
+        ) { screenId ->
+            onNavigationScreenSelected(screenId)
         }
-        binding.drawer.closeDrawer(GravityCompat.START)
-        return selected
     }
 
-    private fun onDrawerClosed() {
-        if (itemIdToStart != NO_ITEM) {
-            val screenId = ScreensMap.getScreenId(itemIdToStart)
-            presenter.onDrawerScreenSelected(screenId)
-            itemIdToStart = NO_ITEM
+    private fun onNavigationScreenSelected(screenId: Int) {
+        when (screenId) {
+            Screens.SETTINGS -> navigation.addNewFragment(SettingsFragment())
+            Screens.ABOUT -> navigation.addNewFragment(AboutAppFragment())
+            else -> if (screenId != selectedScreenId) {
+                selectedScreenId = screenId
+                clearFragment()
+                presenter.onDrawerScreenSelected(screenId)
+            }
         }
+    }
+
     }
 
     private fun onRepeatModeButtonClicked(view: View, currentRepeatMode: Int) {
@@ -655,8 +602,8 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
     }
 
     private fun onNavigationClick() {
-        if (binding.drawer.getDrawerLockMode(GravityCompat.START) != DrawerLayout.LOCK_MODE_LOCKED_CLOSED) {
-            binding.drawer.openDrawer(GravityCompat.START)
+        if (navigationMenuAvailability.isMenuAvailable()) {
+            openNavigationMenu()
         } else {
             requireActivity().onBackPressedDispatcher.onBackPressed()
         }
