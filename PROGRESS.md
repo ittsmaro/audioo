@@ -100,3 +100,20 @@ untouched.
 - The drawer header used to show the current song and the file-scanning status. That state now lives
   in `PlayerHeaderState` in one place, so it can be rendered wherever it lands next; nothing draws it
   yet.
+
+## Accent surfaces wired
+
+- `AdvancedToolbar.applyAccentColors` — the menu/back arrow takes the accent, and the status bar
+  strip the toolbar paints above itself follows it (`ToolbarBackgroundDrawable.setStatusBarColor`).
+- `MainActivity` — `themeController.applyWindowColors(this)` after `setContentView`, so the window
+  status and navigation bars take the accent when those switches are on.
+- `ControlPanelView.applyAccentColors` — play/pause, previous, next and the seek bar progress and
+  thumb take the accent; shuffle and repeat use it as their selected state.
+- `SettingsItem` — settings row icons take the accent through `LocalAccentState`.
+- `NavigationMenuPopup` — the current screen row in the menu takes the accent.
+- Every switch persists in `ThemeController`, and a change recreates the activity, so the new
+  colour is on screen immediately and survives a restart.
+- "Scanning file tags" moved from the deleted drawer header into Settings, directly above
+  "Rescan media storage": same `file_scanner_state` string, same missing-files message, same click
+  into the missing-files dialog. `SettingsViewModel` reads the same
+  `PlayerScreenInteractor.getCurrentActionsObservable()` the player screen used.

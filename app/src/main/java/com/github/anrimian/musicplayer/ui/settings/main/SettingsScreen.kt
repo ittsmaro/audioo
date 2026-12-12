@@ -25,6 +25,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.github.anrimian.musicplayer.R
+import com.github.anrimian.musicplayer.domain.interactors.player.screen.MissingCompositions
+import com.github.anrimian.musicplayer.domain.interactors.player.screen.ScannerRunning
 import com.github.anrimian.musicplayer.ui.common.compose.Dimens
 import com.github.anrimian.musicplayer.ui.common.compose.PreviewAppTheme
 import com.github.anrimian.musicplayer.ui.common.compose.components.AppHorizontalDivider
@@ -157,6 +159,34 @@ private fun SettingsScreenContent(
                 onClick = onThemeSettingsClicked
             )
             SettingsDivider()
+
+            val scannerAction = state.currentAction
+            val scannerText = when (scannerAction) {
+                is ScannerRunning -> stringResource(
+                    R.string.file_scanner_state,
+                    scannerAction.composition.fileName
+                )
+                is MissingCompositions -> getMissingFilesMessage(scannerAction.count)
+                else -> null
+            }
+            if (scannerText != null) {
+                Text(
+                    text = scannerText,
+                    style = MaterialTheme.typography.subtitle,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(
+                            enabled = scannerAction is MissingCompositions,
+                            onClick = onMissingCompositionsCountClicked
+                        )
+                        .padding(
+                            start = Dimens.contentHorizontalMargin,
+                            end = Dimens.contentHorizontalMargin,
+                            top = Dimens.contentVerticalMarginSmall,
+                            bottom = Dimens.contentVerticalMarginSmall
+                        )
+                )
+            }
 
             SettingsItem(
                 title = stringResource(R.string.scan_storage),

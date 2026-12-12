@@ -3,6 +3,7 @@ package com.github.anrimian.musicplayer.ui.settings.main
 import androidx.lifecycle.SavedStateHandle
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.domain.interactors.library.MissingFilesInteractor
+import com.github.anrimian.musicplayer.domain.interactors.player.screen.PlayerScreenInteractor
 import com.github.anrimian.musicplayer.domain.interactors.storage.StorageScannerInteractor
 import com.github.anrimian.musicplayer.ui.common.error.parser.ErrorParser
 import com.github.anrimian.musicplayer.ui.common.mvvm.SimpleViewModel
@@ -12,6 +13,7 @@ import kotlinx.coroutines.rx3.await
 class SettingsViewModel(
     missingFilesInteractor: MissingFilesInteractor,
     private val storageScannerInteractor: StorageScannerInteractor,
+    playerScreenInteractor: PlayerScreenInteractor,
     savedStateHandle: SavedStateHandle,
     errorParser: ErrorParser,
 ): SimpleViewModel<SettingsState>(SettingsState(), savedStateHandle, errorParser) {
@@ -19,6 +21,9 @@ class SettingsViewModel(
     init {
         missingFilesInteractor.getMissingFilesCountFlow().subscribe { count ->
             updateState { copy(missingCompositionsCount = count) }
+        }
+        playerScreenInteractor.getCurrentActionsObservable().subscribe { action ->
+            updateState { copy(currentAction = action) }
         }
     }
 

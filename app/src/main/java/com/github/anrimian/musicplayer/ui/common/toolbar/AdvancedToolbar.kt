@@ -31,7 +31,10 @@ import androidx.fragment.app.FragmentActivity
 import com.github.anrimian.musicplayer.AppConstants
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.databinding.PartialToolbarBinding
+import com.github.anrimian.musicplayer.di.Components
 import com.github.anrimian.musicplayer.ui.common.menu.PopupMenuWindow.showPopup
+import com.github.anrimian.musicplayer.ui.common.theme.AccentState
+import com.github.anrimian.musicplayer.ui.common.theme.AccentSurface
 import com.github.anrimian.musicplayer.ui.utils.AndroidUtils
 import com.github.anrimian.musicplayer.ui.utils.ViewUtils
 import com.github.anrimian.musicplayer.ui.utils.attrColor
@@ -105,6 +108,21 @@ class AdvancedToolbar @JvmOverloads constructor(
         }
         binding.ivNavigation.setImageDrawable(navigationDrawable)
         binding.ivNavigation.visibility = View.INVISIBLE
+
+        applyAccentColors(Components.getAppComponent().themeController().getAccentState())
+    }
+
+    /**
+     * The accent reaches the toolbar and the status bar area above it, if the user allowed it there.
+     */
+    fun applyAccentColors(state: AccentState) {
+        if (state.isEnabled(AccentSurface.TOOLBAR)) {
+            controlButtonColor = state.color
+            navigationDrawable.color = state.color
+        }
+        if (state.isEnabled(AccentSurface.STATUS_BAR)) {
+            backgroundDrawable.setStatusBarColor(state.color)
+        }
     }
 
     fun setNavigationButtonBackModeLocked(isLocked: Boolean) {

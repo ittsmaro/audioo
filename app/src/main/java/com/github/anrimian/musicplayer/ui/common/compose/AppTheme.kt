@@ -92,6 +92,7 @@ fun BaseAppTheme(
     val rippleConfig = calculateRippleConfiguration(theme.isDark)
 
     CompositionLocalProvider(
+        LocalAccentState provides accentState,
         LocalAppDimens provides dimens,
         LocalAdditionalColors provides AppAdditionalColors(),
         LocalUiTextResolver provides UiTextResolver(baseContext),

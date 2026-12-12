@@ -11,7 +11,9 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.content.ContextCompat
 import com.github.anrimian.musicplayer.R
+import com.github.anrimian.musicplayer.di.Components
 import com.github.anrimian.musicplayer.domain.models.Screens
+import com.github.anrimian.musicplayer.ui.common.theme.AccentSurface
 import com.github.anrimian.musicplayer.ui.utils.attrColor
 import com.github.anrimian.musicplayer.ui.utils.getDimensionPixelSize
 
@@ -43,7 +45,9 @@ object NavigationMenuPopup {
         val container = LayoutInflater.from(context)
             .inflate(R.layout.popup_navigation_menu, null) as LinearLayout
 
-        val accent = context.attrColor(R.attr.colorAccent)
+        val accentState = Components.getAppComponent().themeController().getAccentState()
+        val accent = if (accentState.isEnabled(AccentSurface.SELECTED_ITEM)) accentState.color
+            else context.attrColor(R.attr.colorAccent)
         val textColor = context.attrColor(android.R.attr.textColorPrimary)
 
         entries.forEach { entry ->
