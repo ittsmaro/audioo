@@ -8,12 +8,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.fragment.app.Fragment
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.di.Components
 import com.github.anrimian.musicplayer.ui.common.compose.AppTheme
+import com.github.anrimian.musicplayer.ui.common.compose.components.AppScaffold
 import com.github.anrimian.musicplayer.ui.common.theme.ThemeController
 import com.github.anrimian.musicplayer.ui.common.theme.ThemeMode
 import com.github.anrimian.musicplayer.ui.common.toolbar.AdvancedToolbar
@@ -38,7 +41,9 @@ class ThemeSettingsFragment : Fragment(), FragmentNavigationListener {
                     var isCircleShape by remember { mutableStateOf(themeController.isCircleShapeEnabled()) }
                     var accentState by remember { mutableStateOf(themeController.getAccentState()) }
 
+                    AppScaffold { innerPadding ->
                     ThemeScreen(
+                        modifier = Modifier.padding(innerPadding),
                         mode = mode,
                         followSystem = mode == ThemeMode.SYSTEM,
                         isCircleShape = isCircleShape,
@@ -64,6 +69,7 @@ class ThemeSettingsFragment : Fragment(), FragmentNavigationListener {
                             accentState = themeController.getAccentState()
                         }
                     )
+                    }
                 }
             }
         }

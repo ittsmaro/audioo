@@ -1,6 +1,7 @@
 package com.github.anrimian.musicplayer.ui.common.toolbar
 
 import android.animation.Animator
+import android.graphics.Color
 import android.animation.AnimatorSet
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
@@ -26,6 +27,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.MenuRes
 import androidx.annotation.StringRes
 import androidx.appcompat.graphics.drawable.DrawerArrowDrawable
+import androidx.core.graphics.ColorUtils
 import androidx.appcompat.widget.ActionMenuView
 import androidx.fragment.app.FragmentActivity
 import com.github.anrimian.musicplayer.AppConstants
@@ -117,12 +119,20 @@ class AdvancedToolbar @JvmOverloads constructor(
      */
     fun applyAccentColors(state: AccentState) {
         if (state.isEnabled(AccentSurface.TOOLBAR)) {
-            controlButtonColor = state.color
-            navigationDrawable.color = state.color
+            val contentColor = contentColorOn(state.color)
+            backgroundDrawable.setColor(state.color)
+            controlButtonColor = contentColor
+            navigationDrawable.color = contentColor
+            binding.tvToolbarTitle.setTextColor(contentColor)
+            binding.tvSubtitle.setTextColor(contentColor)
         }
         if (state.isEnabled(AccentSurface.STATUS_BAR)) {
             backgroundDrawable.setStatusBarColor(state.color)
         }
+    }
+
+    private fun contentColorOn(color: Int): Int {
+        return if (ColorUtils.calculateLuminance(color) > 0.5) Color.BLACK else Color.WHITE
     }
 
     fun setNavigationButtonBackModeLocked(isLocked: Boolean) {

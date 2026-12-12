@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -55,6 +56,7 @@ import com.github.anrimian.musicplayer.ui.settings.common.SettingsDivider
  */
 @Composable
 fun ThemeScreen(
+    modifier: Modifier = Modifier,
     mode: ThemeMode,
     followSystem: Boolean,
     isCircleShape: Boolean,
@@ -66,8 +68,8 @@ fun ThemeScreen(
     onAccentSurfaceChanged: (AccentSurface, Boolean) -> Unit,
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
+        modifier = modifier
+            .fillMaxSize()
             .verticalScroll(rememberScrollState())
     ) {
         ThemeSectionTitle(stringResource(R.string.theme_mode))

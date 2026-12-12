@@ -128,3 +128,14 @@ the label says "Open navigation menu"; the smoke script looks for either wording
 
 The smoke script now returns to the library before opening the menu (the menu button only lives on
 the library screen), and it records the theme screen in both modes.
+
+Two bugs from the device and one rule settled:
+
+- The theme screen was drawn without a surface of its own, so the settings list showed through it.
+  It now sits in `AppScaffold`, which paints the mode's background and gives it its own scroll.
+- The library play button (`AppFloatingActionButton`) kept the brand colour while the player
+  controls followed the accent. It now follows the same `PLAY_CONTROLS` switch as the player.
+- The switches are "where the color shows": on means that surface takes the accent. Defaults are
+  the mockup's: play controls, progress, selected row and settings icons on; toolbar, status bar
+  and navigation bar off. With the toolbar switch on, the toolbar background takes the accent and
+  its title, subtitle and menu button switch to black or white for contrast.
