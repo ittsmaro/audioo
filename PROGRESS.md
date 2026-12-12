@@ -187,3 +187,19 @@ screen's own surface, and no brand purple or brand blue left in the toolbar or t
   both Compose and XML.
 - Seek bar takes the accent in both players; transport glyphs keep their own colour; shuffle and
   repeat keep the accent as their selected state, as upstream did.
+
+## About page, presets only, dark depths, scanning row
+
+- About is rebuilt from static rows: name and version, two plain lines about what it is and what it
+  does not do, a quiet credit line, and Source code / Licence rows. The licence ships in
+  `res/raw/gpl_3_0.txt` and opens in a scrollable dialog, so it works offline and cannot drift from
+  the shipped text. The upstream HTML block, the FAQ, the Crowdin and Play Store links and the old
+  personal copy are gone, including the Russian copy and every string only they used. No contact row
+  yet; `about_contact_email` is the single empty string waiting for an address.
+- The custom accent picker is gone; the four presets stay. A stored custom value migrates to the
+  nearest preset (RGB distance) the first time the controller starts.
+- Dark mode has four depths (Darkest / Darker / Dark / Soft dark) in `DarkShade`, applied as a theme
+  style so every dark surface moves together. The control sits under Mode and only shows when dark
+  is active.
+- The "Scanning file tags" row shows only while a scan runs; the missing-files banner keeps its own
+  message and behaviour.

@@ -2,14 +2,13 @@
 <resources>
 
     <string name="feedback_email" translatable="false">smusicplayer.feedback@gmail.com</string>
+    <!-- The About page carries no contact row yet; fill this in when an address is chosen. -->
+    <string name="about_contact_email" translatable="false"></string>
+    <string name="about_credits" translatable="false">Based on S Music Player by Anrimian · GPL-3.0 · Copyright (C) 2017-2026 Anrimian</string>
+    <string name="about_source_code_url" translatable="false">https://github.com/ittsmaro/audioo</string>
     <string name="log_email" translatable="false">musicplayer.dummylogs@gmail.com</string>
-    <string name="source_code_link" translatable="false">https://github.com/Anrimian/music-player</string>
-    <string name="patch_notes_link" translatable="false">https://github.com/Anrimian/music-player/releases</string>
-    <string name="crowdin_link" translatable="false">https://crowdin.com/project/s-music-player</string>
     <string name="google_play" translatable="false">Google Play</string>
-    <string name="main_version" translatable="false">main version</string>
     <string name="offline_version" translatable="false">offline version</string>
-    <string name="main_app_play_store_link" translatable="false">https://play.google.com/store/apps/details?id=com.github.anrimian.musicplayer</string>
     <string name="lite_app_play_store_link" translatable="false">https://play.google.com/store/apps/details?id=com.github.anrimian.musicplayer.lite</string>
 
     <string name="title_external_player" translatable="false">Music Player - Play File</string>
@@ -31,12 +30,6 @@
     <string name="android_media_player" translatable="false">Android media player</string>
     <string name="exo_media_player" translatable="false">Google exo player</string>
 
-    <string name="about_app_text_write" translatable="false">email</string>
-    <string name="about_app_text_here" translatable="false">email</string>
-    <string name="privacy_policy" translatable="false">Privacy policy</string>
-    <string name="about_app_text_here_link" translatable="false">here</string>
-    <string name="patchnotes" translatable="false">Patch notes</string>
-    <string name="about_app_text_crowdin" translatable="false">join the project on Crowdin</string>
 
     <string name="percentage_template" translatable="false">%d%%</string>
     <string name="braces_template" translatable="false">(%d)</string>

@@ -44,7 +44,6 @@ import com.github.anrimian.musicplayer.domain.repositories.StorageSourceReposito
 import com.github.anrimian.musicplayer.domain.repositories.UiStateRepository
 import com.github.anrimian.musicplayer.infrastructure.MediaSessionHandler
 import com.github.anrimian.musicplayer.infrastructure.service.wearable.WearableStateController
-import com.github.anrimian.musicplayer.ui.about.AboutTextBinder
 import com.github.anrimian.musicplayer.ui.common.dialogs.Dialogs
 import com.github.anrimian.musicplayer.ui.common.dialogs.missing.MissingFilesPresenter
 import com.github.anrimian.musicplayer.ui.common.dialogs.missing.actions.MissingFilesActionsBinder
@@ -146,8 +145,6 @@ interface AppComponent {
 
     fun specificNavigation(): SpecialNavigation
     fun playerScreenBinder(): PlayerScreenBinder
-    fun aboutTextBinder(): AboutTextBinder
-
     fun messageTextFormatter(): MessageTextFormatter
     fun dialogs(): Dialogs
 

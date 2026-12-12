@@ -21,9 +21,7 @@ import com.github.anrimian.musicplayer.domain.repositories.LibraryRepository
 import com.github.anrimian.musicplayer.domain.repositories.PlayQueueRepository
 import com.github.anrimian.musicplayer.domain.repositories.SettingsRepository
 import com.github.anrimian.musicplayer.domain.repositories.UiStateRepository
-import com.github.anrimian.musicplayer.lite.ui.AboutTextBinderImpl
 import com.github.anrimian.musicplayer.lite.ui.SpecialNavigationImpl
-import com.github.anrimian.musicplayer.ui.about.AboutTextBinder
 import com.github.anrimian.musicplayer.ui.common.dialogs.Dialogs
 import com.github.anrimian.musicplayer.ui.common.error.parser.DefaultErrorParser
 import com.github.anrimian.musicplayer.ui.common.error.parser.ErrorParser
@@ -80,8 +78,6 @@ class LiteAppModule {
         return DefaultErrorParser(context, analytics)
     }
 
-    @Provides
-    fun aboutTextBinder(): AboutTextBinder = AboutTextBinderImpl()
 
     @Provides
     fun playerScreenInteractor(

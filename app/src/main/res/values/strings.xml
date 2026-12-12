@@ -90,6 +90,12 @@
     <string name="no_file_permission">No file permission</string>
     <string name="about_app">About</string>
     <string name="version_template">Version %1$s(Build %2$d)</string>
+    <string name="about_version_template">Version %1$s (%2$d)</string>
+    <string name="about_tagline">A fast, offline audio player. No ads, no accounts, no internet permission.</string>
+    <string name="about_privacy">No analytics, no data collection, no internet permission.</string>
+    <string name="about_source_code">Source code</string>
+    <string name="about_licence">Licence</string>
+    <string name="no_app_to_open_link">No app to open this link</string>
     <string name="theme">Theme</string>
     <string name="dark_theme">Dark</string>
     <string name="edit">Edit</string>
@@ -401,10 +407,14 @@
     <string name="theme_dark">Dark</string>
     <string name="follow_system">Follow system</string>
     <string name="follow_system_description">Use the phone light or dark setting</string>
+    <string name="dark_mode_depth">Dark mode depth</string>
+    <string name="dark_shade_darkest">Darkest</string>
+    <string name="dark_shade_darker">Darker</string>
+    <string name="dark_shade_dark">Dark</string>
+    <string name="dark_shade_soft">Soft dark</string>
     <string name="cover_shape">Cover shape</string>
     <string name="cover_shape_round">Round</string>
     <string name="cover_shape_rounded">Rounded</string>
 
     <string name="accent_color">Accent color</string>
-    <string name="accent_custom">Custom color</string>
 </resources>

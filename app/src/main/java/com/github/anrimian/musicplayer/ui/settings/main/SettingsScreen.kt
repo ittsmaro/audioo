@@ -25,7 +25,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.github.anrimian.musicplayer.R
-import com.github.anrimian.musicplayer.domain.interactors.player.screen.MissingCompositions
 import com.github.anrimian.musicplayer.domain.interactors.player.screen.ScannerRunning
 import com.github.anrimian.musicplayer.ui.common.compose.Dimens
 import com.github.anrimian.musicplayer.ui.common.compose.PreviewAppTheme
@@ -162,13 +161,10 @@ private fun SettingsScreenContent(
             SettingsDivider()
 
             val scannerAction = state.currentAction
-            val scannerText = when (scannerAction) {
-                is ScannerRunning -> stringResource(
-                    R.string.file_scanner_state,
-                    scannerAction.composition.fileName
-                )
-                is MissingCompositions -> getMissingFilesMessage(scannerAction.count)
-                else -> null
+            val scannerText = if (scannerAction is ScannerRunning) {
+                stringResource(R.string.file_scanner_state, scannerAction.composition.fileName)
+            } else {
+                null
             }
             if (scannerText != null) {
                 Text(
@@ -177,7 +173,7 @@ private fun SettingsScreenContent(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable(
-                            enabled = scannerAction is MissingCompositions,
+                            enabled = false,
                             onClick = onMissingCompositionsCountClicked
                         )
                         .padding(

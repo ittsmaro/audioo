@@ -23,6 +23,7 @@ class ThemeController(private val context: Context) {
 
     init {
         migrateLegacyTheme()
+        migrateAccentColor()
     }
 
     fun applyCurrentTheme(activity: Activity) {
@@ -78,6 +79,16 @@ class ThemeController(private val context: Context) {
         activity.recreate()
     }
 
+    fun getDarkShade(): DarkShade = DarkShade.fromName(preferences.getString(DARK_SHADE, null))
+
+    fun setDarkShade(activity: Activity, shade: DarkShade) {
+        if (shade == getDarkShade()) {
+            return
+        }
+        preferences.putString(DARK_SHADE, shade.name)
+        processThemeChange(activity, getCurrentUsedTheme())
+    }
+
     fun isCircleShapeEnabled() = preferences.getBoolean(CIRCLE_SHAPE, false)
 
     fun getCurrentTheme() = getCurrentUsedTheme()
@@ -90,6 +101,21 @@ class ThemeController(private val context: Context) {
         ACCENT_COLOR,
         ContextCompat.getColor(context, R.color.token_accent_default)
     )
+
+    /**
+     * The picker used to allow any colour. A stored custom value becomes the nearest preset, so the
+     * app never keeps a colour that has no theme overlay behind it.
+     */
+    private fun migrateAccentColor() {
+        val stored = preferences.getInt(ACCENT_COLOR, 0)
+        if (stored == 0) {
+            return
+        }
+        val preset = AccentMap.nearestPreset(stored)
+        if (preset != stored) {
+            preferences.putInt(ACCENT_COLOR, preset)
+        }
+    }
 
     fun setAccentColor(activity: Activity, color: Int) {
         if (color == getAccentColor()) {
@@ -121,7 +147,7 @@ class ThemeController(private val context: Context) {
     }
 
     private fun getCurrentUsedTheme(): AppTheme {
-        return AppTheme.resolve(getThemeMode(), isSystemNightModeEnabled())
+        return AppTheme.resolve(getThemeMode(), isSystemNightModeEnabled(), getDarkShade())
     }
 
     private fun isSystemNightModeEnabled(): Boolean {
@@ -161,6 +187,7 @@ class ThemeController(private val context: Context) {
         const val LEGACY_THEME_ID = "theme_id"
         const val NO_LEGACY_THEME = Int.MIN_VALUE
         const val CIRCLE_SHAPE = "circle_shape"
+        const val DARK_SHADE = "dark_shade"
         const val ACCENT_COLOR = "accent_color"
         const val DEFAULT_ACCENT_COLOR = 0xFF03A9F5.toInt()
 

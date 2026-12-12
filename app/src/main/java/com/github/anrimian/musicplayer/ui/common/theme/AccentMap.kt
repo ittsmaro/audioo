@@ -27,13 +27,34 @@ import com.github.anrimian.musicplayer.di.Components
  */
 object AccentMap {
 
-    /** The theme overlay for the presets. A custom colour has no style, see [applyToViewTree]. */
-    fun accentStyleRes(@ColorInt color: Int): Int? = when (color) {
-        0xFF03A9F5.toInt() -> R.style.AccentBlue
-        0xFF009688.toInt() -> R.style.AccentTeal
-        0xFFF57C00.toInt() -> R.style.AccentOrange
-        0xFFE53935.toInt() -> R.style.AccentRed
-        else -> null
+    /** The four accent presets, in the order the theme screen shows them. */
+    val presets = listOf(
+        0xFF03A9F5.toInt(),
+        0xFF009688.toInt(),
+        0xFFF57C00.toInt(),
+        0xFFE53935.toInt()
+    )
+
+    private val presetStyles = mapOf(
+        presets[0] to R.style.AccentBlue,
+        presets[1] to R.style.AccentTeal,
+        presets[2] to R.style.AccentOrange,
+        presets[3] to R.style.AccentRed
+    )
+
+    /** The theme overlay for a preset. */
+    fun accentStyleRes(@ColorInt color: Int): Int? = presetStyles[color]
+
+    /** The closest preset to a colour, for values stored before the picker was removed. */
+    fun nearestPreset(@ColorInt color: Int): Int {
+        return presets.minByOrNull { distance(it, color) } ?: presets[0]
+    }
+
+    private fun distance(first: Int, second: Int): Int {
+        val dr = ((first shr 16) and 0xFF) - ((second shr 16) and 0xFF)
+        val dg = ((first shr 8) and 0xFF) - ((second shr 8) and 0xFF)
+        val db = (first and 0xFF) - (second and 0xFF)
+        return dr * dr + dg * dg + db * db
     }
 
     /** The accent to draw with, for the few views that are built in code. */
