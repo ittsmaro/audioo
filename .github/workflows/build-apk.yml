@@ -2,7 +2,7 @@ name: build-apk
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, amends-1.0.3 ]
   workflow_dispatch:
 
 jobs:
@@ -16,10 +16,12 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
-
       - name: Install SDK packages
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "SDK=$SDK"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
 
       - name: Prepare mapping archive directory
         run: mkdir -p ../smp-mappings
