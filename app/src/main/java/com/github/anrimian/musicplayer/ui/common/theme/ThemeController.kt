@@ -31,7 +31,6 @@ class ThemeController(private val context: Context) {
             themeSubject.onNext(appTheme)
         }
         activity.theme.applyStyle(appTheme.themeResId, true)
-        accentStyleRes(getAccentColor())?.let { activity.theme.applyStyle(it, true) }
         activity.theme.applyStyle(currentShapeStyle(), true)
         updateTaskManager(activity)
     }
@@ -76,17 +75,6 @@ class ThemeController(private val context: Context) {
         preferences.putBoolean(CIRCLE_SHAPE, enabled)
         roundCoversSubject.onNext(enabled)
         activity.recreate()
-    }
-
-    fun getDarkShade(): DarkShade = DarkShade.fromName(preferences.getString(DARK_SHADE, null))
-
-    fun setDarkShade(activity: Activity, shade: DarkShade) {
-        if (shade == getDarkShade()) {
-            return
-        }
-        preferences.putString(DARK_SHADE, shade.name)
-        val currentTheme = getCurrentUsedTheme()
-        processThemeChange(activity, currentTheme)
     }
 
     fun isCircleShapeEnabled() = preferences.getBoolean(CIRCLE_SHAPE, false)
@@ -149,18 +137,6 @@ class ThemeController(private val context: Context) {
 
     private fun accentKey(surface: AccentSurface) = "accent_${surface.name.lowercase()}"
 
-    /**
-     * The accent reaches the views that read `?attr/colorAccent` through a style, the same way the
-     * old theme colour did. The four presets have a style; a custom colour cannot be a theme
-     * attribute, so it stays on the surfaces drawn from code.
-     */
-    private fun accentStyleRes(color: Int): Int? = when (color) {
-        0xFF03A9F5.toInt() -> R.style.AccentBlue
-        0xFF009688.toInt() -> R.style.AccentTeal
-        0xFFF57C00.toInt() -> R.style.AccentOrange
-        0xFFE53935.toInt() -> R.style.AccentRed
-        else -> null
-    }
 
     //endregion
 
@@ -179,7 +155,7 @@ class ThemeController(private val context: Context) {
     }
 
     private fun getCurrentUsedTheme(): AppTheme {
-        return AppTheme.resolve(getThemeMode(), isSystemNightModeEnabled(), getDarkShade())
+        return AppTheme.resolve(getThemeMode(), isSystemNightModeEnabled())
     }
 
     private fun isSystemNightModeEnabled(): Boolean {
@@ -219,7 +195,6 @@ class ThemeController(private val context: Context) {
         const val LEGACY_THEME_ID = "theme_id"
         const val NO_LEGACY_THEME = Int.MIN_VALUE
         const val CIRCLE_SHAPE = "circle_shape"
-        const val DARK_SHADE = "dark_shade"
         const val ACCENT_COLOR = "accent_color"
         const val DEFAULT_ACCENT_COLOR = 0xFF03A9F5.toInt()
 

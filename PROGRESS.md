@@ -167,3 +167,10 @@ Two bugs from the device and one rule settled:
   reaches the code-drawn surfaces; that gap is reported, not hidden.
 - Player controls and their progress bar stay on their own colours, as instructed, even though the
   old theme colour did drive them.
+
+## Scope pulled back
+
+The dark depth steps and the accent style overlay were taken back out of the branch, on the
+instruction that nothing new gets executed until the user says so. What this build carries is only:
+tint removed, mode-coloured toolbar and status bar, player controls on their own colours, the theme
+screen's own surface, and no brand purple or brand blue left in the toolbar or the play button.

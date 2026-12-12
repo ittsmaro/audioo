@@ -406,11 +406,6 @@
     <string name="cover_shape_rounded">Rounded</string>
 
     <string name="accent_color">Accent color</string>
-    <string name="dark_mode_depth">Dark mode depth</string>
-    <string name="dark_shade_darkest">Darkest</string>
-    <string name="dark_shade_darker">Darker</string>
-    <string name="dark_shade_dark">Dark</string>
-    <string name="dark_shade_soft">Soft dark</string>
     <string name="accent_surfaces">Where the color shows</string>
     <string name="accent_custom">Custom color</string>
     <string name="accent_surface_toolbar">Toolbar</string>

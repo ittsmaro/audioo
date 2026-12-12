@@ -43,13 +43,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.ui.common.compose.Dimens
 import com.github.anrimian.musicplayer.ui.common.theme.AccentState
 import com.github.anrimian.musicplayer.ui.common.theme.AccentSurface
-import com.github.anrimian.musicplayer.ui.common.theme.DarkShade
 import com.github.anrimian.musicplayer.ui.common.theme.ThemeMode
 import com.github.anrimian.musicplayer.ui.settings.common.SettingsDivider
 
@@ -62,12 +60,10 @@ fun ThemeScreen(
     mode: ThemeMode,
     followSystem: Boolean,
     isCircleShape: Boolean,
-    darkShade: DarkShade,
     accentState: AccentState,
     onModeSelected: (ThemeMode) -> Unit,
     onFollowSystemChanged: (Boolean) -> Unit,
     onCircleShapeChanged: (Boolean) -> Unit,
-    onDarkShadeSelected: (DarkShade) -> Unit,
     onAccentSelected: (Int) -> Unit,
     onAccentSurfaceChanged: (AccentSurface, Boolean) -> Unit,
 ) {
@@ -88,10 +84,6 @@ fun ThemeScreen(
             checked = followSystem,
             onCheckedChange = onFollowSystemChanged
         )
-
-        Spacer(Modifier.height(Dimens.contentVerticalMargin))
-        ThemeSectionTitle(stringResource(R.string.dark_mode_depth))
-        ShadeSelector(darkShade, onDarkShadeSelected)
 
         Spacer(Modifier.height(Dimens.contentVerticalMargin))
         ThemeSectionTitle(stringResource(R.string.accent_color))
@@ -201,40 +193,6 @@ private fun ModeHalf(
             fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
             color = content
         )
-    }
-}
-
-@Composable
-private fun ShadeSelector(shade: DarkShade, onShadeSelected: (DarkShade) -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = Dimens.contentHorizontalMargin),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        DarkShade.entries.forEach { item ->
-            val selected = item == shade
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(
-                        if (selected) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.surfaceVariant
-                    )
-                    .clickable { onShadeSelected(item) }
-                    .padding(vertical = 12.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = stringResource(item.titleRes),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = if (selected) MaterialTheme.colorScheme.onPrimary
-                    else MaterialTheme.colorScheme.onSurface,
-                    textAlign = TextAlign.Center
-                )
-            }
-        }
     }
 }
 
