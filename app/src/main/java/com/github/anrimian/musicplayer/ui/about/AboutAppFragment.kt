@@ -84,7 +84,12 @@ class AboutAppFragment : Fragment(), FragmentNavigationListener {
     override fun onFragmentResumed() {
         requireActivity().findViewById<AdvancedToolbar>(R.id.toolbar).setup {
             setTitle(R.string.app_name)
-            setSubtitle(null)
+            val appInfo = requireContext().getAppInfo()
+            setSubtitle(getString(
+                R.string.version_template,
+                appInfo.versionName,
+                appInfo.versionCode
+            ))
         }
     }
 
