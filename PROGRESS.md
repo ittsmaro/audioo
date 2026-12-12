@@ -122,3 +122,6 @@ Leftovers from removing the drawer that only showed up at compile time: the data
 for the deleted drawer header, the bottom-inset call that pointed at the drawer container, the
 Settings view-model factory in `SettingsModule`, and two Compose names (`Dimens.contentSpacingMargin`,
 `typography.subtitle`).
+
+The menu button kept the drawer's old accessible label ("Open drawer"). It opens a menu now, so
+the label says "Open navigation menu"; the smoke script looks for either wording.

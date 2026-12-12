@@ -120,8 +120,8 @@ def launch():
 
 
 def open_drawer():
-    return tap_text("Open drawer", "Open navigation drawer", "Show navigation drawer",
-                    "Navigate up", required=False)
+    return tap_text("Open navigation menu", "Open drawer", "Open navigation drawer",
+                    "Show navigation drawer", "Navigate up", required=False)
 
 
 def main():
