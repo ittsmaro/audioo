@@ -7,16 +7,16 @@
       themes this replaces.
     -->
     <style name="AudiooLight" parent="AppTheme.VersionSpecific">
-        <!--the toolbar follows the mode, not the old brand purple-->
-        <item name="colorPrimary">@android:color/white</item>
-        <item name="colorPrimaryDark">@color/colorPrimaryWhiteGray</item>
+        <!--the toolbar and the status bar are the mode surface, never the accent-->
+        <item name="colorPrimary">@color/light_background_level_0</item>
+        <item name="colorPrimaryDark">@color/light_background_level_0</item>
+        <item name="android:windowLightStatusBar">true</item>
         <item name="toolbarTextColorPrimary">@color/text_color_primary</item>
         <item name="toolbarTextColorSecondary">@color/text_color_secondary</item>
         <item name="actionModeTextColor">@color/text_color_primary</item>
         <item name="actionModeBackgroundColor">@android:color/white</item>
         <item name="actionModeStatusBarColor">@android:color/white</item>
-        <!--the white status bar keeps white icons, exactly like the old white theme-->
-        <item name="android:statusBarColor">@color/colorPrimaryWhiteGray</item>
+        <item name="android:statusBarColor">@color/light_background_level_0</item>
         <item name="colorAccent">@color/accent_blue</item>
         <item name="colorAccentDark">@color/accent_blue_dark</item>
         <item name="colorAccentContrast">@color/accent_blue</item>
@@ -91,6 +91,108 @@
 
     <style name="RoundedRectangleCorners">
         <item name="coverImageCornerSize">35%</item>
+    </style>
+
+
+    <!-- Dark mode depth: Darkest. -->
+    <style name="AudiooDarkDarkest" parent="AudiooDark">
+        <item name="colorPrimary">@color/shade_darkest_toolbar</item>
+        <item name="colorPrimaryDark">@color/shade_darkest_status</item>
+        <item name="android:colorBackground">@color/shade_darkest_bg0</item>
+        <item name="listBackground">@color/shade_darkest_bg0</item>
+        <item name="listItemBackground">@color/shade_darkest_bg1</item>
+        <item name="subToolbarBackground">@color/shade_darkest_bg2</item>
+        <item name="dialogBackground">@color/shade_darkest_dialog</item>
+        <item name="popupMenuBackgroundColor">@color/shade_darkest_popup</item>
+        <item name="chipBackground">@color/shade_darkest_chip</item>
+        <item name="horizontalNavBarBackground">@color/shade_darkest_bg0</item>
+        <item name="android:statusBarColor">@color/shade_darkest_status</item>
+    </style>
+
+    <!-- Dark mode depth: Darker. -->
+    <style name="AudiooDarkDarker" parent="AudiooDark">
+        <item name="colorPrimary">@color/shade_darker_toolbar</item>
+        <item name="colorPrimaryDark">@color/shade_darker_status</item>
+        <item name="android:colorBackground">@color/shade_darker_bg0</item>
+        <item name="listBackground">@color/shade_darker_bg0</item>
+        <item name="listItemBackground">@color/shade_darker_bg1</item>
+        <item name="subToolbarBackground">@color/shade_darker_bg2</item>
+        <item name="dialogBackground">@color/shade_darker_dialog</item>
+        <item name="popupMenuBackgroundColor">@color/shade_darker_popup</item>
+        <item name="chipBackground">@color/shade_darker_chip</item>
+        <item name="horizontalNavBarBackground">@color/shade_darker_bg0</item>
+        <item name="android:statusBarColor">@color/shade_darker_status</item>
+    </style>
+
+    <!-- Dark mode depth: Dark. -->
+    <style name="AudiooDarkDark" parent="AudiooDark">
+        <item name="colorPrimary">@color/shade_dark_toolbar</item>
+        <item name="colorPrimaryDark">@color/shade_dark_status</item>
+        <item name="android:colorBackground">@color/shade_dark_bg0</item>
+        <item name="listBackground">@color/shade_dark_bg0</item>
+        <item name="listItemBackground">@color/shade_dark_bg1</item>
+        <item name="subToolbarBackground">@color/shade_dark_bg2</item>
+        <item name="dialogBackground">@color/shade_dark_dialog</item>
+        <item name="popupMenuBackgroundColor">@color/shade_dark_popup</item>
+        <item name="chipBackground">@color/shade_dark_chip</item>
+        <item name="horizontalNavBarBackground">@color/shade_dark_bg0</item>
+        <item name="android:statusBarColor">@color/shade_dark_status</item>
+    </style>
+
+    <!-- Dark mode depth: Soft dark. -->
+    <style name="AudiooDarkSoft" parent="AudiooDark">
+        <item name="colorPrimary">@color/shade_soft_toolbar</item>
+        <item name="colorPrimaryDark">@color/shade_soft_status</item>
+        <item name="android:colorBackground">@color/shade_soft_bg0</item>
+        <item name="listBackground">@color/shade_soft_bg0</item>
+        <item name="listItemBackground">@color/shade_soft_bg1</item>
+        <item name="subToolbarBackground">@color/shade_soft_bg2</item>
+        <item name="dialogBackground">@color/shade_soft_dialog</item>
+        <item name="popupMenuBackgroundColor">@color/shade_soft_popup</item>
+        <item name="chipBackground">@color/shade_soft_chip</item>
+        <item name="horizontalNavBarBackground">@color/shade_soft_bg0</item>
+        <item name="android:statusBarColor">@color/shade_soft_status</item>
+    </style>
+
+
+    <!-- Accent Blue: every attribute the old theme colour drove, so the XML surfaces follow too. -->
+    <style name="AccentBlue">
+        <item name="colorAccent">@color/accent_blue</item>
+        <item name="colorAccentContrast">@color/accent_blue</item>
+        <item name="colorAccentDark">@color/accent_blue</item>
+        <item name="brightButtonColor">@color/accent_blue</item>
+        <item name="dialogButtonColor">@color/accent_blue</item>
+        <item name="colorPrimaryVariant">@color/accent_blue</item>
+    </style>
+
+    <!-- Accent Teal: every attribute the old theme colour drove, so the XML surfaces follow too. -->
+    <style name="AccentTeal">
+        <item name="colorAccent">@color/accent_teal</item>
+        <item name="colorAccentContrast">@color/accent_teal</item>
+        <item name="colorAccentDark">@color/accent_teal</item>
+        <item name="brightButtonColor">@color/accent_teal</item>
+        <item name="dialogButtonColor">@color/accent_teal</item>
+        <item name="colorPrimaryVariant">@color/accent_teal</item>
+    </style>
+
+    <!-- Accent Orange: every attribute the old theme colour drove, so the XML surfaces follow too. -->
+    <style name="AccentOrange">
+        <item name="colorAccent">@color/accent_orange</item>
+        <item name="colorAccentContrast">@color/accent_orange</item>
+        <item name="colorAccentDark">@color/accent_orange</item>
+        <item name="brightButtonColor">@color/accent_orange</item>
+        <item name="dialogButtonColor">@color/accent_orange</item>
+        <item name="colorPrimaryVariant">@color/accent_orange</item>
+    </style>
+
+    <!-- Accent Red: every attribute the old theme colour drove, so the XML surfaces follow too. -->
+    <style name="AccentRed">
+        <item name="colorAccent">@color/accent_red</item>
+        <item name="colorAccentContrast">@color/accent_red</item>
+        <item name="colorAccentDark">@color/accent_red</item>
+        <item name="brightButtonColor">@color/accent_red</item>
+        <item name="dialogButtonColor">@color/accent_red</item>
+        <item name="colorPrimaryVariant">@color/accent_red</item>
     </style>
 
 </resources>

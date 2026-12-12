@@ -17,6 +17,7 @@ import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.di.Components
 import com.github.anrimian.musicplayer.ui.common.compose.AppTheme
 import com.github.anrimian.musicplayer.ui.common.compose.components.AppScaffold
+import com.github.anrimian.musicplayer.ui.common.theme.DarkShade
 import com.github.anrimian.musicplayer.ui.common.theme.ThemeController
 import com.github.anrimian.musicplayer.ui.common.theme.ThemeMode
 import com.github.anrimian.musicplayer.ui.common.toolbar.AdvancedToolbar
@@ -40,6 +41,7 @@ class ThemeSettingsFragment : Fragment(), FragmentNavigationListener {
                     var mode by remember { mutableStateOf(themeController.getThemeMode()) }
                     var isCircleShape by remember { mutableStateOf(themeController.isCircleShapeEnabled()) }
                     var accentState by remember { mutableStateOf(themeController.getAccentState()) }
+                    var darkShade by remember { mutableStateOf(themeController.getDarkShade()) }
 
                     AppScaffold { innerPadding ->
                     ThemeScreen(
@@ -47,6 +49,7 @@ class ThemeSettingsFragment : Fragment(), FragmentNavigationListener {
                         mode = mode,
                         followSystem = mode == ThemeMode.SYSTEM,
                         isCircleShape = isCircleShape,
+                        darkShade = darkShade,
                         accentState = accentState,
                         onModeSelected = { newMode ->
                             mode = newMode
@@ -59,6 +62,10 @@ class ThemeSettingsFragment : Fragment(), FragmentNavigationListener {
                         onCircleShapeChanged = { enabled ->
                             isCircleShape = enabled
                             themeController.setCircleShapeEnabled(requireActivity(), enabled)
+                        },
+                        onDarkShadeSelected = { shade ->
+                            themeController.setDarkShade(requireActivity(), shade)
+                            darkShade = themeController.getDarkShade()
                         },
                         onAccentSelected = { color ->
                             themeController.setAccentColor(requireActivity(), color)

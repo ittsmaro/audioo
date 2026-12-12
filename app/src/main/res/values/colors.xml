@@ -160,4 +160,74 @@
     <color name="accent_orange">#F57C00</color>
     <color name="accent_red">#E53935</color>
 
+
+    <!-- Dark mode depth steps: one family, every surface shifted by the same amount. -->
+    <color name="shade_darkest_bg0">#000000</color>
+    <color name="shade_darkest_bg1">#0B0B0B</color>
+    <color name="shade_darkest_bg2">#171717</color>
+    <color name="shade_darkest_toolbar">#1C1C1C</color>
+    <color name="shade_darkest_status">#2B2B2B</color>
+    <color name="shade_darkest_dialog">#2B2B2B</color>
+    <color name="shade_darkest_popup">#353434</color>
+    <color name="shade_darkest_chip">#585656</color>
+    <color name="shade_darker_bg0">#090909</color>
+    <color name="shade_darker_bg1">#141414</color>
+    <color name="shade_darker_bg2">#202020</color>
+    <color name="shade_darker_toolbar">#252525</color>
+    <color name="shade_darker_status">#343434</color>
+    <color name="shade_darker_dialog">#343434</color>
+    <color name="shade_darker_popup">#3E3D3D</color>
+    <color name="shade_darker_chip">#615F5F</color>
+    <color name="shade_dark_bg0">#121212</color>
+    <color name="shade_dark_bg1">#1D1D1D</color>
+    <color name="shade_dark_bg2">#292929</color>
+    <color name="shade_dark_toolbar">#2E2E2E</color>
+    <color name="shade_dark_status">#3D3D3D</color>
+    <color name="shade_dark_dialog">#3D3D3D</color>
+    <color name="shade_dark_popup">#474646</color>
+    <color name="shade_dark_chip">#6A6868</color>
+    <color name="shade_soft_bg0">#1B1B1B</color>
+    <color name="shade_soft_bg1">#262626</color>
+    <color name="shade_soft_bg2">#323232</color>
+    <color name="shade_soft_toolbar">#373737</color>
+    <color name="shade_soft_status">#464646</color>
+    <color name="shade_soft_dialog">#464646</color>
+    <color name="shade_soft_popup">#504F4F</color>
+    <color name="shade_soft_chip">#737171</color>
+
+
+    <!-- Dark mode depth steps: one family, every surface shifted by the same amount. -->
+    <color name="shade_darkest_bg0">#000000</color>
+    <color name="shade_darkest_bg1">#0B0B0B</color>
+    <color name="shade_darkest_bg2">#171717</color>
+    <color name="shade_darkest_toolbar">#1C1C1C</color>
+    <color name="shade_darkest_status">#2B2B2B</color>
+    <color name="shade_darkest_dialog">#2B2B2B</color>
+    <color name="shade_darkest_popup">#353434</color>
+    <color name="shade_darkest_chip">#585656</color>
+    <color name="shade_darker_bg0">#090909</color>
+    <color name="shade_darker_bg1">#141414</color>
+    <color name="shade_darker_bg2">#202020</color>
+    <color name="shade_darker_toolbar">#252525</color>
+    <color name="shade_darker_status">#343434</color>
+    <color name="shade_darker_dialog">#343434</color>
+    <color name="shade_darker_popup">#3E3D3D</color>
+    <color name="shade_darker_chip">#615F5F</color>
+    <color name="shade_dark_bg0">#121212</color>
+    <color name="shade_dark_bg1">#1D1D1D</color>
+    <color name="shade_dark_bg2">#292929</color>
+    <color name="shade_dark_toolbar">#2E2E2E</color>
+    <color name="shade_dark_status">#3D3D3D</color>
+    <color name="shade_dark_dialog">#3D3D3D</color>
+    <color name="shade_dark_popup">#474646</color>
+    <color name="shade_dark_chip">#6A6868</color>
+    <color name="shade_soft_bg0">#1B1B1B</color>
+    <color name="shade_soft_bg1">#262626</color>
+    <color name="shade_soft_bg2">#323232</color>
+    <color name="shade_soft_toolbar">#373737</color>
+    <color name="shade_soft_status">#464646</color>
+    <color name="shade_soft_dialog">#464646</color>
+    <color name="shade_soft_popup">#504F4F</color>
+    <color name="shade_soft_chip">#737171</color>
+
 </resources>

@@ -153,3 +153,17 @@ Two bugs from the device and one rule settled:
   the library play button takes the accent instead of the brand blue.
 - The six surface switches are on hold: they stay on the screen and keep their stored values, but
   nothing new is wired to them until the short list is confirmed.
+
+## After the 1:13 voice note
+
+- Toolbar and status bar are the mode surface, never the accent: light mode is `#FAFAFA` with dark
+  status icons, dark mode is the dark surface. No brand purple anywhere.
+- Four dark depths, one family: every dark surface shifts by the same amount per step
+  (-18 / -9 / 0 / +9), stored in `DarkShade`, applied as a theme style so XML and Compose move
+  together.
+- The four accent presets also apply as theme styles, so the views that read `?attr/colorAccent`
+  (play buttons in lists, folder icons, dialog buttons, sliders, switches, placeholders) follow the
+  chosen accent like they followed the old theme colour. A custom colour has no style, so it only
+  reaches the code-drawn surfaces; that gap is reported, not hidden.
+- Player controls and their progress bar stay on their own colours, as instructed, even though the
+  old theme colour did drive them.
