@@ -119,6 +119,23 @@ def launch():
     time.sleep(10)
 
 
+def has_text(candidate):
+    low = candidate.lower()
+    for n in nodes():
+        if low in (n["text"] or "").lower() or low in (n["desc"] or "").lower():
+            return True
+    return False
+
+
+def back_to_library(tries=5):
+    """The menu button only sits on the library screen, so come back to it first."""
+    for _ in range(tries):
+        if has_text("Library, Songs"):
+            return True
+        back()
+    return has_text("Library, Songs")
+
+
 def open_drawer():
     return tap_text("Open navigation menu", "Open drawer", "Open navigation drawer",
                     "Show navigation drawer", "Navigate up", required=False)
@@ -164,6 +181,7 @@ def main():
         back()
 
     # Settings, the theme screen and the language chooser.
+    back_to_library()
     if open_drawer():
         dump_texts("drawer")
         shot("drawer")
@@ -175,6 +193,14 @@ def main():
                 time.sleep(1.5)
                 dump_texts("settings-themes")
                 shot("settings-themes")
+                # Flip to light and back, so both modes of the new screen are on record.
+                if tap_text("Light", required=False):
+                    time.sleep(2.5)
+                    dump_texts("settings-themes-light")
+                    shot("settings-themes-light")
+                    if tap_text("Dark", required=False):
+                        time.sleep(2.5)
+                        shot("settings-themes-dark-again")
                 back()
             if tap_row_containing("Display", required=False):
                 time.sleep(1.5)

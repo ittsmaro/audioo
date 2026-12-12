@@ -125,3 +125,6 @@ Settings view-model factory in `SettingsModule`, and two Compose names (`Dimens.
 
 The menu button kept the drawer's old accessible label ("Open drawer"). It opens a menu now, so
 the label says "Open navigation menu"; the smoke script looks for either wording.
+
+The smoke script now returns to the library before opening the menu (the menu button only lives on
+the library screen), and it records the theme screen in both modes.
