@@ -125,66 +125,11 @@ def open_drawer():
 
 
 def main():
+    """Smoke pass: the screens the branch touched plus the main playback path."""
     launch()
     dump_texts("library")
     shot("library")
 
-    # Library sections
-    for label, name in [("Folders", "library-folders"), ("Albums", "library-albums"),
-                        ("Artists", "library-artists"), ("Genres", "library-genres"),
-                        ("Songs", "library-songs-again")]:
-        if tap_text(label, required=False):
-            time.sleep(1.5)
-            dump_texts(name)
-            shot(name)
-
-    # Drawer
-    if open_drawer():
-        dump_texts("drawer")
-        shot("drawer")
-        if tap_text("Playlists", "Playlists", required=False):
-            time.sleep(2)
-            dump_texts("playlists")
-            shot("playlists")
-        open_drawer()
-        if tap_text("About", required=False):
-            time.sleep(1.5)
-            dump_texts("about")
-            shot("about")
-        open_drawer()
-        if tap_text("Settings", required=False):
-            time.sleep(2)
-            dump_texts("settings")
-            shot("settings")
-            # Settings sub screens
-            for label, name in [("Display", "settings-display"), ("Library", "settings-library"),
-                                ("Playing", "settings-playing"), ("Headset", "settings-headset")]:
-                if tap_row_containing(label, required=False):
-                    time.sleep(1.5)
-                    dump_texts(name)
-                    shot(name)
-                    back()
-            # Theme screen
-            if tap_row_containing("Theme", required=False):
-                time.sleep(1.5)
-                dump_texts("settings-themes")
-                shot("settings-themes")
-                back()
-            # Language chooser lives under Display
-            if tap_row_containing("Display", required=False):
-                time.sleep(1.5)
-                if tap_row_containing("Language", required=False):
-                    time.sleep(1.5)
-                    dump_texts("language-dialog")
-                    shot("language-dialog")
-                    back()
-                back()
-            back()
-
-    # Player: play something from the library and open the player screen
-    open_drawer()
-    tap_text("Library", required=False)
-    time.sleep(1.5)
     ns = nodes()
     row = None
     for n in ns:
@@ -192,12 +137,10 @@ def main():
             row = n
             break
     if row:
-        print(f"[tap] first list row at ({row['cx']},{row['cy']})")
         adb("shell", "input", "tap", str(row["cx"]), str(row["cy"]))
         time.sleep(4)
-        dump_texts("after-row-tap")
-        shot("after-row-tap")
-        # mini player sits at the bottom; tap it to open the player screen
+        dump_texts("after-play-tap")
+        shot("after-play-tap")
         size = adb("shell", "wm", "size").stdout
         m = re.search(r"(\d+)x(\d+)", size or "")
         if m:
@@ -206,40 +149,46 @@ def main():
             time.sleep(3)
             dump_texts("player")
             shot("player")
-            # overflow menu on the player
             if tap_text("More options", "Open current song menu", required=False):
                 time.sleep(1.5)
                 dump_texts("player-menu")
                 shot("player-menu")
-                if tap_text("Lyrics", required=False):
-                    time.sleep(2)
-                    dump_texts("lyrics")
-                    shot("lyrics")
-                    back()
-                tap_text("More options", "Open current song menu", required=False)
                 if tap_text("Play queue", "Queue", required=False):
                     time.sleep(2)
                     dump_texts("queue")
                     shot("queue")
                     back()
-                tap_text("More options", "Open current song menu", required=False)
-                if tap_text("Edit tags", required=False):
-                    time.sleep(3)
-                    dump_texts("tag-editor")
-                    shot("tag-editor")
-                    back(2)
                 else:
                     back()
 
-    # Dark mode: the app follows the system by default
-    adb("shell", "cmd", "uimode", "night", "yes")
-    time.sleep(3)
-    launch()
-    time.sleep(4)
-    dump_texts("dark-library")
-    shot("dark-library")
-    adb("shell", "cmd", "uimode", "night", "no")
-    time.sleep(2)
+    if open_drawer():
+        dump_texts("drawer")
+        shot("drawer")
+        if tap_text("Settings", required=False):
+            time.sleep(2)
+            dump_texts("settings")
+            shot("settings")
+            if tap_row_containing("Theme", required=False):
+                time.sleep(1.5)
+                dump_texts("settings-themes")
+                shot("settings-themes")
+                back()
+            if tap_row_containing("Display", required=False):
+                time.sleep(1.5)
+                dump_texts("settings-display")
+                shot("settings-display")
+                if tap_row_containing("Language", required=False):
+                    time.sleep(1.5)
+                    dump_texts("language-dialog")
+                    shot("language-dialog")
+                    back()
+                back()
+            back()
+
+    crashes = adb("logcat", "-d", "-b", "crash")
+    with open(os.path.join(OUT, "crashes.txt"), "w", encoding="utf-8") as f:
+        f.write(crashes.stdout or "")
+    print("crash buffer lines:", len((crashes.stdout or "").splitlines()))
 
     with open(os.path.join(OUT, "misses.txt"), "w") as f:
         f.write("\n".join(misses) + "\n")
