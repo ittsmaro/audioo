@@ -559,8 +559,6 @@ class PlayerFragment : BaseLibraryFragment(), PlayerView {
         }
     }
 
-    }
-
     private fun onRepeatModeButtonClicked(view: View, currentRepeatMode: Int) {
         val selectedItemId = when(currentRepeatMode) {
             RepeatMode.REPEAT_PLAY_QUEUE -> R.id.menu_repeat_queue
