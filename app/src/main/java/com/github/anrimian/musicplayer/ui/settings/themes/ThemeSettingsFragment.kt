@@ -39,7 +39,7 @@ class ThemeSettingsFragment : Fragment(), FragmentNavigationListener {
                 AppTheme {
                     var mode by remember { mutableStateOf(themeController.getThemeMode()) }
                     var isCircleShape by remember { mutableStateOf(themeController.isCircleShapeEnabled()) }
-                    var accentState by remember { mutableStateOf(themeController.getAccentState()) }
+                    var accentColor by remember { mutableStateOf(themeController.getAccentColor()) }
 
                     AppScaffold { innerPadding ->
                     ThemeScreen(
@@ -47,7 +47,7 @@ class ThemeSettingsFragment : Fragment(), FragmentNavigationListener {
                         mode = mode,
                         followSystem = mode == ThemeMode.SYSTEM,
                         isCircleShape = isCircleShape,
-                        accentState = accentState,
+                        accentColor = accentColor,
                         onModeSelected = { newMode ->
                             mode = newMode
                             themeController.setThemeMode(requireActivity(), newMode)
@@ -62,11 +62,7 @@ class ThemeSettingsFragment : Fragment(), FragmentNavigationListener {
                         },
                         onAccentSelected = { color ->
                             themeController.setAccentColor(requireActivity(), color)
-                            accentState = themeController.getAccentState()
-                        },
-                        onAccentSurfaceChanged = { surface, enabled ->
-                            themeController.setAccentEnabled(requireActivity(), surface, enabled)
-                            accentState = themeController.getAccentState()
+                            accentColor = themeController.getAccentColor()
                         }
                     )
                     }

@@ -1,7 +1,6 @@
 package com.github.anrimian.musicplayer.ui.common.toolbar
 
 import android.animation.Animator
-import android.graphics.Color
 import android.animation.AnimatorSet
 import android.animation.ValueAnimator
 import android.annotation.SuppressLint
@@ -27,16 +26,12 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.MenuRes
 import androidx.annotation.StringRes
 import androidx.appcompat.graphics.drawable.DrawerArrowDrawable
-import androidx.core.graphics.ColorUtils
 import androidx.appcompat.widget.ActionMenuView
 import androidx.fragment.app.FragmentActivity
 import com.github.anrimian.musicplayer.AppConstants
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.databinding.PartialToolbarBinding
-import com.github.anrimian.musicplayer.di.Components
 import com.github.anrimian.musicplayer.ui.common.menu.PopupMenuWindow.showPopup
-import com.github.anrimian.musicplayer.ui.common.theme.AccentState
-import com.github.anrimian.musicplayer.ui.common.theme.AccentSurface
 import com.github.anrimian.musicplayer.ui.utils.AndroidUtils
 import com.github.anrimian.musicplayer.ui.utils.ViewUtils
 import com.github.anrimian.musicplayer.ui.utils.attrColor
@@ -111,29 +106,8 @@ class AdvancedToolbar @JvmOverloads constructor(
         binding.ivNavigation.setImageDrawable(navigationDrawable)
         binding.ivNavigation.visibility = View.INVISIBLE
 
-        applyAccentColors(Components.getAppComponent().themeController().getAccentState())
     }
 
-    /**
-     * The accent reaches the toolbar and the status bar area above it, if the user allowed it there.
-     */
-    fun applyAccentColors(state: AccentState) {
-        if (state.isEnabled(AccentSurface.TOOLBAR)) {
-            val contentColor = contentColorOn(state.color)
-            backgroundDrawable.setColor(state.color)
-            controlButtonColor = contentColor
-            navigationDrawable.color = contentColor
-            binding.tvToolbarTitle.setTextColor(contentColor)
-            binding.tvSubtitle.setTextColor(contentColor)
-        }
-        if (state.isEnabled(AccentSurface.STATUS_BAR)) {
-            backgroundDrawable.setStatusBarColor(state.color)
-        }
-    }
-
-    private fun contentColorOn(color: Int): Int {
-        return if (ColorUtils.calculateLuminance(color) > 0.5) Color.BLACK else Color.WHITE
-    }
 
     fun setNavigationButtonBackModeLocked(isLocked: Boolean) {
         isNavigationButtonBackModeLocked = isLocked

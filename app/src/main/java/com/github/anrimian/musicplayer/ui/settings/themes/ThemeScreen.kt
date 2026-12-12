@@ -46,8 +46,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.ui.common.compose.Dimens
-import com.github.anrimian.musicplayer.ui.common.theme.AccentState
-import com.github.anrimian.musicplayer.ui.common.theme.AccentSurface
 import com.github.anrimian.musicplayer.ui.common.theme.ThemeMode
 import com.github.anrimian.musicplayer.ui.settings.common.SettingsDivider
 
@@ -60,12 +58,11 @@ fun ThemeScreen(
     mode: ThemeMode,
     followSystem: Boolean,
     isCircleShape: Boolean,
-    accentState: AccentState,
+    accentColor: Int,
     onModeSelected: (ThemeMode) -> Unit,
     onFollowSystemChanged: (Boolean) -> Unit,
     onCircleShapeChanged: (Boolean) -> Unit,
     onAccentSelected: (Int) -> Unit,
-    onAccentSurfaceChanged: (AccentSurface, Boolean) -> Unit,
 ) {
     Column(
         modifier = modifier
@@ -87,18 +84,7 @@ fun ThemeScreen(
 
         Spacer(Modifier.height(Dimens.contentVerticalMargin))
         ThemeSectionTitle(stringResource(R.string.accent_color))
-        AccentSelector(accentState.color, onAccentSelected)
-
-        Spacer(Modifier.height(Dimens.contentVerticalMargin))
-        ThemeSectionTitle(stringResource(R.string.accent_surfaces))
-        AccentSurface.entries.forEach { surface ->
-            SwitchRow(
-                title = stringResource(surface.titleRes()),
-                description = stringResource(surface.descriptionRes()),
-                checked = accentState.isEnabled(surface),
-                onCheckedChange = { onAccentSurfaceChanged(surface, it) }
-            )
-        }
+        AccentSelector(accentColor, onAccentSelected)
 
         Spacer(Modifier.height(Dimens.contentVerticalMargin))
         ThemeSectionTitle(stringResource(R.string.cover_shape))
@@ -287,23 +273,7 @@ private fun ShapeOption(
     }
 }
 
-private fun AccentSurface.titleRes(): Int = when (this) {
-    AccentSurface.TOOLBAR -> R.string.accent_surface_toolbar
-    AccentSurface.STATUS_BAR -> R.string.accent_surface_status_bar
-    AccentSurface.NAVIGATION_BAR -> R.string.accent_surface_navigation_bar
-    AccentSurface.PLAY_CONTROLS -> R.string.accent_surface_play_controls
-    AccentSurface.SELECTED_ITEM -> R.string.accent_surface_selected_item
-    AccentSurface.SETTINGS_ICONS -> R.string.accent_surface_settings_icons
-}
 
-private fun AccentSurface.descriptionRes(): Int = when (this) {
-    AccentSurface.TOOLBAR -> R.string.accent_surface_toolbar_description
-    AccentSurface.STATUS_BAR -> R.string.accent_surface_status_bar_description
-    AccentSurface.NAVIGATION_BAR -> R.string.accent_surface_navigation_bar_description
-    AccentSurface.PLAY_CONTROLS -> R.string.accent_surface_play_controls_description
-    AccentSurface.SELECTED_ITEM -> R.string.accent_surface_selected_item_description
-    AccentSurface.SETTINGS_ICONS -> R.string.accent_surface_settings_icons_description
-}
 
 
 private val ACCENT_PRESETS = listOf(

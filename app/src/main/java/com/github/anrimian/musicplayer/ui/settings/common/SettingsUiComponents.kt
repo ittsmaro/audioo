@@ -17,13 +17,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.github.anrimian.musicplayer.ui.common.compose.Dimens
-import com.github.anrimian.musicplayer.ui.common.compose.LocalAccentState
-import com.github.anrimian.musicplayer.ui.common.theme.AccentSurface
 import com.github.anrimian.musicplayer.ui.common.compose.components.AppHorizontalDivider
 import com.github.anrimian.musicplayer.ui.common.compose.medium
 import com.github.anrimian.musicplayer.ui.common.compose.settingsItemTitle
@@ -89,7 +86,7 @@ fun SettingsItem(
                     end = Dimens.settingsIconHorizontalPadding
                 ),
             painter = icon,
-            tint = settingsIconTint(),
+            tint = MaterialTheme.colorScheme.onSurface,
             contentDescription = title,
         )
         Column {
@@ -104,13 +101,6 @@ fun SettingsItem(
             )
         }
     }
-}
-
-@Composable
-private fun settingsIconTint(): Color {
-    val accentState = LocalAccentState.current
-    return if (accentState.isEnabled(AccentSurface.SETTINGS_ICONS)) Color(accentState.color)
-        else MaterialTheme.colorScheme.onSurface
 }
 
 @Composable

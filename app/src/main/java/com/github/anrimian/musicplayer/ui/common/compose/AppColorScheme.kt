@@ -10,7 +10,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import com.github.anrimian.musicplayer.R
-import com.github.anrimian.musicplayer.ui.common.theme.AccentState
 import com.github.anrimian.musicplayer.ui.utils.attrColor
 
 fun createColorScheme(context: Context, isDark: Boolean, accentColor: Int): ColorScheme {
@@ -111,11 +110,9 @@ private fun createLightColorScheme(ctx: Context, accentColor: Int) = lightColorS
 
 
 /**
- * The accent colour and the surfaces the user let it reach, available to every composable.
+ * The accent colour, available to every composable. `AccentMap` owns what it applies to.
  */
-val LocalAccentState = staticCompositionLocalOf {
-    AccentState(0xFF03A9F5.toInt(), emptyMap())
-}
+val LocalAccentColor = staticCompositionLocalOf { Color(0xFF03A9F5) }
 
 val ColorScheme.onSurfaceIcon: Color
     get() = this.onSurface.copy(alpha = 0.71f)

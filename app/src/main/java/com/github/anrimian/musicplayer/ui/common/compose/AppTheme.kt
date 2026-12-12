@@ -10,6 +10,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import com.github.anrimian.musicplayer.di.Components
 import com.github.anrimian.musicplayer.domain.models.common.DeviceCapabilities
@@ -65,10 +66,10 @@ fun PreviewAppTheme(
 }
 
 @Composable
-private fun themeControllerAccent(): androidx.compose.runtime.State<com.github.anrimian.musicplayer.ui.common.theme.AccentState> {
+private fun themeControllerAccent(): androidx.compose.runtime.State<Int> {
     val controller = Components.getAppComponent().themeController()
-    return controller.getAccentStateObservable().asFlow()
-        .collectAsState(controller.getAccentState())
+    return controller.getAccentColorObservable().asFlow()
+        .collectAsState(controller.getAccentColor())
 }
 
 @Composable
@@ -79,20 +80,22 @@ fun BaseAppTheme(
     content: @Composable () -> Unit
 ) {
     val baseContext = LocalContext.current
-    val accentState by themeControllerAccent()
-    val colorScheme = remember(baseContext, theme, accentState.color) {
+    val accentColor by themeControllerAccent()
+    val colorScheme = remember(baseContext, theme, accentColor) {
         val themeContext = ContextThemeWrapper(baseContext, theme.themeResId)
-        createColorScheme(themeContext, theme.isDark, accentState.color)
+        createColorScheme(themeContext, theme.isDark, accentColor)
     }
 
     val appShapes = remember(isCircleShape) { calculateAppShapes(isCircleShape) }
 
     val dimens = calculateAppDimens()
+    val designTokens = calculateDesignTokens()
 
     val rippleConfig = calculateRippleConfiguration(theme.isDark)
 
     CompositionLocalProvider(
-        LocalAccentState provides accentState,
+        LocalAccentColor provides Color(accentColor),
+        LocalDesignTokens provides designTokens,
         LocalAppDimens provides dimens,
         LocalAdditionalColors provides AppAdditionalColors(),
         LocalUiTextResolver provides UiTextResolver(baseContext),

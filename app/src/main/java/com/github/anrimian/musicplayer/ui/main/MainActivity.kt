@@ -51,7 +51,6 @@ class MainActivity : BaseAppCompatActivity() {
 
         setContentView(R.layout.activity_main)
 
-        Components.getAppComponent().themeController().applyWindowColors(this)
 
         findViewById<ViewGroup>(R.id.main_activity_container).applyHorizontalInsets()
 
