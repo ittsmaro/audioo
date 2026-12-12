@@ -36,11 +36,13 @@ class ThemeSettingsFragment : Fragment(), FragmentNavigationListener {
                 AppTheme {
                     var mode by remember { mutableStateOf(themeController.getThemeMode()) }
                     var isCircleShape by remember { mutableStateOf(themeController.isCircleShapeEnabled()) }
+                    var accentState by remember { mutableStateOf(themeController.getAccentState()) }
 
                     ThemeScreen(
                         mode = mode,
                         followSystem = mode == ThemeMode.SYSTEM,
                         isCircleShape = isCircleShape,
+                        accentState = accentState,
                         onModeSelected = { newMode ->
                             mode = newMode
                             themeController.setThemeMode(requireActivity(), newMode)
@@ -52,6 +54,14 @@ class ThemeSettingsFragment : Fragment(), FragmentNavigationListener {
                         onCircleShapeChanged = { enabled ->
                             isCircleShape = enabled
                             themeController.setCircleShapeEnabled(requireActivity(), enabled)
+                        },
+                        onAccentSelected = { color ->
+                            themeController.setAccentColor(requireActivity(), color)
+                            accentState = themeController.getAccentState()
+                        },
+                        onAccentSurfaceChanged = { surface, enabled ->
+                            themeController.setAccentEnabled(requireActivity(), surface, enabled)
+                            accentState = themeController.getAccentState()
                         }
                     )
                 }

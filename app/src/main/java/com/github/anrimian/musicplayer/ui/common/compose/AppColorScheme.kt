@@ -10,23 +10,24 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import com.github.anrimian.musicplayer.R
+import com.github.anrimian.musicplayer.ui.common.theme.AccentTint
 import com.github.anrimian.musicplayer.ui.utils.attrColor
 
-fun createColorScheme(context: Context, isDark: Boolean): ColorScheme {
-    return if (isDark) createDarkColorScheme(context) else createLightColorScheme(context)
+fun createColorScheme(context: Context, isDark: Boolean, accentColor: Int): ColorScheme {
+    return if (isDark) createDarkColorScheme(context, accentColor) else createLightColorScheme(context, accentColor)
 }
 
-private fun createDarkColorScheme(ctx: Context) = darkColorScheme(
+private fun createDarkColorScheme(ctx: Context, accentColor: Int) = darkColorScheme(
     // [Key Action Colors]
     // High-emphasis buttons (Button), active states (Switch, Checkbox), and active indicators.
     // Standard M3: The strongest brand color.
-    primary = Color(ctx.attrColor(R.attr.colorAccent)),
+    primary = Color(accentColor),
     onPrimary = Color(ctx.attrColor(android.R.attr.textColorPrimary)), // Text on top of primary buttons
 
     // [Container Colors]
     // Default background for FloatingActionButton, filled tonal buttons, and selected states (e.g., NavigationBar items).
     // Standard M3: Usually a lighter/pastel tone of Primary (to provide contrast without being too loud).
-    primaryContainer = Color(ctx.attrColor(R.attr.colorAccent)),
+    primaryContainer = Color(accentColor),
     onPrimaryContainer = Color(ctx.attrColor(android.R.attr.textColorPrimary)),
 
     // [Secondary Actions]
@@ -36,13 +37,13 @@ private fun createDarkColorScheme(ctx: Context) = darkColorScheme(
 
     // [Screen Background]
     // The underlying color of the scrollable content area.
-    background = Color(ctx.attrColor(android.R.attr.colorBackground)),
+    background = AccentTint.surfaceColorCompose(accentColor, true),
     onBackground = Color(ctx.attrColor(android.R.attr.textColorPrimary)),
 
     // [Component Surfaces]
     // Background for Cards, Sheets, Menus.
     // In M3, Surface and Background are often the same, separated by elevation (tonal surface).
-    surface = Color(ctx.attrColor(android.R.attr.colorBackground)),
+    surface = AccentTint.surfaceColorCompose(accentColor, true),
     onSurface = Color(ctx.attrColor(android.R.attr.textColorPrimary)), // High Emphasis Text (Title, Body)
 
     // [Modal Containers]
@@ -69,14 +70,14 @@ private fun createDarkColorScheme(ctx: Context) = darkColorScheme(
     onError = Color.White
 )
 
-private fun createLightColorScheme(ctx: Context) = lightColorScheme(
+private fun createLightColorScheme(ctx: Context, accentColor: Int) = lightColorScheme(
     // [Key Action Colors]
-    primary = Color(ctx.attrColor(R.attr.colorAccent)),
+    primary = Color(accentColor),
     onPrimary = Color(ctx.attrColor(android.R.attr.textColorPrimaryInverse)),
 
     // [Container Colors]
     // FABs, Segmented Buttons, Selected Navigation Items.
-    primaryContainer = Color(ctx.attrColor(R.attr.colorAccent)),
+    primaryContainer = Color(accentColor),
     onPrimaryContainer = Color(ctx.attrColor(android.R.attr.textColorPrimaryInverse)),
 
     // [Secondary Actions]
@@ -84,11 +85,11 @@ private fun createLightColorScheme(ctx: Context) = lightColorScheme(
     onSecondary = Color(ctx.attrColor(android.R.attr.textColorPrimaryInverse)),
 
     // [Screen Background]
-    background = Color(ctx.attrColor(android.R.attr.colorBackground)),
+    background = AccentTint.surfaceColorCompose(accentColor, false),
     onBackground = Color(ctx.attrColor(android.R.attr.textColorPrimary)),
 
     // [Component Surfaces]
-    surface = Color(ctx.attrColor(android.R.attr.colorBackground)),
+    surface = AccentTint.surfaceColorCompose(accentColor, false),
     onSurface = Color(ctx.attrColor(android.R.attr.textColorPrimary)),
 
     // [Modal Containers]

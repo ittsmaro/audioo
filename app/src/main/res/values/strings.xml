@@ -404,4 +404,20 @@
     <string name="cover_shape">Cover shape</string>
     <string name="cover_shape_round">Round</string>
     <string name="cover_shape_rounded">Rounded</string>
+
+    <string name="accent_color">Accent color</string>
+    <string name="accent_surfaces">Where the color shows</string>
+    <string name="accent_custom">Custom color</string>
+    <string name="accent_surface_toolbar">Toolbar</string>
+    <string name="accent_surface_toolbar_description">Top bar on every screen</string>
+    <string name="accent_surface_status_bar">Status bar</string>
+    <string name="accent_surface_status_bar_description">Clock and icons at the very top</string>
+    <string name="accent_surface_navigation_bar">Navigation bar</string>
+    <string name="accent_surface_navigation_bar_description">System buttons at the bottom</string>
+    <string name="accent_surface_play_controls">Play buttons &amp; progress</string>
+    <string name="accent_surface_play_controls_description">Player controls and seek bar</string>
+    <string name="accent_surface_selected_item">Selected item &amp; tabs</string>
+    <string name="accent_surface_selected_item_description">Active tab and highlighted row</string>
+    <string name="accent_surface_settings_icons">Settings icons</string>
+    <string name="accent_surface_settings_icons_description">Icons in the settings list</string>
 </resources>

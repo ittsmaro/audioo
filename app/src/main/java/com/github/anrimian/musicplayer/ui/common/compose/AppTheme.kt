@@ -65,6 +65,13 @@ fun PreviewAppTheme(
 }
 
 @Composable
+private fun themeControllerAccent(): androidx.compose.runtime.State<com.github.anrimian.musicplayer.ui.common.theme.AccentState> {
+    val controller = Components.getAppComponent().themeController()
+    return controller.getAccentStateObservable().asFlow()
+        .collectAsState(controller.getAccentState())
+}
+
+@Composable
 fun BaseAppTheme(
     theme: AppTheme,
     isCircleShape: Boolean,
@@ -72,9 +79,10 @@ fun BaseAppTheme(
     content: @Composable () -> Unit
 ) {
     val baseContext = LocalContext.current
-    val colorScheme = remember(baseContext, theme) {
+    val accentState by themeControllerAccent()
+    val colorScheme = remember(baseContext, theme, accentState.color) {
         val themeContext = ContextThemeWrapper(baseContext, theme.themeResId)
-        createColorScheme(themeContext, theme.isDark)
+        createColorScheme(themeContext, theme.isDark, accentState.color)
     }
 
     val appShapes = remember(isCircleShape) { calculateAppShapes(isCircleShape) }
