@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.domain.models.Screens
 import com.github.anrimian.musicplayer.ui.common.theme.AccentMap
+import com.github.anrimian.musicplayer.ui.utils.attrColor
 import com.github.anrimian.musicplayer.ui.utils.getDimensionPixelSize
 
 /**
