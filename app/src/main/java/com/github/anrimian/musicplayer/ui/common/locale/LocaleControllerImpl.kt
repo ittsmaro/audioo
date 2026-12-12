@@ -43,12 +43,14 @@ class LocaleControllerImpl(private val context: Context): LocaleController {
         return if (code == SYSTEM_LANGUAGE) {
             context.getString(R.string.follow_system_language)
         } else {
-            Locale.forLanguageTag(code).displayName
+            val locale = Locale.forLanguageTag(code)
+            locale.getDisplayLanguage(locale).replaceFirstChar { it.uppercase() }
         }
     }
 
     override fun openLocaleChooser(activity: Activity) {
-        showLocaleChooserDialog(activity) { locale -> setCurrentLocale(locale, activity) }
+        val currentCode = getCurrentLocaleCode().takeIf { it != SYSTEM_LANGUAGE }
+        showLocaleChooserDialog(activity, currentCode) { locale -> setCurrentLocale(locale, activity) }
     }
 
     private fun getCurrentLocaleCode(): String {

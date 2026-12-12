@@ -29,7 +29,6 @@ import com.github.anrimian.musicplayer.ui.common.dialogs.missing.MissingFilesPre
 import com.github.anrimian.musicplayer.ui.common.error.parser.ErrorParser
 import com.github.anrimian.musicplayer.ui.common.images.CoverImageLoader
 import com.github.anrimian.musicplayer.ui.common.locale.LocaleController
-import com.github.anrimian.musicplayer.ui.common.locale.LocaleControllerApi33
 import com.github.anrimian.musicplayer.ui.common.locale.LocaleControllerImpl
 import com.github.anrimian.musicplayer.ui.common.theme.ThemeController
 import com.github.anrimian.musicplayer.ui.notifications.MediaNotificationsDisplayer
@@ -171,11 +170,7 @@ class AppModule(private val appContext: Context) {
     @Singleton
     fun localeController(
         context: Context
-    ): LocaleController = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        LocaleControllerApi33()
-    } else {
-        LocaleControllerImpl(context)
-    }
+    ): LocaleController = LocaleControllerImpl(context)
 
     @Provides
     @Singleton

@@ -28,6 +28,16 @@ android {
         testInstrumentationRunner = Constants.TEST_INSTRUMENTATION_RUNNER
         testApplicationId = "${Constants.LITE_PACKAGE_NAME}.test"
         base.archivesName.set("${applicationId}-v${versionName}-b[m${Constants.LITE_VERSION_CODE}-l${Constants.LITE_VERSION_CODE_LEGACY}]")
+
+        ndk {
+            // The shipped APK carries the two arm ABIs. The test build passes -PfullAbis=true so the
+            // x86_64 emulator can install the same code.
+            abiFilters += if (project.hasProperty("fullAbis")) {
+                listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            } else {
+                listOf("armeabi-v7a", "arm64-v8a")
+            }
+        }
     }
 
     flavorDimensions.add("feature")
