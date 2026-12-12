@@ -7,7 +7,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
@@ -50,12 +49,10 @@ val MaterialTheme.designTokens: DesignTokens
 
 @Composable
 fun calculateDesignTokens(): DesignTokens {
-    val context = LocalContext.current
     val density = LocalDensity.current
-    fun text(resId: Int): TextUnit {
-        val size = dimensionResource(resId)
-        return with(density) { size.toSp() }
-    }
+    val caption = dimensionResource(R.dimen.token_text_caption)
+    val body = dimensionResource(R.dimen.token_text_body)
+    val title = dimensionResource(R.dimen.token_text_title)
     return DesignTokens(
         spaceXs = dimensionResource(R.dimen.token_space_xs),
         spaceS = dimensionResource(R.dimen.token_space_s),
@@ -65,9 +62,9 @@ fun calculateDesignTokens(): DesignTokens {
         radiusS = dimensionResource(R.dimen.token_radius_s),
         radiusM = dimensionResource(R.dimen.token_radius_m),
         radiusPill = dimensionResource(R.dimen.token_radius_pill),
-        textCaption = text(R.dimen.token_text_caption),
-        textBody = text(R.dimen.token_text_body),
-        textTitle = text(R.dimen.token_text_title),
+        textCaption = with(density) { caption.toSp() },
+        textBody = with(density) { body.toSp() },
+        textTitle = with(density) { title.toSp() },
         accent = colorResource(R.color.token_accent_default),
     )
 }
