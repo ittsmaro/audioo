@@ -40,11 +40,6 @@ import com.github.anrimian.musicplayer.ui.utils.views.delegate.VisibilityDelegat
 import com.github.anrimian.musicplayer.ui.utils.views.seek_bar.SeekBarViewWrapper
 import com.github.anrimian.utils.setAnimatedVectorDrawable
 
-import android.content.res.ColorStateList
-import com.github.anrimian.musicplayer.ui.common.theme.AccentState
-import com.github.anrimian.musicplayer.ui.common.theme.AccentSurface
-import com.github.anrimian.musicplayer.ui.utils.attrColor
-
 class ControlPanelView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -64,8 +59,6 @@ class ControlPanelView @JvmOverloads constructor(
     private var previousCoverComposition: Composition? = null
 
     init {
-        applyAccentColors(Components.getAppComponent().themeController().getAccentState())
-
         CompatUtils.setOutlineTextButtonStyle(binding.tvPlaybackSpeed)
         CompatUtils.setOutlineTextButtonStyle(binding.tvSleepTime)
         CompatUtils.setOutlineTextButtonStyle(binding.tvVolume)
@@ -326,33 +319,6 @@ class ControlPanelView @JvmOverloads constructor(
         binding.ivPlayPause.setBackgroundResource(resId)
         binding.ivSkipToNext.setBackgroundResource(resId)
         binding.ivSkipToPrevious.setBackgroundResource(resId)
-    }
-
-    /**
-     * Play buttons and the progress bar take the accent; the shuffle and repeat toggles use it as
-     * their selected state.
-     */
-    fun applyAccentColors(state: AccentState) {
-        val playColor = if (state.isEnabled(AccentSurface.PLAY_CONTROLS)) state.color
-            else context.attrColor(android.R.attr.textColorPrimary)
-        binding.ivPlayPause.setColorFilter(playColor)
-        binding.ivSkipToPrevious.setColorFilter(playColor)
-        binding.ivSkipToNext.setColorFilter(playColor)
-
-        if (state.isEnabled(AccentSurface.PLAY_CONTROLS)) {
-            val tint = ColorStateList.valueOf(state.color)
-            binding.sbTrackState.progressTintList = tint
-            binding.sbTrackState.thumbTintList = tint
-        }
-
-        val selectedColor = if (state.isEnabled(AccentSurface.SELECTED_ITEM)) state.color
-            else context.attrColor(android.R.attr.textColorPrimary)
-        val toggleStates = ColorStateList(
-            arrayOf(intArrayOf(android.R.attr.state_selected), intArrayOf()),
-            intArrayOf(selectedColor, context.attrColor(android.R.attr.textColorSecondary))
-        )
-        binding.btnRandomMode.imageTintList = toggleStates
-        binding.btnRepeatMode.imageTintList = toggleStates
     }
 
     fun getPanelCollapseStateDelegate() = panelCollapseDelegate

@@ -11,7 +11,6 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.ui.common.theme.AccentState
-import com.github.anrimian.musicplayer.ui.common.theme.AccentTint
 import com.github.anrimian.musicplayer.ui.utils.attrColor
 
 fun createColorScheme(context: Context, isDark: Boolean, accentColor: Int): ColorScheme {
@@ -38,13 +37,13 @@ private fun createDarkColorScheme(ctx: Context, accentColor: Int) = darkColorSch
 
     // [Screen Background]
     // The underlying color of the scrollable content area.
-    background = AccentTint.surfaceColorCompose(accentColor, true),
+    background = Color(ctx.attrColor(android.R.attr.colorBackground)),
     onBackground = Color(ctx.attrColor(android.R.attr.textColorPrimary)),
 
     // [Component Surfaces]
     // Background for Cards, Sheets, Menus.
     // In M3, Surface and Background are often the same, separated by elevation (tonal surface).
-    surface = AccentTint.surfaceColorCompose(accentColor, true),
+    surface = Color(ctx.attrColor(android.R.attr.colorBackground)),
     onSurface = Color(ctx.attrColor(android.R.attr.textColorPrimary)), // High Emphasis Text (Title, Body)
 
     // [Modal Containers]
@@ -86,11 +85,11 @@ private fun createLightColorScheme(ctx: Context, accentColor: Int) = lightColorS
     onSecondary = Color(ctx.attrColor(android.R.attr.textColorPrimaryInverse)),
 
     // [Screen Background]
-    background = AccentTint.surfaceColorCompose(accentColor, false),
+    background = Color(ctx.attrColor(android.R.attr.colorBackground)),
     onBackground = Color(ctx.attrColor(android.R.attr.textColorPrimary)),
 
     // [Component Surfaces]
-    surface = AccentTint.surfaceColorCompose(accentColor, false),
+    surface = Color(ctx.attrColor(android.R.attr.colorBackground)),
     onSurface = Color(ctx.attrColor(android.R.attr.textColorPrimary)),
 
     // [Modal Containers]

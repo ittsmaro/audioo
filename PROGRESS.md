@@ -139,3 +139,17 @@ Two bugs from the device and one rule settled:
   the mockup's: play controls, progress, selected row and settings icons on; toolbar, status bar
   and navigation bar off. With the toolbar switch on, the toolbar background takes the accent and
   its title, subtitle and menu button switch to black or white for contrast.
+
+## Direction change after the device test
+
+- The accent surface tint is gone. Background and surface are back to the theme's own colours in
+  both modes, and `AccentTint` is deleted. No subtle version kept.
+- The accent no longer touches the player controls: play/pause, previous, next, the seek bar and the
+  shuffle/repeat toggles keep their original colours, in the mini player and the full player.
+- The theme screen keeps its own opaque surface and scrolling (the settings list no longer bleeds
+  through).
+- The old brand colours are out of the toolbar and the play button: the light toolbar follows the
+  mode (white surface, dark text, the old white theme's grey status bar) instead of the purple, and
+  the library play button takes the accent instead of the brand blue.
+- The six surface switches are on hold: they stay on the screen and keep their stored values, but
+  nothing new is wired to them until the short list is confirmed.
