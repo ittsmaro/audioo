@@ -14,7 +14,6 @@ import com.github.anrimian.musicplayer.AppConstants.Tags
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.data.utils.Permissions
 import com.github.anrimian.musicplayer.databinding.FragmentPlayerBinding
-import com.github.anrimian.musicplayer.databinding.PartialDrawerHeaderBinding
 import com.github.anrimian.musicplayer.di.Components
 import com.github.anrimian.musicplayer.domain.interactors.player.screen.ActionState
 import com.github.anrimian.musicplayer.domain.interactors.player.screen.CurrentAction

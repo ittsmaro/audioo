@@ -117,3 +117,8 @@ untouched.
   "Rescan media storage": same `file_scanner_state` string, same missing-files message, same click
   into the missing-files dialog. `SettingsViewModel` reads the same
   `PlayerScreenInteractor.getCurrentActionsObservable()` the player screen used.
+
+Leftovers from removing the drawer that only showed up at compile time: the data-binding import
+for the deleted drawer header, the bottom-inset call that pointed at the drawer container, the
+Settings view-model factory in `SettingsModule`, and two Compose names (`Dimens.contentSpacingMargin`,
+`typography.subtitle`).

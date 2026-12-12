@@ -115,7 +115,7 @@ private fun ThemeSectionTitle(text: String) {
             start = Dimens.contentHorizontalMargin,
             end = Dimens.contentHorizontalMargin,
             top = Dimens.contentVerticalMargin,
-            bottom = Dimens.contentSpacingMargin
+            bottom = Dimens.contentSpacingVerticalMargin
         )
     )
 }

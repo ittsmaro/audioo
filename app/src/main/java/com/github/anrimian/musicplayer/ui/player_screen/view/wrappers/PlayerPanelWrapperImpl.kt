@@ -66,7 +66,7 @@ class PlayerPanelWrapperImpl(
 
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.Q) {
             //on low versions motion layout doesn't call insets listener
-            binding.clDrawerContent.applyBottomInsets()
+            binding.controlPanelView.applyBottomInsets()
         } else {
             binding.controlPanelView.applyBottomInsets(activity.resources.getDimensionPixelSize(R.dimen.bottom_sheet_expand_height))
         }

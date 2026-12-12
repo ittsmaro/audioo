@@ -9,6 +9,7 @@ import com.github.anrimian.musicplayer.di.mvvm.ViewModelAssistedFactory
 import com.github.anrimian.musicplayer.di.utils.ViewModelKey
 import com.github.anrimian.musicplayer.domain.controllers.MusicPlayerController
 import com.github.anrimian.musicplayer.domain.interactors.library.MissingFilesInteractor
+import com.github.anrimian.musicplayer.domain.interactors.player.screen.PlayerScreenInteractor
 import com.github.anrimian.musicplayer.domain.interactors.settings.DisplaySettingsInteractor
 import com.github.anrimian.musicplayer.domain.interactors.settings.HeadsetSettingsInteractor
 import com.github.anrimian.musicplayer.domain.interactors.settings.LibrarySettingsInteractor
@@ -130,11 +131,13 @@ class SettingsModule {
     fun settingsViewModel(
         missingFilesInteractor: MissingFilesInteractor,
         storageScannerInteractor: StorageScannerInteractor,
+        playerScreenInteractor: PlayerScreenInteractor,
         errorParser: ErrorParser
     ): ViewModelAssistedFactory<*> = ViewModelAssistedFactory { handle ->
         SettingsViewModel(
             missingFilesInteractor,
             storageScannerInteractor,
+            playerScreenInteractor,
             handle,
             errorParser
         )

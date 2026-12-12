@@ -41,7 +41,6 @@ import com.github.anrimian.musicplayer.ui.utils.views.seek_bar.SeekBarViewWrappe
 import com.github.anrimian.utils.setAnimatedVectorDrawable
 
 import android.content.res.ColorStateList
-import com.github.anrimian.musicplayer.di.Components
 import com.github.anrimian.musicplayer.ui.common.theme.AccentState
 import com.github.anrimian.musicplayer.ui.common.theme.AccentSurface
 import com.github.anrimian.musicplayer.ui.utils.attrColor
