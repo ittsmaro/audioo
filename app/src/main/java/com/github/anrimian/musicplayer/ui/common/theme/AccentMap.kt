@@ -1,16 +1,13 @@
 package com.github.anrimian.musicplayer.ui.common.theme
 
 import android.app.Activity
-import android.content.Context
 import android.content.res.ColorStateList
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.SeekBar
 import androidx.annotation.ColorInt
 import com.github.anrimian.musicplayer.R
 import com.github.anrimian.musicplayer.di.Components
-import com.github.anrimian.musicplayer.ui.utils.attrColor
 
 /**
  * The one place that owns the accent: what it applies to, and how.
@@ -22,16 +19,13 @@ import com.github.anrimian.musicplayer.ui.utils.attrColor
  *     `?attr/colorAccent` then follows the accent exactly as it followed the theme colour before:
  *     list play buttons, folder circles, dialog and text buttons, sliders, switches, snackbar
  *     indicators, the time field underline and the placeholder artwork.
- *  2. [applyToViewTree] runs after a view tree inflates and tints the surfaces that are drawn in
- *     code, so they follow any accent, including a custom colour: the seek bar, and the selected
- *     state of the shuffle and repeat toggles.
+ *  2. [applyToViewTree] runs after a view tree inflates and tints the surface that is drawn in
+ *     code and has to follow any accent, including a custom colour: the seek bar.
  *
  * Deliberately not here: the transport buttons (play/pause, previous, next) keep their own colour,
  * and the toolbar and system bars stay the mode surface.
  */
 object AccentMap {
-
-    private val selectableToggleIds = setOf(R.id.btnRandomMode, R.id.btnRepeatMode)
 
     /** The theme overlay for the presets. A custom colour has no style, see [applyToViewTree]. */
     fun accentStyleRes(@ColorInt color: Int): Int? = when (color) {
@@ -58,15 +52,10 @@ object AccentMap {
 
     fun applyToViewTree(root: View, @ColorInt accent: Int) {
         walk(root) { view ->
-            when {
-                view.id in selectableToggleIds && view is ImageView -> {
-                    view.imageTintList = toggleColors(view.context, accent)
-                }
-                view is SeekBar -> {
-                    val tint = ColorStateList.valueOf(accent)
-                    view.progressTintList = tint
-                    view.thumbTintList = tint
-                }
+            if (view is SeekBar) {
+                val tint = ColorStateList.valueOf(accent)
+                view.progressTintList = tint
+                view.thumbTintList = tint
             }
         }
     }
@@ -78,13 +67,5 @@ object AccentMap {
                 walk(view.getChildAt(index), action)
             }
         }
-    }
-
-    /** Selected toggles take the accent, unselected ones the quiet control colour. */
-    private fun toggleColors(context: Context, @ColorInt accent: Int): ColorStateList {
-        return ColorStateList(
-            arrayOf(intArrayOf(android.R.attr.state_selected), intArrayOf()),
-            intArrayOf(accent, context.attrColor(android.R.attr.textColorSecondary))
-        )
     }
 }
