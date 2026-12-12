@@ -106,8 +106,6 @@ glide = { module = "com.github.bumptech.glide:glide", version.ref = "glideVersio
 glideCompiler = { module = "com.github.bumptech.glide:compiler", version.ref = "glideVersion" }
 glideCompose = { module = "com.github.bumptech.glide:compose", version.ref = "glideComposeVersion" }
 
-workManager = { module = "androidx.work:work-runtime", version.ref = "workManagerVersion" }
-workManagerRx = { module = "androidx.work:work-rxjava3", version.ref = "workManagerVersion" }
 
 gmsWearable = { module = "com.google.android.gms:play-services-wearable", version.ref = "gmsWearableVersion" }
 
@@ -134,14 +132,6 @@ rotateLayout = { module = "com.github.Anrimian:rotate-layout", version.ref = "ro
 reorderable = { module = "sh.calvin.reorderable:reorderable", version.ref = "reorderableVersion" }
 
 #remote storage libs
-dropboxSdk = { module = "com.dropbox.core:dropbox-core-sdk", version.ref = "dropboxSdkVersion" }
-dropboxAndroidSdk = { module = "com.dropbox.core:dropbox-android-sdk", version.ref = "dropboxSdkVersion" }
-playServicesAuth = { module = "com.google.android.gms:play-services-auth", version.ref = "playServicesAuthVersion" }
-androidXCredentials = { module = "androidx.credentials:credentials", version.ref = "androidXCredentialsVersion" }
-credentialsPlayServicesAuth = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "androidXCredentialsVersion" }
-googleId = { module = "com.google.android.libraries.identity.googleid:googleid", version.ref = "googleIdVersion" }
-libgDrive = { module = "com.google.apis:google-api-services-drive", version.ref = "gDriveVersion" }
-libgoogleApi = { module = "com.google.api-client:google-api-client-android", version.ref = "googleApiVersion" }
 
 #tests
 junit5 = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "jUnit5Version" }
