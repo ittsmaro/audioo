@@ -48,3 +48,22 @@ untouched.
 - `screenshots` workflow: builds the release APK with every ABI, pushes six tagged tracks (one with
   cover art and a lyrics frame), installs, and runs `scripts/capture_screens.py`, which taps by
   visible text and dumps the on-screen texts next to each screenshot.
+
+## Stage 8 - local toolchain (verification path while CI is down)
+
+- JDK 17 (Temurin), Android cmdline-tools, platform 36 and build-tools 36 are installed in the
+  sandbox at `/downloads/toolchain`, and the Gradle 9.1 wrapper runs against them. Modules compile.
+- A cold `:app:lite:assembleNowearModernRelease -PfullAbis=true` takes longer than the two-minute
+  command window this agent has, so it is being run in successive slices; no failure so far.
+- `resConfigs("en")` replaces the old sixteen-language list in `app/build.gradle.kts`.
+- Uncommitted, pending a green run: a Robolectric smoke test for the language chooser
+  (`app/src/test/java/com/github/anrimian/musicplayer/smoke/LocaleChooserSmokeTest.kt`) plus the
+  test-only dependencies it needs.
+
+## CI status
+
+- Since 06:45 UTC every Actions job on this repo fails in about three seconds with no runner
+  assigned (runner_name empty, zero steps, no logs), across both workflows. GitHub's status page
+  reports Actions operational and Actions is enabled on the repo, so this is account-level runner
+  provisioning/quota, not the workflow files. The last successful build (commit 44d0c2d) produced
+  the deliverable APK: 5,159,339 bytes, signed with the 1.0.3 certificate, arm ABIs only.

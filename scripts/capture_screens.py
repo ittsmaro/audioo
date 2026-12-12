@@ -125,47 +125,50 @@ def open_drawer():
 
 
 def main():
-    """Smoke pass: the screens the branch touched plus the main playback path."""
+    """Smoke pass over the paths this branch touches, using the labels the app actually shows."""
     launch()
     dump_texts("library")
     shot("library")
 
-    ns = nodes()
-    row = None
-    for n in ns:
-        if n["clickable"] and n["cy"] > 400:
-            row = n
-            break
-    if row:
-        adb("shell", "input", "tap", str(row["cx"]), str(row["cy"]))
-        time.sleep(4)
-        dump_texts("after-play-tap")
-        shot("after-play-tap")
-        size = adb("shell", "wm", "size").stdout
-        m = re.search(r"(\d+)x(\d+)", size or "")
-        if m:
-            w, h = int(m.group(1)), int(m.group(2))
-            adb("shell", "input", "tap", str(w // 2), str(h - 120))
-            time.sleep(3)
-            dump_texts("player")
-            shot("player")
-            if tap_text("More options", "Open current song menu", required=False):
-                time.sleep(1.5)
-                dump_texts("player-menu")
-                shot("player-menu")
-                if tap_text("Play queue", "Queue", required=False):
-                    time.sleep(2)
-                    dump_texts("queue")
-                    shot("queue")
-                    back()
-                else:
-                    back()
+    # The section picker sits on the "Library, Songs" line in the toolbar.
+    if tap_contains("Library, Songs", required=False):
+        time.sleep(1.2)
+        dump_texts("sections")
+        shot("sections")
+        back()
 
+    # Play the first row, then open the player from the mini player bar.
+    if tap_text("Cover Track", required=False, wait=3.0):
+        dump_texts("playing")
+        shot("playing")
+    if tap_contains("Now playing", required=False):
+        time.sleep(2.5)
+        dump_texts("player")
+        shot("player")
+        if tap_text("More options", required=False):
+            time.sleep(1.5)
+            dump_texts("player-menu")
+            shot("player-menu")
+            if tap_text("Play queue", required=False):
+                time.sleep(2.0)
+                dump_texts("queue")
+                shot("queue")
+                back()
+            else:
+                back()
+        # The player also carries the queue as a page; capture it from the toolbar.
+        if tap_text("Play queue", required=False):
+            time.sleep(2.0)
+            dump_texts("queue-page")
+            shot("queue-page")
+        back()
+
+    # Settings, the theme screen and the language chooser.
     if open_drawer():
         dump_texts("drawer")
         shot("drawer")
         if tap_text("Settings", required=False):
-            time.sleep(2)
+            time.sleep(2.5)
             dump_texts("settings")
             shot("settings")
             if tap_row_containing("Theme", required=False):
@@ -185,15 +188,14 @@ def main():
                 back()
             back()
 
-    crashes = adb("logcat", "-d", "-b", "crash")
+    crash = adb("logcat", "-d", "-b", "crash")
     with open(os.path.join(OUT, "crashes.txt"), "w", encoding="utf-8") as f:
-        f.write(crashes.stdout or "")
-    print("crash buffer lines:", len((crashes.stdout or "").splitlines()))
+        f.write(crash.stdout or "")
+    print("crash buffer:", (crash.stdout or "").strip()[:400] or "empty")
 
     with open(os.path.join(OUT, "misses.txt"), "w") as f:
         f.write("\n".join(misses) + "\n")
     print("misses:", misses)
-    print("done")
     return 0
 
 

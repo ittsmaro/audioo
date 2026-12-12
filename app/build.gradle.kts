@@ -15,7 +15,7 @@ android {
         testInstrumentationRunner = Constants.TEST_INSTRUMENTATION_RUNNER
         testInstrumentationRunnerArguments["runnerBuilder"] = Constants.TEST_JUNIT5_BUILDER_ANDROID
 
-        resConfigs("en", "be", "cs", "de", "el", "es", "fr", "hu", "in", "pt", "ru", "tr", "uk", "ko", "zh", "zh-rTW")
+        resConfigs("en")
     }
 
     flavorDimensions.add("feature")
@@ -169,7 +169,10 @@ dependencies {
     compileOnly(libs.javaxAnnotation)
 
     testImplementation(libs.bundles.unitTesting)
+    testImplementation(libs.roboelectric)
+    testImplementation("junit:junit:4.13.2")
     testRuntimeOnly(libs.junit5Engine)
+    testRuntimeOnly("org.junit.vintage:junit-vintage-engine:5.11.4")
 
     androidTestImplementation(libs.androidXTestRunner)
     androidTestImplementation(libs.espresso)
