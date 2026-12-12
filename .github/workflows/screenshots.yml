@@ -1,0 +1,137 @@
+name: screenshots
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch or commit to build and test'
+        type: string
+        default: 'amends-1.0.3'
+
+permissions:
+  contents: read
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install SDK packages
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "SDK=$SDK"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "platform-tools"
+
+      - name: Add swap
+        run: |
+          set +e
+          if ! swapon --show | grep -q swap; then
+            sudo rm -f /swapfile2
+            sudo fallocate -l 4G /swapfile2 || sudo dd if=/dev/zero of=/swapfile2 bs=1M count=4096
+            sudo chmod 600 /swapfile2
+            sudo mkswap /swapfile2
+            sudo swapon /swapfile2
+          fi
+          free -h
+          exit 0
+
+      - name: Build the release apk with every ABI so the emulator can install it
+        run: |
+          set -e
+          mkdir -p ../smp-mappings
+          ./gradlew :app:lite:assembleNowearModernRelease -PfullAbis=true --no-daemon
+          mkdir -p apk
+          find app/lite/build/outputs/apk/nowearModern/release -name "*.apk" -exec cp {} apk/ \;
+          ls -la apk
+          "$ANDROID_HOME"/build-tools/*/aapt dump badging apk/*.apk | head -2 || true
+
+      - name: Free the build output before the emulator needs the disk
+        run: |
+          ./gradlew --stop || true
+          rm -rf app/build app/lite/build shared/app/build shared/domain/build domain/build data/build \
+            libs/fsync/core/build 2>/dev/null || true
+          rm -rf ~/.gradle/caches ~/.gradle/wrapper 2>/dev/null || true
+          df -h /home/runner
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Prepare media
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet mutagen
+          mkdir -p /tmp/music
+          for i in 1 2 3 4 5; do
+            ffmpeg -y -loglevel error -f lavfi -i "sine=frequency=$((300+i*80)):duration=95" \
+              -metadata title="Track $i" -metadata artist="Test Artist" -metadata album="Test Album" \
+              -metadata track="$i" -metadata genre="Rock" -q:a 5 "/tmp/music/track$i.mp3"
+          done
+          ffmpeg -y -loglevel error -f lavfi -i "color=c=0x1E6F5C:s=600x600:d=1" -frames:v 1 /tmp/music/cover.png
+          ffmpeg -y -loglevel error -f lavfi -i "sine=frequency=820:duration=95" -i /tmp/music/cover.png \
+            -map 0:a -map 1:v -c:a libmp3lame -q:a 5 -c:v mjpeg -id3v2_version 3 \
+            -metadata title="Cover Track" -metadata artist="Cover Artist" -metadata album="Cover Album" \
+            -metadata genre="Jazz" \
+            -metadata:s:v title="Album cover" -metadata:s:v comment="Cover (front)" \
+            "/tmp/music/track6.mp3"
+          python3 - <<'PY'
+          from mutagen.id3 import ID3, USLT
+          p = "/tmp/music/track6.mp3"
+          t = ID3(p)
+          t.delall("USLT")
+          t.add(USLT(encoding=3, lang="eng", desc="", text="First line of the lyrics\nSecond line of the lyrics\nThird line of the lyrics"))
+          t.save(p)
+          print("lyrics tag written:", ID3(p).getall("USLT"))
+          PY
+          ls -la /tmp/music
+
+      - name: Run the emulator and capture every screen
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -partition-size 2048
+          script: |
+            adb shell settings put global hide_error_dialogs 1
+            adb shell settings put global window_animation_scale 0
+            adb shell settings put global transition_animation_scale 0
+            adb shell settings put global animator_duration_scale 0
+            for i in $(seq 1 30); do adb shell 'mkdir -p /sdcard/Music && touch /sdcard/Music/.probe && rm /sdcard/Music/.probe' >/dev/null 2>&1 && break; sleep 3; done
+            adb shell mkdir -p /sdcard/Music
+            for i in 1 2 3 4 5 6; do adb push /tmp/music/track$i.mp3 /sdcard/Music/track$i.mp3 || (sleep 5 && adb push /tmp/music/track$i.mp3 /sdcard/Music/track$i.mp3); done
+            adb shell content call --uri content://media --method scan_volume --arg external_primary || true
+            sleep 5
+            adb install apk/*.apk
+            adb shell pm grant maro.player android.permission.READ_MEDIA_AUDIO || true
+            adb shell pm grant maro.player android.permission.POST_NOTIFICATIONS || true
+            adb shell am force-stop maro.player
+            AUDIOO_PKG=maro.player python3 scripts/capture_screens.py || true
+            echo "== FATAL lines"
+            adb logcat -d | grep -c FATAL || true
+            adb logcat -d > logcat.txt || true
+            ls -la screenshots | head -40
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: |
+            screenshots
+            logcat.txt
+            apk

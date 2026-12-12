@@ -19,7 +19,7 @@ private const val FOLLOW_SYSTEM_LANGUAGE_ID = -1
  * language whose translation matched, and on API 33+ the chooser was replaced by the system
  * per-app screen where the app could not set a language at all.
  */
-private val APP_LANGUAGES = listOf("en", "es", "fr")
+private val APP_LANGUAGES = listOf("en")
 
 fun showLocaleChooserDialog(
     context: Context,
