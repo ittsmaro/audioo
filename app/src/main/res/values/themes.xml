@@ -28,7 +28,8 @@
     <style name="AudiooDark" parent="AppTheme.VersionSpecific">
         <!--primary colors-->
         <item name="colorPrimary">@color/darkColorPrimary</item>
-        <item name="colorPrimaryDark">@color/darkColorPrimaryDark</item>
+        <item name="colorPrimaryDark">@color/darkColorPrimary</item>
+        <item name="android:statusBarColor">@color/darkColorPrimary</item>
         <item name="colorAccent">@color/accent_blue_light</item>
         <item name="colorPrimaryDarkSecondary">@color/darkColorPrimaryDarkSecondary</item>
         <item name="actionModeTextColor">@color/primary_button_color_dark</item>
@@ -152,7 +153,7 @@
     <!-- Dark mode depth: Darkest. -->
     <style name="AudiooDarkDarkest" parent="AudiooDark">
         <item name="colorPrimary">@color/shade_darkest_toolbar</item>
-        <item name="colorPrimaryDark">@color/shade_darkest_status</item>
+        <item name="colorPrimaryDark">@color/shade_darkest_toolbar</item>
         <item name="android:colorBackground">@color/shade_darkest_bg0</item>
         <item name="listBackground">@color/shade_darkest_bg0</item>
         <item name="listItemBackground">@color/shade_darkest_bg1</item>
@@ -161,13 +162,13 @@
         <item name="popupMenuBackgroundColor">@color/shade_darkest_popup</item>
         <item name="chipBackground">@color/shade_darkest_chip</item>
         <item name="horizontalNavBarBackground">@color/shade_darkest_bg0</item>
-        <item name="android:statusBarColor">@color/shade_darkest_status</item>
+        <item name="android:statusBarColor">@color/shade_darkest_toolbar</item>
     </style>
 
     <!-- Dark mode depth: Darker. -->
     <style name="AudiooDarkDarker" parent="AudiooDark">
         <item name="colorPrimary">@color/shade_darker_toolbar</item>
-        <item name="colorPrimaryDark">@color/shade_darker_status</item>
+        <item name="colorPrimaryDark">@color/shade_darker_toolbar</item>
         <item name="android:colorBackground">@color/shade_darker_bg0</item>
         <item name="listBackground">@color/shade_darker_bg0</item>
         <item name="listItemBackground">@color/shade_darker_bg1</item>
@@ -176,13 +177,13 @@
         <item name="popupMenuBackgroundColor">@color/shade_darker_popup</item>
         <item name="chipBackground">@color/shade_darker_chip</item>
         <item name="horizontalNavBarBackground">@color/shade_darker_bg0</item>
-        <item name="android:statusBarColor">@color/shade_darker_status</item>
+        <item name="android:statusBarColor">@color/shade_darker_toolbar</item>
     </style>
 
     <!-- Dark mode depth: Dark. -->
     <style name="AudiooDarkDark" parent="AudiooDark">
         <item name="colorPrimary">@color/shade_dark_toolbar</item>
-        <item name="colorPrimaryDark">@color/shade_dark_status</item>
+        <item name="colorPrimaryDark">@color/shade_dark_toolbar</item>
         <item name="android:colorBackground">@color/shade_dark_bg0</item>
         <item name="listBackground">@color/shade_dark_bg0</item>
         <item name="listItemBackground">@color/shade_dark_bg1</item>
@@ -191,13 +192,13 @@
         <item name="popupMenuBackgroundColor">@color/shade_dark_popup</item>
         <item name="chipBackground">@color/shade_dark_chip</item>
         <item name="horizontalNavBarBackground">@color/shade_dark_bg0</item>
-        <item name="android:statusBarColor">@color/shade_dark_status</item>
+        <item name="android:statusBarColor">@color/shade_dark_toolbar</item>
     </style>
 
     <!-- Dark mode depth: Soft. -->
     <style name="AudiooDarkSoft" parent="AudiooDark">
         <item name="colorPrimary">@color/shade_soft_toolbar</item>
-        <item name="colorPrimaryDark">@color/shade_soft_status</item>
+        <item name="colorPrimaryDark">@color/shade_soft_toolbar</item>
         <item name="android:colorBackground">@color/shade_soft_bg0</item>
         <item name="listBackground">@color/shade_soft_bg0</item>
         <item name="listItemBackground">@color/shade_soft_bg1</item>
@@ -206,7 +207,7 @@
         <item name="popupMenuBackgroundColor">@color/shade_soft_popup</item>
         <item name="chipBackground">@color/shade_soft_chip</item>
         <item name="horizontalNavBarBackground">@color/shade_soft_bg0</item>
-        <item name="android:statusBarColor">@color/shade_soft_status</item>
+        <item name="android:statusBarColor">@color/shade_soft_toolbar</item>
     </style>
 
 </resources>

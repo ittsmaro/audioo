@@ -203,3 +203,6 @@ screen's own surface, and no brand purple or brand blue left in the toolbar or t
   is active.
 - The "Scanning file tags" row shows only while a scan runs; the missing-files banner keeps its own
   message and behaviour.
+
+Status bar now takes the toolbar colour in every mode and shade (it used to sit one step lighter
+in dark). The per-shade `*_status` colours are gone with it.
