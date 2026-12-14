@@ -54,6 +54,8 @@ jobs:
             set -u
             mkdir -p out
             adb install -r app/lite/build/outputs/apk/nowearModern/release/*.apk
+            adb shell pm grant maro.player android.permission.WRITE_EXTERNAL_STORAGE || true
+            adb shell pm grant maro.player android.permission.READ_EXTERNAL_STORAGE || true
             adb shell mkdir -p /sdcard/Music
             adb push fixtures/plain.mp3 /sdcard/Music/plain.mp3
             adb push fixtures/covered.mp3 /sdcard/Music/covered.mp3
