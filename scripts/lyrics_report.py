@@ -2,7 +2,7 @@
 import os
 import sqlite3
 
-DB = "out/db.sqlite"
+DB = "out/music_player_database"
 
 if not os.path.exists(DB):
     print("no database pulled")

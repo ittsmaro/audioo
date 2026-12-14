@@ -66,8 +66,12 @@ jobs:
             grep -o 'text="[^"]*"' out/ui.xml | sort -u | head -30 | tee out/ui-text.txt || true
             adb root
             sleep 4
+            adb shell am force-stop maro.player
+            sleep 3
             adb shell ls -la /data/data/maro.player/databases/ | tee out/databases.txt || true
-            adb pull /data/data/maro.player/databases/music_player_database out/db.sqlite || true
+            adb pull /data/data/maro.player/databases/music_player_database out/music_player_database || true
+            adb pull /data/data/maro.player/databases/music_player_database-wal out/music_player_database-wal || true
+            adb pull /data/data/maro.player/databases/music_player_database-shm out/music_player_database-shm || true
             python3 scripts/lyrics_report.py | tee out/lyrics.txt
             adb logcat -d -b crash | tail -20 | tee out/crashes.txt
             ls -la out
