@@ -5,6 +5,8 @@ name: verify-notification
 
 on:
   workflow_dispatch:
+  push:
+    branches: [ next ]
 
 jobs:
   check:
