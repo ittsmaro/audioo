@@ -12,6 +12,7 @@ import android.os.Build
 import android.support.v4.media.session.MediaSessionCompat
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat.Action
+import androidx.core.content.ContextCompat
 import androidx.core.app.NotificationCompat.Builder
 import androidx.core.app.NotificationCompat.PRIORITY_HIGH
 import androidx.core.app.NotificationCompat.VISIBILITY_PUBLIC
@@ -96,6 +97,10 @@ class MediaNotificationsDisplayerImpl(
         reloadCover: Boolean
     ) {
         createForegroundNotificationChannel()
+        // a new track must not inherit the previous track's artwork or colour
+        if (notificationInfoState?.source != source) {
+            currentNotificationBitmap = null
+        }
         notificationInfoState = NotificationInfoState(
             isPlayingState,
             source,
@@ -135,6 +140,10 @@ class MediaNotificationsDisplayerImpl(
 
         createForegroundNotificationChannel()
 
+        // a new track must not inherit the previous track's artwork or colour
+        if (notificationInfoState?.source != source) {
+            currentNotificationBitmap = null
+        }
         notificationInfoState = NotificationInfoState(
             isPlayingState,
             source,
@@ -246,6 +255,12 @@ class MediaNotificationsDisplayerImpl(
 
         val builder = notificationBuilder.buildMusicNotification(context)
             .setColorized(coloredNotification && hasArtwork)
+            .setColor(
+                ContextCompat.getColor(
+                    context,
+                    if (hasArtwork) R.color.default_notification_color else R.color.notification_neutral_icon
+                )
+            )
             .setSmallIcon(R.drawable.ic_notification_icon)
             .setContentIntent(pIntent)
             .setShowWhen(false)
@@ -284,8 +299,8 @@ class MediaNotificationsDisplayerImpl(
 
         // Without real artwork the notification keeps the system's own surface: no placeholder icon
         // to tint it with, and nothing colorized, so no accent leaks into the card.
-        if (showCovers && hasArtwork) {
-            builder.setLargeIcon(currentNotificationBitmap)
+        if (showCovers) {
+            builder.setLargeIcon(if (hasArtwork) currentNotificationBitmap else null)
         }
 
         return builder

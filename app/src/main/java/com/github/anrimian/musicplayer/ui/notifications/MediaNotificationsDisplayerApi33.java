@@ -31,6 +31,7 @@ import android.support.v4.media.session.MediaSessionCompat;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import androidx.core.app.NotificationCompat;
+import androidx.core.content.ContextCompat;
 
 import com.github.anrimian.musicplayer.AppConstants;
 import com.github.anrimian.musicplayer.R;
@@ -150,8 +151,12 @@ public class MediaNotificationsDisplayerApi33 implements MediaNotificationsDispl
             return false;
         }
         MediaMetadataCompat metadata = mediaSession.getController().getMetadata();
-        return metadata != null
-                && metadata.getBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART) != null;
+        if (metadata == null) {
+            return false;
+        }
+        // the app puts the cover on ART; ALBUM_ART is what other players use
+        return metadata.getBitmap(MediaMetadataCompat.METADATA_KEY_ART) != null
+                || metadata.getBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART) != null;
     }
 
     private NotificationCompat.Builder getDefaultMusicNotification(int isPlayingState,
@@ -176,8 +181,11 @@ public class MediaNotificationsDisplayerApi33 implements MediaNotificationsDispl
 
         // Artwork comes from the media session here. Without it the notification keeps the system's
         // own surface: nothing colorized, so no accent colour leaks into the card.
+        boolean hasArtwork = hasSessionArtwork(mediaSession);
         NotificationCompat.Builder builder = notificationBuilder.buildMusicNotification(context)
-                .setColorized(coloredNotification && hasSessionArtwork(mediaSession))
+                .setColorized(coloredNotification && hasArtwork)
+                .setColor(ContextCompat.getColor(context,
+                        hasArtwork ? R.color.default_notification_color : R.color.notification_neutral_icon))
                 .setSmallIcon(R.drawable.ic_notification_icon)
                 .setContentIntent(pIntent)
                 .setShowWhen(false)
