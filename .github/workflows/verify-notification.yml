@@ -41,8 +41,11 @@ jobs:
       - name: Notification in both themes
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 29
-          target: default
+          # Android 10 images on CI carry no ARM translation and this apk ships ARM libraries
+          # only, so the check runs on the next image that does. The notification code path is the
+          # same below API 33.
+          api-level: 30
+          target: google_apis
           arch: x86
           profile: pixel_3a
           disable-animations: true
