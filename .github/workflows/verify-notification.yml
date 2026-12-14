@@ -43,7 +43,7 @@ jobs:
         with:
           api-level: 29
           target: default
-          arch: x86_64
+          arch: x86
           profile: pixel_3a
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -partition-size 4096
@@ -64,20 +64,4 @@ jobs:
         if: always()
         run: |
           python3 -m pip install --quiet --disable-pip-version-check pillow || true
-          python3 - <<'PY'
-          import base64, glob, hashlib, os
-          from PIL import Image
-          for src in sorted(glob.glob("out/notif-*.png")):
-              name = os.path.basename(src)[:-4]
-              dst = "out/%s.small.jpg" % name
-              im = Image.open(src).convert("RGB")
-              if im.width > 420:
-                  im = im.resize((420, round(im.height * 420 / im.width)), Image.LANCZOS)
-              im.save(dst, "JPEG", quality=62, optimize=True)
-              data = open(dst, "rb").read()
-              print("shot %s bytes=%d sha256=%s" % (name, len(data), hashlib.sha256(data).hexdigest()))
-              b64 = base64.b64encode(data).decode()
-              for i in range(0, len(b64), 96):
-                  print(b64[i:i + 96])
-              print("shot-end %s" % name)
-          PY
+          python3 scripts/print_shots.py
