@@ -254,7 +254,7 @@ class MediaNotificationsDisplayerImpl(
         val hasArtwork = isRealCover(currentNotificationBitmap)
 
         val builder = notificationBuilder.buildMusicNotification(context)
-            .setColorized(coloredNotification && hasArtwork)
+            .setColorized(coloredNotification)
             .setColor(
                 ContextCompat.getColor(
                     context,

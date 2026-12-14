@@ -183,7 +183,7 @@ public class MediaNotificationsDisplayerApi33 implements MediaNotificationsDispl
         // own surface: nothing colorized, so no accent colour leaks into the card.
         boolean hasArtwork = hasSessionArtwork(mediaSession);
         NotificationCompat.Builder builder = notificationBuilder.buildMusicNotification(context)
-                .setColorized(coloredNotification && hasArtwork)
+                .setColorized(coloredNotification)
                 .setColor(ContextCompat.getColor(context,
                         hasArtwork ? R.color.default_notification_color : R.color.notification_neutral_icon))
                 .setSmallIcon(R.drawable.ic_notification_icon)
