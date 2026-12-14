@@ -197,6 +197,7 @@ class MediaNotificationsDisplayerImpl(
                 val currentBitmap = bitmap
                 val infoState = notificationInfoState ?: return@getCompositionSourceCover
 
+                currentNotificationBitmap = currentBitmap
                 val builder = getDefaultMusicNotification(
                     infoState.isPlayingState,
                     infoState.source,
