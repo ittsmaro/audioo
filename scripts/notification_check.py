@@ -1,11 +1,7 @@
-"""Capture the player notification with and without cover art, in a light and a dark theme.
 
-The colour of a MediaStyle notification comes from its large icon, so the case that matters is the
-one with no artwork at all. Each case starts playback from a file uri, opens the shade and records
-both the screenshot and the notification's own colour field.
-"""
 import re
 import subprocess
+import sys
 import time
 import xml.etree.ElementTree as ET
 
@@ -13,13 +9,10 @@ ADB = "adb"
 PKG = "maro.player"
 ACTIVITY = PKG + "/com.github.anrimian.musicplayer.ui.main.external_player.ExternalPlayerActivity"
 OUT = "out"
-FILES = [("no-cover", "plain"), ("cover", "covered")]
-MODES = [("light", "no"), ("dark", "yes")]
 
 
 def log(*a):
     print(*a)
-    import sys
     sys.stdout.flush()
 
 
@@ -70,46 +63,61 @@ def shot(name):
         log("  shot %s (%d bytes)" % (name, len(data)))
 
 
-def notification_colors(tag):
+def record(tag):
     raw = adb("shell", "dumpsys", "notification", "--noredact", timeout=120).stdout.decode("utf-8", "replace")
     lines = raw.splitlines()
     keep = []
     for i, line in enumerate(lines):
         if PKG in line:
-            block = lines[max(0, i - 4): i + 24]
-            keep.extend(l.strip() for l in block if re.search(r"color|largeIcon|isColorized|channel", l))
-    text = "\n".join(keep[:40])
-    open("%s/notification-%s.txt" % (OUT, tag), "w").write(text)
-    for line in keep[:12]:
+            keep.extend(l.strip() for l in lines[max(0, i - 2): i + 22]
+                        if re.search(r"color=|colorized|largeIcon|channel=", l))
+    open("%s/notification-%s.txt" % (OUT, tag), "w").write("\n".join(keep[:40]))
+    for line in keep[:8]:
         log("  %s" % line)
+    adb("shell", "cmd", "statusbar", "expand-notifications")
+    time.sleep(4)
+    shot("notif-%s" % tag)
+    adb("shell", "cmd", "statusbar", "collapse")
+    time.sleep(1)
+
+
+def play(file_name, wait=10):
+    adb("shell", "am", "start", "-a", "android.intent.action.VIEW",
+        "-d", "file:///sdcard/Music/%s.mp3" % file_name, "-t", "audio/mpeg", "-n", ACTIVITY)
+    time.sleep(wait)
+    tapped = tap_words(["play", "listen", "open", "confirm"])
+    if tapped:
+        log("  tapped: %s" % tapped)
+        time.sleep(8)
+
+
+def stop_app():
+    adb("shell", "am", "force-stop", PKG)
+    adb("shell", "cmd", "statusbar", "collapse")
+    time.sleep(3)
 
 
 def main():
     adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
-    for mode_name, night in MODES:
-        adb("shell", "cmd", "uimode", "night", night)
-        time.sleep(2)
-        for case_name, fname in FILES:
-            tag = "%s-%s" % (mode_name, case_name)
-            log("== %s" % tag)
-            adb("shell", "am", "force-stop", PKG)
-            adb("shell", "cmd", "statusbar", "collapse")
-            time.sleep(2)
-            adb("shell", "am", "start", "-a", "android.intent.action.VIEW",
-                "-d", "file:///sdcard/Music/%s.mp3" % fname, "-t", "audio/mpeg", "-n", ACTIVITY)
-            time.sleep(8)
-            tapped = tap_words(["play", "listen", "open", "confirm"])
-            if tapped:
-                log("  tapped: %s" % tapped)
-                time.sleep(6)
-            notification_colors(tag)
-            adb("shell", "cmd", "statusbar", "expand-notifications")
-            time.sleep(4)
-            shot("notif-%s" % tag)
-            for label, _, _ in nodes()[:14]:
-                if label:
-                    log("  shade text: %s" % label)
-            adb("shell", "cmd", "statusbar", "collapse")
+
+    log("== state 1: no cover from a clean start")
+    stop_app()
+    play("plain")
+    record("1-no-cover-clean")
+
+    log("== state 2: cover, then no cover in the same session")
+    play("covered")
+    record("2a-cover")
+    play("plain", wait=8)
+    record("2b-no-cover-after-cover")
+
+    log("== state 3: cover, app killed, then no cover")
+    play("covered")
+    record("3a-cover")
+    stop_app()
+    play("plain")
+    record("3b-no-cover-after-restart")
+
     log("== done")
 
 
