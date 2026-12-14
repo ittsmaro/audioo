@@ -185,17 +185,8 @@ class MediaNotificationsDisplayerImpl(
         cancellationRunnable = getCompositionSourceCover(
             source,
             { bitmap ->
-                var currentBitmap = bitmap
+                val currentBitmap = bitmap
                 val infoState = notificationInfoState ?: return@getCompositionSourceCover
-
-                var showNotificationCoverStub = true
-                val setting = infoState.notificationSetting
-                if (setting != null) {
-                    showNotificationCoverStub = setting.isShowNotificationCoverStub
-                }
-                if (currentBitmap == null && showNotificationCoverStub) {
-                    currentBitmap = coverImageLoader.getDefaultNotificationBitmap()
-                }
 
                 val builder = getDefaultMusicNotification(
                     infoState.isPlayingState,
@@ -212,6 +203,13 @@ class MediaNotificationsDisplayerImpl(
             },
             coverImageLoader
         )
+    }
+
+    private fun isRealCover(bitmap: Bitmap?): Boolean {
+        if (bitmap == null || bitmap.isRecycled) {
+            return false
+        }
+        return bitmap != coverImageLoader.getDefaultNotificationBitmap()
     }
 
     private fun getDefaultMusicNotification(
@@ -238,16 +236,16 @@ class MediaNotificationsDisplayerImpl(
         )
 
         var coloredNotification = false
-        var showNotificationCoverStub = true
         var showCovers = false
         if (notificationSetting != null) {
             coloredNotification = notificationSetting.isColoredNotification
-            showNotificationCoverStub = notificationSetting.isShowNotificationCoverStub
             showCovers = notificationSetting.isShowCovers
         }
 
+        val hasArtwork = isRealCover(currentNotificationBitmap)
+
         val builder = notificationBuilder.buildMusicNotification(context)
-            .setColorized(coloredNotification)
+            .setColorized(coloredNotification && hasArtwork)
             .setSmallIcon(R.drawable.ic_notification_icon)
             .setContentIntent(pIntent)
             .setShowWhen(false)
@@ -284,15 +282,10 @@ class MediaNotificationsDisplayerImpl(
             builder.addAction(playPauseAction)
         }
 
-        if (showCovers) {
-            var bitmap = currentNotificationBitmap
-            if (!showNotificationCoverStub && bitmap == coverImageLoader.getDefaultNotificationBitmap()) {
-                bitmap = null
-            }
-            if ((bitmap == null || bitmap.isRecycled) && showNotificationCoverStub) {
-                bitmap = coverImageLoader.getDefaultNotificationBitmap()
-            }
-            builder.setLargeIcon(bitmap)
+        // Without real artwork the notification keeps the system's own surface: no placeholder icon
+        // to tint it with, and nothing colorized, so no accent leaks into the card.
+        if (showCovers && hasArtwork) {
+            builder.setLargeIcon(currentNotificationBitmap)
         }
 
         return builder

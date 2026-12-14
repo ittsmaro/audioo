@@ -25,6 +25,7 @@ import android.app.Service;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
+import android.support.v4.media.MediaMetadataCompat;
 import android.support.v4.media.session.MediaSessionCompat;
 
 import androidx.annotation.Nullable;
@@ -144,6 +145,15 @@ public class MediaNotificationsDisplayerApi33 implements MediaNotificationsDispl
     @Override
     public void cancelCoverLoadingForForegroundNotification() {}
 
+    private boolean hasSessionArtwork(MediaSessionCompat mediaSession) {
+        if (mediaSession == null || mediaSession.getController() == null) {
+            return false;
+        }
+        MediaMetadataCompat metadata = mediaSession.getController().getMetadata();
+        return metadata != null
+                && metadata.getBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART) != null;
+    }
+
     private NotificationCompat.Builder getDefaultMusicNotification(int isPlayingState,
                                                                    @Nullable CompositionSource source,
                                                                    MediaSessionCompat mediaSession,
@@ -164,8 +174,10 @@ public class MediaNotificationsDisplayerApi33 implements MediaNotificationsDispl
             coloredNotification = notificationSetting.isColoredNotification();
         }
 
+        // Artwork comes from the media session here. Without it the notification keeps the system's
+        // own surface: nothing colorized, so no accent colour leaks into the card.
         NotificationCompat.Builder builder = notificationBuilder.buildMusicNotification(context)
-                .setColorized(coloredNotification)
+                .setColorized(coloredNotification && hasSessionArtwork(mediaSession))
                 .setSmallIcon(R.drawable.ic_notification_icon)
                 .setContentIntent(pIntent)
                 .setShowWhen(false)
