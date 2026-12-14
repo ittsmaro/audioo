@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.createBitmap
 import com.bumptech.glide.integration.compose.GlideImage
 import com.bumptech.glide.integration.compose.placeholder
@@ -265,7 +266,7 @@ class CoverImageLoader(
             if (defaultNotificationBitmap == null) {
                 defaultNotificationBitmap = createBitmap(10, 10, Bitmap.Config.RGB_565)
             }
-            val color = themeController.getPrimaryThemeColor()
+            val color = ContextCompat.getColor(context, R.color.notification_neutral_surface)
             defaultNotificationBitmap!!.eraseColor(color)
         } else {
             if (defaultNotificationBitmap == null) {

@@ -11,6 +11,9 @@
     <color name="snackbar_color">#323232</color>
 
     <color name="default_notification_color">#00796b</color>
+    <!-- No artwork: the notification must fall back to a neutral dark surface, never the accent.
+         MediaStyle paints the notification from the large icon, so the placeholder icon carries this color. -->
+    <color name="notification_neutral_surface">#1D1D1D</color>
 
     <color name="text_color_primary">#212121</color>
     <color name="text_color_secondary">#757575</color>
