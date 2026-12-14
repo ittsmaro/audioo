@@ -28,6 +28,10 @@ class SetupFragment : MvpAppCompatFragment(), SetupView {
 
     private val permissionRequester = PermissionRequester(this, this::onFilesPermissionResult)
 
+    // Denying this only means no player card in the shade: playback and the foreground service
+    // keep working, so there is nothing to block on and nothing to ask twice.
+    private val notificationPermissionRequester = PermissionRequester(this) { }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -71,6 +75,7 @@ class SetupFragment : MvpAppCompatFragment(), SetupView {
         appComponent.notificationsDisplayer().removeErrorNotification()
         appComponent.storageScannerInteractor().runStorageObserver()
         appComponent.musicServiceInteractor().prepare()
+        requestNotificationPermissionIfNeeded()
     }
 
     override fun goToMainScreen() {
@@ -79,6 +84,16 @@ class SetupFragment : MvpAppCompatFragment(), SetupView {
             .setCustomAnimations(R.anim.anim_alpha_appear, R.anim.anim_alpha_disappear)
             .replace(R.id.main_activity_container, PlayerFragment.newInstance(false))
             .commit()
+    }
+
+    private fun requestNotificationPermissionIfNeeded() {
+        if (!Permissions.isNotificationPermissionRequired()) {
+            return
+        }
+        if (Permissions.hasNotificationPermission(requireContext())) {
+            return
+        }
+        notificationPermissionRequester.request(Permissions.getNotificationPermissionName())
     }
 
     private fun onFilesPermissionResult(granted: Boolean) {
